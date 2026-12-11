@@ -7,6 +7,7 @@
   <style>
     :root {
       --primary: #2563eb;
+      --primary-glow: #38bdf8;
       --primary-dark: #1e3a8a;
       --primary-soft: #eff6ff;
       --bg: #eef2f7;
@@ -96,84 +97,141 @@
     .pulse-leave { animation: rowPulseLeave 650ms ease-out; }
     .pulse-absent { animation: rowPulseAbsent 650ms ease-out; }
 
-    /* หน้าเข้าสู่ระบบ */
+    /* หน้าเข้าสู่ระบบสไตล์ Glassy */
     .login-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 100%);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(37, 99, 235, 0.35), transparent 50%),
+        linear-gradient(155deg, #050811 0%, #0b132b 52%, #070c1a 100%);
+    }
+
+    .glass-orb {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(37, 99, 235, 0.12));
+      filter: blur(42px);
+      pointer-events: none;
+    }
+
+    .glass-orb.one {
+      top: 8%;
+      left: -60px;
+    }
+
+    .glass-orb.two {
+      bottom: 8%;
+      right: -60px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.34), rgba(14, 165, 233, 0.14));
     }
 
     .login-card {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 390px;
-      background: var(--card);
-      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.66);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 22px;
       padding: 26px 22px;
-      box-shadow: 0 20px 42px rgba(15, 23, 42, 0.24);
+      color: #f8fafc;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.12),
+        0 24px 54px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .login-card h1 {
       margin: 0 0 6px;
-      font-size: 1.3rem;
+      font-size: 1.32rem;
+      color: #ffffff;
+      letter-spacing: -0.2px;
     }
 
     .login-card p {
       margin: 0 0 18px;
-      font-size: 0.86rem;
-      color: var(--muted);
+      font-size: 0.85rem;
+      color: rgba(226, 232, 240, 0.72);
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .field label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      margin-bottom: 5px;
-      color: #334155;
+      margin-bottom: 6px;
+      color: rgba(241, 245, 249, 0.88);
     }
 
     .field input {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 11px;
       font-size: 0.94rem;
-      background: #f8fafc;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.52);
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .field input::placeholder {
+      color: rgba(148, 163, 184, 0.65);
     }
 
     .field input:focus {
       outline: none;
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      border-color: var(--primary-glow);
+      background: rgba(15, 23, 42, 0.78);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
     }
 
     .login-error {
-      background: var(--absent-soft);
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-      padding: 8px 12px;
-      border-radius: 10px;
+      background: rgba(220, 38, 38, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      padding: 9px 12px;
+      border-radius: 11px;
       font-size: 0.84rem;
       font-weight: 600;
       margin-bottom: 12px;
       display: none;
     }
 
+    .btn-glass-login {
+      background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 55%, #38bdf8 100%);
+      color: #ffffff;
+      width: 100%;
+      margin-top: 8px;
+      font-size: 0.96rem;
+      padding: 12px 16px;
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+    }
+
     .login-hint {
-      margin-top: 14px;
+      margin-top: 16px;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
       font-size: 0.8rem;
-      color: var(--muted);
+      color: rgba(203, 213, 225, 0.72);
       text-align: center;
+    }
+
+    .login-hint strong {
+      color: #7dd3fc;
     }
 
     /* ส่วนหัวแอพหลัก */
@@ -522,9 +580,12 @@
 </head>
 <body>
   <div id="login-screen" class="login-wrapper">
+    <div class="glass-orb one"></div>
+    <div class="glass-orb two"></div>
+
     <form class="login-card" onsubmit="handleLogin(event)">
-      <h1>เข้าสู่ระบบเช็กชื่อ & ติดตามงาน</h1>
-      <p>กรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าใช้งาน (ห้องเรียน 18 คน)</p>
+      <h1>เข้าสู่ระบบ</h1>
+      <p>ระบบเช็กชื่อ & ติดตามงานในห้องเรียน (18 คน)</p>
 
       <div id="login-error" class="login-error">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
 
@@ -535,10 +596,10 @@
 
       <div class="field">
         <label for="login-pass">รหัสผ่าน</label>
-        <input type="password" id="login-pass" autocomplete="current-password" placeholder="1234" required />
+        <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" required />
       </div>
 
-      <button type="submit" class="btn btn-primary ripple-host" style="margin-top: 6px;">เข้าสู่ระบบ</button>
+      <button type="submit" class="btn btn-glass-login ripple-host">เข้าสู่ระบบ →</button>
 
       <div class="login-hint">
         บัญชีเริ่มต้น: <strong>admin</strong> / รหัสผ่าน: <strong>1234</strong>
@@ -652,7 +713,6 @@
 
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
 
-    /* ลูกเล่นคลื่น Ripple ตอนกด */
     document.addEventListener("pointerdown", function (e) {
       const host = e.target.closest(".ripple-host");
       if (!host) return;
