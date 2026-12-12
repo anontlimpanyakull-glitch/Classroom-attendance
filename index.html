@@ -134,7 +134,7 @@
         inset 0 1px 0 var(--glass-shine);
     }
 
-    /* กรอบเหลี่ยมพับมุม + เอฟเฟกต์กดยุบ/ม่านพับสลับหน้าแบบในวิดีโอ */
+    /* กรอบเหลี่ยมพับมุม + มุมพับเคลื่อนเข้าหากันแล้วเด้งไปหน้าถัดไป */
     .login-stage {
       position: relative;
       z-index: 1;
@@ -162,7 +162,7 @@
       background: linear-gradient(135deg, rgba(125, 211, 252, 0.78), rgba(14, 165, 233, 0.26), rgba(56, 189, 248, 0.8));
       filter: drop-shadow(0 22px 44px rgba(2, 6, 23, 0.68)) drop-shadow(0 0 24px rgba(14, 165, 233, 0.24));
       animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.3s ease;
     }
 
     @keyframes cardEnter {
@@ -176,15 +176,57 @@
       }
     }
 
-    /* จังหวะกดยุบตัวลงเหมือนปุ่มกระจกในวิดีโอ */
     .chamfer-shell.pressing {
       transform: scale(0.955) translateY(3px) rotateX(-2deg);
       filter: drop-shadow(0 10px 24px rgba(2, 6, 23, 0.75)) drop-shadow(0 0 34px rgba(56, 189, 248, 0.42));
     }
 
-    /* จังหวะพับสลับหน้า */
     .chamfer-shell.swapping {
       transform: scale(0.97) rotateY(14deg);
+    }
+
+    /* พับมุมเข้าหากันก่อนเด้งไปหน้าถัดไป */
+    .chamfer-shell.folding-to-next {
+      animation: shellPinchFold 460ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes shellPinchFold {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        clip-path: polygon(
+          26px 0%,
+          100% 0%,
+          100% calc(100% - 26px),
+          calc(100% - 26px) 100%,
+          0% 100%,
+          0% 26px
+        );
+      }
+      62% {
+        opacity: 1;
+        transform: scale(0.84, 0.76) translateY(8px);
+        clip-path: polygon(
+          50% 18%,
+          50% 18%,
+          50% 82%,
+          50% 82%,
+          50% 82%,
+          50% 18%
+        );
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.68, 0.56) translateY(16px);
+        clip-path: polygon(
+          50% 45%,
+          50% 45%,
+          50% 55%,
+          50% 55%,
+          50% 55%,
+          50% 45%
+        );
+      }
     }
 
     .glassy-auth-box {
@@ -206,7 +248,66 @@
       overflow: hidden;
     }
 
-    /* ม่านแสงกระจกพับกวาดตอนกดสลับหน้า */
+    /* เส้นพับมุมด้านใน (Fold Accent) */
+    .glassy-auth-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, rgba(186, 230, 253, 0.45), rgba(14, 165, 233, 0.08));
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.55);
+      pointer-events: none;
+      z-index: 4;
+      transition: transform 0.35s ease;
+    }
+
+    .glassy-auth-box::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(315deg, rgba(186, 230, 253, 0.45), rgba(14, 165, 233, 0.08));
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      border-top: 1px solid rgba(125, 211, 252, 0.55);
+      pointer-events: none;
+      z-index: 4;
+      transition: transform 0.35s ease;
+    }
+
+    /* เคลื่อนมุมพับบนซ้ายและล่างขวาเข้าหากึ่งกลาง */
+    .glassy-auth-box.corners-converge::before {
+      animation: topLeftFoldIn 420ms cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+    }
+
+    .glassy-auth-box.corners-converge::after {
+      animation: bottomRightFoldIn 420ms cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+    }
+
+    @keyframes topLeftFoldIn {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(calc(50vw - 50%), calc(35vh - 50%)) scale(2.4) rotate(25deg);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes bottomRightFoldIn {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(calc(-50vw + 50%), calc(-35vh + 50%)) scale(2.4) rotate(25deg);
+        opacity: 0.9;
+      }
+    }
+
     .fold-shutter {
       position: absolute;
       inset: 0;
@@ -259,7 +360,7 @@
 
     .auth-content-layer.folding-out {
       opacity: 0;
-      transform: scale(0.95) translateY(6px);
+      transform: scale(0.92) translateY(6px);
     }
 
     .auth-content-layer.unfolding-in {
@@ -275,35 +376,6 @@
         opacity: 1;
         transform: scale(1) translateY(0);
       }
-    }
-
-    /* เส้นพับมุมด้านใน (Fold Accent) */
-    .glassy-auth-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(135deg, rgba(186, 230, 253, 0.36), rgba(14, 165, 233, 0.05));
-      clip-path: polygon(0 0, 100% 0, 0 100%);
-      border-bottom: 1px solid rgba(125, 211, 252, 0.45);
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .glassy-auth-box::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(315deg, rgba(186, 230, 253, 0.36), rgba(14, 165, 233, 0.05));
-      clip-path: polygon(100% 0, 100% 100%, 0 100%);
-      border-top: 1px solid rgba(125, 211, 252, 0.45);
-      pointer-events: none;
-      z-index: 3;
     }
 
     .auth-header-row {
@@ -468,6 +540,26 @@
     #app-screen {
       position: relative;
       z-index: 1;
+    }
+
+    /* เด้งสปริงเข้าหน้าถัดไปหลังมุมพับเคลื่อนเข้าหากัน */
+    #app-screen.spring-enter {
+      animation: appSpringBounce 540ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes appSpringBounce {
+      0% {
+        opacity: 0;
+        transform: scale(0.86) translateY(26px);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.03) translateY(-4px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     header {
@@ -1422,6 +1514,7 @@
     let currentDayStatus = {};
     let toastTimer = null;
     let isSystemInfoMode = false;
+    let isLoggingInTransition = false;
     let lastSummaryReportText = "";
     let hiddenAtTimestamp = null;
     let lockoutInterval = null;
@@ -1554,6 +1647,7 @@
     }
 
     function toggleAuthMode() {
+      if (isLoggingInTransition) return;
       pulseHaptic();
       const shell = document.getElementById("auth-shell");
       const shutter = document.getElementById("fold-shutter");
@@ -1642,29 +1736,46 @@
       }
     }
 
-    function syncAuthView() {
+    function syncAuthView(animateSpringToApp) {
       const isLoggedIn = hasValidSession();
-      document.getElementById("login-screen").classList.toggle("hidden", isLoggedIn);
-      document.getElementById("app-screen").classList.toggle("hidden", !isLoggedIn);
+      const loginScreen = document.getElementById("login-screen");
+      const appScreen = document.getElementById("app-screen");
+      const shell = document.getElementById("auth-shell");
+      const card = document.getElementById("auth-card");
+      const content = document.getElementById("auth-content-layer");
+
       if (isLoggedIn) {
+        loginScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        shell.classList.remove("folding-to-next");
+        card.classList.remove("corners-converge");
+        content.classList.remove("folding-out");
+
+        if (animateSpringToApp) {
+          appScreen.classList.remove("spring-enter");
+          void appScreen.offsetWidth;
+          appScreen.classList.add("spring-enter");
+          setTimeout(() => appScreen.classList.remove("spring-enter"), 560);
+        }
+
         document.getElementById("active-user-label").textContent = "ผู้ดูแล: " + AUTH_USER + " • ห้องเรียน 18 คน";
         document.getElementById("tab-slider").style.transform = "translateX(0%)";
         renderSubjectSelects();
         renderAttendance();
       } else {
+        loginScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+        appScreen.classList.remove("spring-enter");
+        shell.classList.remove("folding-to-next");
+        card.classList.remove("corners-converge");
+        content.classList.remove("folding-out");
         syncLockoutUI();
       }
     }
 
     async function handleLogin(e) {
       e.preventDefault();
-      const shell = document.getElementById("auth-shell");
-      const shutter = document.getElementById("fold-shutter");
-      shell.classList.add("pressing");
-      shutter.classList.remove("active");
-      void shutter.offsetWidth;
-      shutter.classList.add("active");
-      setTimeout(() => shell.classList.remove("pressing"), 220);
+      if (isLoggingInTransition) return;
 
       await ensureDefaultPasswordHash();
       const lockState = getLockoutState();
@@ -1680,14 +1791,35 @@
       const savedHash = localStorage.getItem(PASS_HASH_KEY);
 
       if (u === AUTH_USER && savedHash && inputHash === savedHash) {
+        isLoggingInTransition = true;
         localStorage.removeItem(LOCKOUT_KEY);
         err.style.display = "none";
         safeSaveJSON(AUTH_SESSION_KEY, { user: AUTH_USER, exp: Date.now() + SESSION_TTL_MS });
         document.getElementById("login-pass").value = "";
         pulseHaptic();
-        syncAuthView();
-        showToast("เข้าสู่ระบบสำเร็จ");
+
+        const shell = document.getElementById("auth-shell");
+        const card = document.getElementById("auth-card");
+        const content = document.getElementById("auth-content-layer");
+        const shutter = document.getElementById("fold-shutter");
+
+        content.classList.add("folding-out");
+        card.classList.add("corners-converge");
+        shell.classList.add("folding-to-next");
+        shutter.classList.remove("active");
+        void shutter.offsetWidth;
+        shutter.classList.add("active");
+
+        setTimeout(() => {
+          syncAuthView(true);
+          isLoggingInTransition = false;
+          showToast("เข้าสู่ระบบสำเร็จ");
+        }, 440);
       } else {
+        const shell = document.getElementById("auth-shell");
+        shell.classList.add("pressing");
+        setTimeout(() => shell.classList.remove("pressing"), 180);
+
         const nextFails = lockState.fails + 1;
         if (nextFails >= MAX_FAILED_ATTEMPTS) {
           safeSaveJSON(LOCKOUT_KEY, { fails: 0, until: Date.now() + LOCKOUT_DURATION_MS });
@@ -1705,13 +1837,14 @@
       document.getElementById("student-detail-modal").classList.add("hidden");
       document.getElementById("security-modal").classList.add("hidden");
       isSystemInfoMode = false;
+      isLoggingInTransition = false;
       document.getElementById("login-form").classList.remove("hidden");
       document.getElementById("system-info-view").classList.add("hidden");
       document.getElementById("auth-title").textContent = "เข้าสู่ระบบ";
       document.getElementById("auth-subtitle").textContent = "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
       document.getElementById("auth-mode-btn").textContent = "ข้อมูลระบบ ↻";
       pulseHaptic();
-      syncAuthView();
+      syncAuthView(false);
       showToast(typeof reasonMsg === "string" ? reasonMsg : "ออกจากระบบแล้ว");
     }
 
@@ -1800,7 +1933,7 @@
 
     function switchTab(name, index, btn) {
       if (!hasValidSession()) {
-        syncAuthView();
+        syncAuthView(false);
         return;
       }
       refreshSessionExp();
@@ -2193,7 +2326,7 @@
     }
 
     ensureDefaultPasswordHash().then(() => {
-      syncAuthView();
+      syncAuthView(false);
     });
   </script>
 </body>
