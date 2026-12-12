@@ -48,7 +48,6 @@
         linear-gradient(155deg, #040914 0%, var(--bg-navy) 52%, var(--bg-void) 100%);
     }
 
-    /* แสงออร่าฟุ้งโทนน้ำเงิน-ฟ้าตามคลิป */
     .ambient-glow {
       position: fixed;
       width: 340px;
@@ -71,7 +70,6 @@
       background: rgba(29, 78, 216, 0.34);
     }
 
-    /* เอฟเฟกต์คลื่นตอนกด (Ripple) */
     .ripple-host {
       position: relative;
       overflow: hidden;
@@ -118,7 +116,6 @@
     .pulse-leave { animation: pulseLeave 620ms ease-out; }
     .pulse-absent { animation: pulseAbsent 620ms ease-out; }
 
-    /* การ์ดกระจกสไตล์ Glassy Login v3 */
     .glass-card {
       background: var(--glass-card);
       backdrop-filter: blur(22px);
@@ -130,7 +127,6 @@
         inset 0 1px 0 var(--glass-shine);
     }
 
-    /* หน้าล็อกอินแบบหมุนพลิกสลับโหมดตามคลิป */
     .login-stage {
       position: relative;
       z-index: 1;
@@ -294,7 +290,6 @@
       margin-bottom: 2px;
     }
 
-    /* หน้าแอพหลัก */
     #app-screen {
       position: relative;
       z-index: 1;
@@ -398,6 +393,24 @@
       border-radius: 20px;
       padding: 14px 12px;
       margin-bottom: 14px;
+    }
+
+    .subject-banner {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .subject-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .mini-stats {
@@ -726,16 +739,16 @@
       <div id="system-info-view" class="hidden">
         <div class="system-spec-list">
           <div class="spec-item">
-            <strong>1. การเช็กชื่อแยกตามวัน</strong>
-            บันทึกสถานะ มา / สาย / ลา / ขาด ของนักเรียน 18 คน และค้นหาชื่อได้ทันที
+            <strong>1. เช็กชื่อรอบเดียว แยกตามรายวิชา</strong>
+            เลือกรายวิชาและวันที่ แล้วติ๊ก มา / สาย / ลา / ขาด ครบ 18 คน บันทึกแยกแต่ละวิชาอัตโนมัติ
           </div>
           <div class="spec-item">
-            <strong>2. การติดตามงานแยกหัวข้อ</strong>
+            <strong>2. ติดตามงานแยกหัวข้อ</strong>
             เพิ่มหัวข้องานใหม่ สลับดูทีละงาน และกดส่งแล้ว / ยังไม่ส่งรายบุคคล
           </div>
           <div class="spec-item">
-            <strong>3. สรุปผลอัตโนมัติ</strong>
-            รวมยอดเข้าเรียนสะสมและจำนวนงานค้างของแต่ละคนอัตโนมัติในเครื่อง
+            <strong>3. สรุปผลรายวิชา</strong>
+            เลือกดูยอดเข้าเรียนและงานค้างได้ทั้งรายวิชาหรือดูแยกทีละวิชา
           </div>
         </div>
         <button type="button" class="btn-cyan-glass ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
@@ -763,6 +776,12 @@
       </div>
 
       <div id="tab-attendance" class="card glass-card">
+        <div class="subject-banner">
+          <select id="att-subject" onchange="renderAttendance()" style="flex:1; min-width:150px;"></select>
+          <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." style="width:140px;" />
+          <button type="button" class="btn btn-outline ripple-host" onclick="addSubject()">+ วิชา</button>
+        </div>
+
         <div class="mini-stats">
           <div id="box-present" class="stat-box stat-present"><strong id="cnt-present">0</strong><span>มา</span></div>
           <div id="box-late" class="stat-box stat-late"><strong id="cnt-late">0</strong><span>สาย</span></div>
@@ -774,7 +793,7 @@
           <input type="date" id="att-date" onchange="renderAttendance()" />
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn btn-outline ripple-host" onclick="markAllPresent()">มาทั้งหมด</button>
-            <button type="button" class="btn btn-danger-soft ripple-host" onclick="clearCurrentDay()">ล้างวันนี้</button>
+            <button type="button" class="btn btn-danger-soft ripple-host" onclick="clearCurrentDaySubject()">ล้างรอบนี้</button>
           </div>
         </div>
 
@@ -790,7 +809,7 @@
         </div>
 
         <div id="attendance-list"></div>
-        <button type="button" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อ</button>
+        <button type="button" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อแยกตามรายวิชา</button>
       </div>
 
       <div id="tab-tasks" class="card glass-card hidden">
@@ -811,8 +830,11 @@
 
       <div id="tab-summary" class="card glass-card hidden">
         <div class="controls-bar">
-          <h3 style="margin:0; font-size:1rem; color:#e0f2fe;">สรุปการเข้าเรียนและงานค้างรายบุคคล</h3>
-          <span id="summary-days-badge" style="font-size:0.78rem; color:var(--muted);">บันทึกแล้ว 0 วัน</span>
+          <h3 style="margin:0; font-size:1rem; color:#e0f2fe;">สรุปการเข้าเรียนและงานค้าง</h3>
+          <span id="summary-sessions-badge" style="font-size:0.78rem; color:var(--muted);">บันทึกแล้ว 0 คาบ/รอบ</span>
+        </div>
+        <div class="search-row">
+          <select id="summary-subject-filter" onchange="renderSummary()" style="width:100%;"></select>
         </div>
         <div class="table-wrap">
           <table>
@@ -861,7 +883,16 @@
       "18. นางสาวพิมพ์นารา แสนป้อ"
     ];
 
-    let attendanceData = JSON.parse(localStorage.getItem("cls_att_18") || "{}");
+    const DEFAULT_SUBJECTS = [
+      "คณิตศาสตร์",
+      "วิทยาศาสตร์",
+      "ภาษาอังกฤษ",
+      "ภาษาไทย",
+      "สังคมศึกษา"
+    ];
+
+    let subjectsData = JSON.parse(localStorage.getItem("cls_subjects_18") || JSON.stringify(DEFAULT_SUBJECTS));
+    let attendanceData = JSON.parse(localStorage.getItem("cls_att_by_subj_18") || "{}");
     let tasksData = JSON.parse(localStorage.getItem("cls_tasks_18") || JSON.stringify([
       { id: 1, title: "งานที่ 1: แบบฝึกหัดบทที่ 1", done: [] },
       { id: 2, title: "งานที่ 2: ใบงานสรุปเนื้อหา", done: [] }
@@ -871,6 +902,42 @@
     let isSystemInfoMode = false;
 
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
+
+    function getSessionKey(subject, date) {
+      return `${subject}::${date}`;
+    }
+
+    function renderSubjectSelects() {
+      const attSubj = document.getElementById("att-subject");
+      const prevSubj = attSubj.value || subjectsData[0];
+      attSubj.innerHTML = subjectsData.map(s => `<option value="${s}">${s}</option>`).join("");
+      attSubj.value = subjectsData.includes(prevSubj) ? prevSubj : subjectsData[0];
+
+      const sumSubj = document.getElementById("summary-subject-filter");
+      if (sumSubj) {
+        const prevSum = sumSubj.value || "ALL";
+        sumSubj.innerHTML =
+          `<option value="ALL">สรุปทุกรายวิชารวมกัน</option>` +
+          subjectsData.map(s => `<option value="SUBJ::${s}">เฉพาะวิชา: ${s}</option>`).join("");
+        sumSubj.value = prevSum;
+      }
+    }
+
+    function addSubject() {
+      const input = document.getElementById("new-subject-input");
+      const name = input.value.trim();
+      if (!name) return;
+      pulseHaptic();
+      if (!subjectsData.includes(name)) {
+        subjectsData.push(name);
+        localStorage.setItem("cls_subjects_18", JSON.stringify(subjectsData));
+      }
+      input.value = "";
+      renderSubjectSelects();
+      document.getElementById("att-subject").value = name;
+      renderAttendance();
+      showToast("เพิ่มรายวิชา '" + name + "' แล้ว");
+    }
 
     document.addEventListener("pointerdown", function (e) {
       const host = e.target.closest(".ripple-host");
@@ -902,7 +969,7 @@
         document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
         document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "เข้าสู่ระบบ";
         document.getElementById("auth-subtitle").textContent = isSystemInfoMode
-          ? "โครงสร้างการจัดการข้อมูลห้องเรียน 18 คน"
+          ? "เช็กชื่อรอบเดียว บันทึกแยกตามรายวิชา"
           : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
         document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
         card.classList.remove("swapping");
@@ -925,6 +992,7 @@
       if (isLoggedIn) {
         document.getElementById("active-user-label").textContent = "ผู้ดูแล: " + AUTH_USER + " • ห้องเรียน 18 คน";
         document.getElementById("tab-slider").style.transform = "translateX(0%)";
+        renderSubjectSelects();
         renderAttendance();
       }
     }
@@ -992,14 +1060,18 @@
       });
       document.getElementById("tab-" + name).classList.remove("hidden");
       if (name === "tasks") renderTaskSelect();
-      if (name === "summary") renderSummary();
+      if (name === "summary") {
+        renderSubjectSelects();
+        renderSummary();
+      }
     }
 
     function renderAttendance() {
+      const subject = document.getElementById("att-subject").value;
       const date = document.getElementById("att-date").value;
       const searchVal = (document.getElementById("att-search").value || "").trim().toLowerCase();
       const filterVal = document.getElementById("att-filter").value;
-      const saved = attendanceData[date] || {};
+      const saved = attendanceData[getSessionKey(subject, date)] || {};
       currentDayStatus = {};
 
       STUDENTS.forEach((_, idx) => {
@@ -1063,21 +1135,23 @@
       showToast("ตั้งค่าเป็น 'มา' ทั้งหมดแล้ว");
     }
 
-    function clearCurrentDay() {
+    function clearCurrentDaySubject() {
       pulseHaptic();
+      const subject = document.getElementById("att-subject").value;
       const date = document.getElementById("att-date").value;
-      delete attendanceData[date];
-      localStorage.setItem("cls_att_18", JSON.stringify(attendanceData));
+      delete attendanceData[getSessionKey(subject, date)];
+      localStorage.setItem("cls_att_by_subj_18", JSON.stringify(attendanceData));
       renderAttendance();
-      showToast("ล้างข้อมูลวันที่ " + date + " แล้ว");
+      showToast("ล้างข้อมูลวิชา " + subject + " (" + date + ") แล้ว");
     }
 
     function saveAttendance() {
       pulseHaptic();
+      const subject = document.getElementById("att-subject").value;
       const date = document.getElementById("att-date").value;
-      attendanceData[date] = { ...currentDayStatus };
-      localStorage.setItem("cls_att_18", JSON.stringify(attendanceData));
-      showToast("บันทึกการเช็กชื่อวันที่ " + date + " แล้ว");
+      attendanceData[getSessionKey(subject, date)] = { ...currentDayStatus };
+      localStorage.setItem("cls_att_by_subj_18", JSON.stringify(attendanceData));
+      showToast("บันทึกวิชา " + subject + " (" + date + ") แล้ว");
     }
 
     function renderTaskSelect() {
@@ -1142,13 +1216,23 @@
     }
 
     function renderSummary() {
-      const daysCount = Object.keys(attendanceData).length;
-      document.getElementById("summary-days-badge").textContent = "บันทึกแล้ว " + daysCount + " วัน";
+      const filterVal = document.getElementById("summary-subject-filter").value;
+      const targetSubj = filterVal && filterVal.startsWith("SUBJ::") ? filterVal.replace("SUBJ::", "") : null;
+
+      const matchingKeys = Object.keys(attendanceData).filter(k => {
+        if (!targetSubj) return true;
+        return k.startsWith(targetSubj + "::");
+      });
+
+      document.getElementById("summary-sessions-badge").textContent =
+        "บันทึกแล้ว " + matchingKeys.length + " คาบ/รอบ";
+
       const tbody = document.getElementById("summary-body");
       tbody.innerHTML = "";
       STUDENTS.forEach((name, idx) => {
         let p = 0, l = 0, lv = 0, ab = 0;
-        Object.values(attendanceData).forEach(day => {
+        matchingKeys.forEach(key => {
+          const day = attendanceData[key] || {};
           if (day[idx] === "present") p++;
           else if (day[idx] === "late") l++;
           else if (day[idx] === "leave") lv++;
