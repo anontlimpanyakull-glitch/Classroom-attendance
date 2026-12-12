@@ -899,12 +899,12 @@
             เลือกรายวิชาและวันที่ แล้วติ๊ก มา / สาย / ลา / ขาด ครบ 18 คน บันทึกแยกแต่ละวิชาอัตโนมัติ
           </div>
           <div class="spec-item">
-            <strong>2. ติดตามงานแยกหัวข้อ</strong>
-            เพิ่มหัวข้องานใหม่ สลับดูทีละงาน และกดส่งแล้ว / ยังไม่ส่งรายบุคคล
+            <strong>2. ติดตามงานแยกตามรายวิชา</strong>
+            เลือกรายวิชา เพิ่มหัวข้องานเฉพาะวิชานั้น และกดส่งแล้ว / ยังไม่ส่งรายบุคคล
           </div>
           <div class="spec-item">
             <strong>3. แดชบอร์ดสรุปผลรายบุคคล</strong>
-            ดู % เข้าเรียน กดจิ้มดูรายละเอียดรายคน และก๊อปปี้สรุปส่งกลุ่มได้
+            ดู % เข้าเรียนและงานค้างแยกวิชา กดจิ้มดูรายละเอียดรายคน และก๊อปปี้สรุปส่งกลุ่มได้
           </div>
         </div>
         <button type="button" class="btn-cyan-glass ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
@@ -969,8 +969,11 @@
       </div>
 
       <div id="tab-tasks" class="card glass-card hidden">
+        <div class="subject-banner">
+          <select id="task-subject" onchange="renderTaskSelect()" style="flex:1; min-width:150px;"></select>
+        </div>
         <div class="controls-bar">
-          <input type="text" id="new-task-input" placeholder="พิมพ์ชื่องานใหม่..." style="flex:1; min-width:160px;" />
+          <input type="text" id="new-task-input" placeholder="พิมพ์ชื่องานของวิชานี้..." style="flex:1; min-width:160px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addTask()">+ เพิ่มงาน</button>
         </div>
         <div class="search-row">
@@ -1007,7 +1010,7 @@
           <div class="kpi-tile">
             <span class="kpi-label">งานค้างรวมทั้งห้อง</span>
             <strong class="kpi-val" id="kpi-pending-total" style="color:#fde68a;">0</strong>
-            <span class="kpi-sub" id="kpi-task-count">จาก 2 หัวข้องาน</span>
+            <span class="kpi-sub" id="kpi-task-count">จาก 0 หัวข้องาน</span>
           </div>
           <div class="kpi-tile">
             <span class="kpi-label">นักเรียนทั้งหมด</span>
@@ -1085,12 +1088,14 @@
       "สังคมศึกษา"
     ];
 
+    const DEFAULT_TASKS_BY_SUBJ = {
+      "คณิตศาสตร์": [{ id: 101, title: "แบบฝึกหัดบทที่ 1", done: [] }],
+      "วิทยาศาสตร์": [{ id: 201, title: "ใบงานสรุปเนื้อหาหน่วยที่ 1", done: [] }]
+    };
+
     let subjectsData = JSON.parse(localStorage.getItem("cls_subjects_18") || JSON.stringify(DEFAULT_SUBJECTS));
     let attendanceData = JSON.parse(localStorage.getItem("cls_att_by_subj_18") || "{}");
-    let tasksData = JSON.parse(localStorage.getItem("cls_tasks_18") || JSON.stringify([
-      { id: 1, title: "งานที่ 1: แบบฝึกหัดบทที่ 1", done: [] },
-      { id: 2, title: "งานที่ 2: ใบงานสรุปเนื้อหา", done: [] }
-    ]));
+    let tasksBySubject = JSON.parse(localStorage.getItem("cls_tasks_by_subj_18") || JSON.stringify(DEFAULT_TASKS_BY_SUBJ));
     let currentDayStatus = {};
     let toastTimer = null;
     let isSystemInfoMode = false;
@@ -1102,11 +1107,38 @@
       return `${subject}::${date}`;
     }
 
+    function getTasksForSubject(subject) {
+      if (!tasksBySubject[subject]) {
+        tasksBySubject[subject] = [];
+      }
+      return tasksBySubject[subject];
+    }
+
+    function getMatchingTasks(targetSubj) {
+      if (targetSubj) {
+        return getTasksForSubject(targetSubj).map(t => ({ ...t, subject: targetSubj }));
+      }
+      const all = [];
+      subjectsData.forEach(subj => {
+        getTasksForSubject(subj).forEach(t => {
+          all.push({ ...t, subject: subj });
+        });
+      });
+      return all;
+    }
+
     function renderSubjectSelects() {
       const attSubj = document.getElementById("att-subject");
-      const prevSubj = attSubj.value || subjectsData[0];
+      const prevAtt = attSubj.value || subjectsData[0];
       attSubj.innerHTML = subjectsData.map(s => `<option value="${s}">${s}</option>`).join("");
-      attSubj.value = subjectsData.includes(prevSubj) ? prevSubj : subjectsData[0];
+      attSubj.value = subjectsData.includes(prevAtt) ? prevAtt : subjectsData[0];
+
+      const taskSubj = document.getElementById("task-subject");
+      if (taskSubj) {
+        const prevTaskSubj = taskSubj.value || subjectsData[0];
+        taskSubj.innerHTML = subjectsData.map(s => `<option value="${s}">${s}</option>`).join("");
+        taskSubj.value = subjectsData.includes(prevTaskSubj) ? prevTaskSubj : subjectsData[0];
+      }
 
       const sumSubj = document.getElementById("summary-subject-filter");
       if (sumSubj) {
@@ -1164,7 +1196,7 @@
         document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
         document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "เข้าสู่ระบบ";
         document.getElementById("auth-subtitle").textContent = isSystemInfoMode
-          ? "แดชบอร์ดสรุปผลรายบุคคล & แยกวิชา"
+          ? "เช็กชื่อ & ใบงานแยกตามรายวิชา"
           : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
         document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
         card.classList.remove("swapping");
@@ -1254,7 +1286,10 @@
         document.getElementById("tab-" + id).classList.add("hidden");
       });
       document.getElementById("tab-" + name).classList.remove("hidden");
-      if (name === "tasks") renderTaskSelect();
+      if (name === "tasks") {
+        renderSubjectSelects();
+        renderTaskSelect();
+      }
       if (name === "summary") {
         renderSubjectSelects();
         renderSummary();
@@ -1350,32 +1385,42 @@
     }
 
     function renderTaskSelect() {
+      const subject = document.getElementById("task-subject").value;
+      const list = getTasksForSubject(subject);
       const sel = document.getElementById("task-select");
-      sel.innerHTML = tasksData.map((t, i) => `<option value="${i}">${t.title}</option>`).join("");
+      if (list.length === 0) {
+        sel.innerHTML = `<option value="">ยังไม่มีงานในวิชา${subject}</option>`;
+      } else {
+        sel.innerHTML = list.map((t, i) => `<option value="${i}">${t.title}</option>`).join("");
+      }
       renderTaskList();
     }
 
     function addTask() {
+      const subject = document.getElementById("task-subject").value;
       const input = document.getElementById("new-task-input");
       const title = input.value.trim();
-      if (!title) return;
+      if (!title || !subject) return;
       pulseHaptic();
-      tasksData.push({ id: Date.now(), title, done: [] });
-      localStorage.setItem("cls_tasks_18", JSON.stringify(tasksData));
+      const list = getTasksForSubject(subject);
+      list.push({ id: Date.now(), title, done: [] });
+      localStorage.setItem("cls_tasks_by_subj_18", JSON.stringify(tasksBySubject));
       input.value = "";
       renderTaskSelect();
-      document.getElementById("task-select").value = tasksData.length - 1;
+      document.getElementById("task-select").value = list.length - 1;
       renderTaskList();
-      showToast("เพิ่มหัวข้องานแล้ว");
+      showToast("เพิ่มงานในวิชา " + subject + " แล้ว");
     }
 
     function renderTaskList() {
+      const subject = document.getElementById("task-subject").value;
+      const list = getTasksForSubject(subject);
       const taskIdx = document.getElementById("task-select").value;
       const taskFilter = document.getElementById("task-filter").value;
-      const task = tasksData[taskIdx];
+      const task = list[taskIdx];
       const container = document.getElementById("task-student-list");
       if (!task) {
-        container.innerHTML = "<p style='color:var(--muted)'>ยังไม่มีหัวข้องาน</p>";
+        container.innerHTML = `<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ยังไม่มีหัวข้องานในวิชา ${subject}</div>`;
         return;
       }
       container.innerHTML = "";
@@ -1389,7 +1434,7 @@
         row.className = "student-box";
         row.innerHTML = `
           <div class="student-name">${name}</div>
-          <button type="button" class="task-check ripple-host ${isDone ? "done" : "pending"}" onclick="toggleTask(${taskIdx}, ${sIdx})">
+          <button type="button" class="task-check ripple-host ${isDone ? "done" : "pending"}" onclick="toggleTask('${subject}', ${taskIdx}, ${sIdx})">
             ${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}
           </button>
         `;
@@ -1400,17 +1445,18 @@
       }
     }
 
-    function toggleTask(taskIdx, sIdx) {
+    function toggleTask(subject, taskIdx, sIdx) {
       pulseHaptic();
-      const task = tasksData[taskIdx];
+      const task = getTasksForSubject(subject)[taskIdx];
+      if (!task) return;
       const pos = task.done.indexOf(sIdx);
       if (pos === -1) task.done.push(sIdx);
       else task.done.splice(pos, 1);
-      localStorage.setItem("cls_tasks_18", JSON.stringify(tasksData));
+      localStorage.setItem("cls_tasks_by_subj_18", JSON.stringify(tasksBySubject));
       renderTaskList();
     }
 
-    function computeStudentStats(matchingKeys) {
+    function computeStudentStats(matchingKeys, matchingTasks) {
       return STUDENTS.map((name, idx) => {
         let p = 0, l = 0, lv = 0, ab = 0;
         matchingKeys.forEach(key => {
@@ -1422,7 +1468,7 @@
         });
         const totalSessions = p + l + lv + ab;
         const rate = totalSessions > 0 ? Math.round(((p + l) / totalSessions) * 100) : 100;
-        const pendingTasks = tasksData.filter(t => !t.done.includes(idx)).length;
+        const pendingTasks = matchingTasks.filter(t => !t.done.includes(idx)).length;
         const absentOrLeave = ab + lv;
         return { idx, name, p, l, lv, ab, totalSessions, rate, pendingTasks, absentOrLeave };
       });
@@ -1439,12 +1485,13 @@
         if (!targetSubj) return true;
         return k.startsWith(targetSubj + "::");
       });
+      const matchingTasks = getMatchingTasks(targetSubj);
 
       document.getElementById("summary-sessions-badge").textContent =
         (targetSubj ? `วิชา ${targetSubj} • ` : "ทุกรายวิชา • ") +
         "บันทึกแล้ว " + matchingKeys.length + " คาบ/รอบ";
 
-      const allStats = computeStudentStats(matchingKeys);
+      const allStats = computeStudentStats(matchingKeys, matchingTasks);
 
       const sumP = allStats.reduce((a, b) => a + b.p, 0);
       const sumL = allStats.reduce((a, b) => a + b.l, 0);
@@ -1458,7 +1505,7 @@
       document.getElementById("kpi-present-total").textContent = `มา/สายรวม ${sumP + sumL} ครั้ง`;
       document.getElementById("kpi-absence-total").textContent = (sumAb + sumLv) + "";
       document.getElementById("kpi-pending-total").textContent = sumPending + "";
-      document.getElementById("kpi-task-count").textContent = `จาก ${tasksData.length} หัวข้องาน`;
+      document.getElementById("kpi-task-count").textContent = `จาก ${matchingTasks.length} หัวข้องาน`;
       document.getElementById("kpi-student-total").textContent = STUDENTS.length + " คน";
 
       let filtered = allStats.filter(s => {
@@ -1534,28 +1581,31 @@
           else if (st === "leave") lv++;
           else if (st === "absent") ab++;
         });
+        const subjTasks = getTasksForSubject(subj);
+        const subjPending = subjTasks.filter(t => !t.done.includes(studentIdx)).length;
         return `
           <div class="detail-list-item">
-            <span><strong>${subj}</strong> (${keys.length} คาบ)</span>
+            <span><strong>${subj}</strong> (${keys.length} คาบ · ค้าง ${subjPending})</span>
             <span style="color:var(--muted);">มา ${p} · สาย ${l} · ลา ${lv} · ขาด ${ab}</span>
           </div>
         `;
       }).join("");
 
-      const tasksBreakdownHtml = tasksData.map(t => {
+      const allTasks = getMatchingTasks(null);
+      const tasksBreakdownHtml = allTasks.map(t => {
         const isDone = t.done.includes(studentIdx);
         return `
           <div class="detail-list-item">
-            <span>${t.title}</span>
+            <span><strong>[${t.subject}]</strong> ${t.title}</span>
             <span style="font-weight:700; color:${isDone ? '#6ee7b7' : '#fca5a5'};">${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}</span>
           </div>
         `;
       }).join("");
 
       document.getElementById("modal-student-body").innerHTML = `
-        <div class="detail-section-title">สรุปการเข้าเรียนแยกตามรายวิชา</div>
+        <div class="detail-section-title">สรุปการเข้าเรียนและงานค้างแยกตามรายวิชา</div>
         ${subjBreakdownHtml}
-        <div class="detail-section-title">สถานะการส่งงานทั้งหมด (${tasksData.length} งาน)</div>
+        <div class="detail-section-title">สถานะการส่งงานทั้งหมด (${allTasks.length} งาน)</div>
         ${tasksBreakdownHtml || "<div style='color:var(--muted); font-size:0.8rem;'>ยังไม่มีหัวข้องาน</div>"}
       `;
 
