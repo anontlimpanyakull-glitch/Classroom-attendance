@@ -9,9 +9,9 @@
       --primary: #0284c7;
       --primary-glow: #38bdf8;
       --primary-dark: #0369a1;
-      --glass-card: rgba(255, 255, 255, 0.42);
-      --glass-row: rgba(240, 249, 255, 0.38);
-      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-card: rgba(255, 255, 255, 0.46);
+      --glass-row: rgba(240, 249, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.78);
       --text: #082f49;
       --muted: rgba(12, 74, 110, 0.76);
       --present: #10b981;
@@ -22,7 +22,7 @@
       --leave-soft: rgba(14, 165, 233, 0.18);
       --absent: #ef4444;
       --absent-soft: rgba(239, 68, 68, 0.16);
-      --soft-shadow: 0 18px 40px rgba(14, 165, 233, 0.14);
+      --soft-shadow: 0 18px 42px rgba(14, 165, 233, 0.15);
     }
 
     * {
@@ -40,13 +40,12 @@
       position: relative;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.9), transparent 46%),
+        radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.92), transparent 46%),
         radial-gradient(circle at 86% 24%, rgba(125, 211, 252, 0.65), transparent 50%),
-        radial-gradient(circle at 50% 90%, rgba(186, 230, 253, 0.75), transparent 55%),
-        linear-gradient(155deg, #f0f9ff 0%, #dff2fe 48%, #bae6fd 100%);
+        radial-gradient(circle at 50% 90%, rgba(186, 230, 253, 0.78), transparent 55%),
+        linear-gradient(155deg, #f0f9ff 0%, #e0f2fe 48%, #bae6fd 100%);
     }
 
-    /* แสงฟุ้งนุ่มนวลฟ้าน้ำทะเลออกขาว */
     .glass-orb {
       position: fixed;
       width: 320px;
@@ -60,13 +59,13 @@
     .glass-orb.one {
       top: 4%;
       left: -80px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
     }
 
     .glass-orb.two {
       bottom: 8%;
       right: -80px;
-      background: rgba(125, 211, 252, 0.55);
+      background: rgba(125, 211, 252, 0.56);
     }
 
     /* เอฟเฟกต์คลื่นตอนกด (Ripple) */
@@ -127,7 +126,6 @@
     .pulse-leave { animation: rowPulseLeave 650ms ease-out; }
     .pulse-absent { animation: rowPulseAbsent 650ms ease-out; }
 
-    /* การ์ดกระจกใสโทนฟ้าออกขาว + เงาฟุ้งนุ่มนวล */
     .glass-panel {
       background: var(--glass-card);
       backdrop-filter: blur(22px);
@@ -135,11 +133,11 @@
       border: 1px solid var(--glass-border);
       box-shadow:
         var(--soft-shadow),
-        0 0 28px rgba(255, 255, 255, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        0 0 28px rgba(255, 255, 255, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
     }
 
-    /* หน้าเข้าสู่ระบบสไตล์ Glassy */
+    /* หน้าล็อกอินแบบการ์ดเลื่อนสลับซ้าย-ขวา โทนฟ้าน้ำทะเลใสออกขาว */
     .login-wrapper {
       position: relative;
       z-index: 1;
@@ -147,73 +145,149 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .login-card {
+    .sliding-auth-shell {
+      position: relative;
       width: 100%;
-      max-width: 390px;
-      border-radius: 22px;
-      padding: 26px 22px;
+      max-width: 720px;
+      min-height: 430px;
+      border-radius: 26px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .auth-pane {
+      position: relative;
+      z-index: 1;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .auth-pane.dimmed {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .sliding-overlay {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 50%;
+      z-index: 3;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 72px 26px 26px 72px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(186, 230, 253, 0.78) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 14px 36px rgba(14, 165, 233, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sliding-auth-shell.info-mode .sliding-overlay {
+      transform: translateX(-100%);
+      border-radius: 26px 72px 72px 26px;
+    }
+
+    .sliding-overlay h2 {
+      margin: 0 0 8px;
+      font-size: 1.24rem;
+      color: var(--text);
+    }
+
+    .sliding-overlay p {
+      margin: 0 0 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      max-width: 240px;
+    }
+
+    .btn-ghost-glass {
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.14);
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .btn-ghost-glass:active {
+      transform: scale(0.95);
     }
 
     .login-card h1 {
       margin: 0 0 6px;
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       color: var(--text);
       letter-spacing: -0.2px;
     }
 
     .login-card p {
-      margin: 0 0 18px;
-      font-size: 0.85rem;
+      margin: 0 0 16px;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
     .field {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .field label {
       display: block;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text);
     }
 
     .field input {
       width: 100%;
-      padding: 11px 13px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
       border-radius: 11px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.48);
+      background: rgba(255, 255, 255, 0.56);
       box-shadow: 0 6px 16px rgba(14, 165, 233, 0.1);
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
     .field input::placeholder {
-      color: rgba(12, 74, 110, 0.48);
+      color: rgba(12, 74, 110, 0.46);
     }
 
     .field input:focus {
       outline: none;
       border-color: var(--primary);
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25), 0 8px 20px rgba(14, 165, 233, 0.16);
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24), 0 8px 20px rgba(14, 165, 233, 0.16);
     }
 
     .login-error {
       background: rgba(239, 68, 68, 0.14);
       color: #991b1b;
       border: 1px solid rgba(239, 68, 68, 0.36);
-      padding: 9px 12px;
-      border-radius: 11px;
-      font-size: 0.84rem;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: none;
     }
 
@@ -221,23 +295,63 @@
       background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
       color: #ffffff;
       width: 100%;
-      font-size: 0.96rem;
-      padding: 12px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.28);
+      font-size: 0.92rem;
+      padding: 11px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.26);
     }
 
     .login-hint {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(14, 165, 233, 0.18);
-      font-size: 0.8rem;
+      margin-top: 12px;
+      font-size: 0.78rem;
       color: var(--muted);
-      text-align: center;
     }
 
     .login-hint strong {
       color: var(--text);
+    }
+
+    .info-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .info-bullets li {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    @media (max-width: 640px) {
+      .sliding-auth-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        max-width: 390px;
+      }
+
+      .sliding-overlay {
+        position: relative;
+        left: 0;
+        width: 100%;
+        border-radius: 26px 26px 0 0;
+        padding: 20px 18px;
+        transform: none !important;
+      }
+
+      .sliding-auth-shell.info-mode .sliding-overlay {
+        border-radius: 26px 26px 0 0;
+      }
+
+      .auth-pane.mobile-hidden {
+        display: none;
+      }
     }
 
     /* หน้าแอพหลัก */
@@ -301,7 +415,6 @@
       padding: 14px 12px;
     }
 
-    /* แถบแท็บกระจกแบบมีตัวสไลด์ */
     .tabs {
       position: relative;
       display: grid;
@@ -349,7 +462,6 @@
       margin-bottom: 14px;
     }
 
-    /* กล่อง มา/สาย/ลา/ขาด กระจกใส แยกสีแต่ละสถานะ */
     .mini-stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -418,7 +530,6 @@
       margin-bottom: 12px;
     }
 
-    /* ช่องวันที่และช่องกรอกแบบกระจกฟ้าโปร่งแสงออกขาว */
     input[type="date"],
     input[type="text"],
     select {
@@ -479,7 +590,6 @@
       box-shadow: 0 6px 16px rgba(14, 165, 233, 0.12);
     }
 
-    /* รายชื่อนักเรียนเป็นกล่องกระจกขอบบางๆ เรียงซ้าย-ขวาตรงกันทุกแถว */
     #attendance-list,
     #task-student-list {
       display: flex;
@@ -512,7 +622,6 @@
       line-height: 1.3;
     }
 
-    /* ปุ่มสถานะสีโปร่งแสง มีเอฟเฟกต์เมื่อเลือก */
     .status-group {
       display: inline-flex;
       width: 164px;
@@ -667,28 +776,46 @@
   <div class="glass-orb two"></div>
 
   <div id="login-screen" class="login-wrapper">
-    <form class="login-card glass-panel" onsubmit="handleLogin(event)">
-      <h1>เข้าสู่ระบบ</h1>
-      <p>ระบบเช็กชื่อ & ติดตามงานในห้องเรียน (18 คน)</p>
+    <div id="auth-shell" class="sliding-auth-shell glass-panel login-card">
+      <form id="login-form" class="auth-pane" onsubmit="handleLogin(event)">
+        <h1>เข้าสู่ระบบ</h1>
+        <p>เช็กชื่อ & ติดตามงาน (18 คน)</p>
 
-      <div id="login-error" class="login-error">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+        <div id="login-error" class="login-error">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
 
-      <div class="field">
-        <label for="login-user">ชื่อผู้ใช้</label>
-        <input type="text" id="login-user" autocomplete="username" placeholder="admin" required />
+        <div class="field">
+          <label for="login-user">ชื่อผู้ใช้</label>
+          <input type="text" id="login-user" autocomplete="username" placeholder="admin" required />
+        </div>
+
+        <div class="field">
+          <label for="login-pass">รหัสผ่าน</label>
+          <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-glass-primary ripple-host" style="margin-top: 6px;">เข้าสู่ระบบ →</button>
+
+        <div class="login-hint">
+          บัญชีเริ่มต้น: <strong>admin</strong> / รหัสผ่าน: <strong>1234</strong>
+        </div>
+      </form>
+
+      <div id="info-pane" class="auth-pane dimmed mobile-hidden">
+        <h1>ข้อมูลระบบ</h1>
+        <p>ภาพรวมฟีเจอร์ในห้องเรียน</p>
+        <ul class="info-bullets">
+          <li><strong>เช็กชื่อรายวัน:</strong> เลือก มา / สาย / ลา / ขาด และกดมาทั้งหมดได้</li>
+          <li><strong>ติดตามงาน:</strong> เพิ่มหัวข้องานและติ๊กสถานะส่งงานรายบุคคล</li>
+          <li><strong>สรุปผลอัตโนมัติ:</strong> รวมยอดเข้าเรียนและงานค้างครบ 18 คน</li>
+        </ul>
       </div>
 
-      <div class="field">
-        <label for="login-pass">รหัสผ่าน</label>
-        <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" required />
+      <div id="sliding-overlay" class="sliding-overlay">
+        <h2 id="overlay-title">ยินดีต้อนรับ!</h2>
+        <p id="overlay-desc">ดูรายละเอียดฟีเจอร์ของระบบก่อนเข้าใช้งานได้</p>
+        <button type="button" id="overlay-toggle-btn" class="btn-ghost-glass ripple-host" onclick="toggleAuthMode()">ดูข้อมูลระบบ</button>
       </div>
-
-      <button type="submit" class="btn btn-glass-primary ripple-host" style="margin-top: 8px;">เข้าสู่ระบบ →</button>
-
-      <div class="login-hint">
-        บัญชีเริ่มต้น: <strong>admin</strong> / รหัสผ่าน: <strong>1234</strong>
-      </div>
-    </form>
+    </div>
   </div>
 
   <div id="app-screen" class="hidden">
@@ -794,6 +921,7 @@
     ]));
     let currentDayStatus = {};
     let toastTimer = null;
+    let isInfoMode = false;
 
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
 
@@ -810,6 +938,36 @@
       host.appendChild(wave);
       setTimeout(() => wave.remove(), 540);
     });
+
+    function toggleAuthMode() {
+      pulseHaptic();
+      isInfoMode = !isInfoMode;
+      const shell = document.getElementById("auth-shell");
+      const loginPane = document.getElementById("login-form");
+      const infoPane = document.getElementById("info-pane");
+      const title = document.getElementById("overlay-title");
+      const desc = document.getElementById("overlay-desc");
+      const btn = document.getElementById("overlay-toggle-btn");
+
+      shell.classList.toggle("info-mode", isInfoMode);
+      loginPane.classList.toggle("dimmed", isInfoMode);
+      infoPane.classList.toggle("dimmed", !isInfoMode);
+
+      if (window.innerWidth <= 640) {
+        loginPane.classList.toggle("mobile-hidden", isInfoMode);
+        infoPane.classList.toggle("mobile-hidden", !isInfoMode);
+      }
+
+      if (isInfoMode) {
+        title.textContent = "พร้อมเช็กชื่อหรือยัง?";
+        desc.textContent = "เลื่อนกลับไปกรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าสู่ระบบ";
+        btn.textContent = "กลับไปหน้าล็อกอิน";
+      } else {
+        title.textContent = "ยินดีต้อนรับ!";
+        desc.textContent = "ดูรายละเอียดฟีเจอร์ของระบบก่อนเข้าใช้งานได้";
+        btn.textContent = "ดูข้อมูลระบบ";
+      }
+    }
 
     function pulseHaptic() {
       if (navigator.vibrate) {
