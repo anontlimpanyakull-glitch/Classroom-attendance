@@ -11,8 +11,8 @@
       --primary-deep: #0369a1;
       --bg-void: #030711;
       --bg-navy: #071329;
-      --glass-card: rgba(9, 20, 42, 0.56);
-      --glass-row: rgba(12, 27, 56, 0.52);
+      --glass-card: rgba(9, 20, 42, 0.58);
+      --glass-row: rgba(12, 27, 56, 0.54);
       --glass-border: rgba(125, 211, 252, 0.32);
       --glass-shine: rgba(224, 242, 254, 0.45);
       --text: #f8fafc;
@@ -37,7 +37,7 @@
       margin: 0;
       min-height: 100vh;
       color: var(--text);
-      padding-bottom: 72px;
+      padding-bottom: 78px;
       line-height: 1.42;
       position: relative;
       overflow-x: hidden;
@@ -403,16 +403,6 @@
       flex-wrap: wrap;
     }
 
-    .subject-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #7dd3fc;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
     .mini-stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -642,33 +632,241 @@
       border-color: rgba(252, 165, 165, 0.45);
     }
 
-    .table-wrap {
-      overflow-x: auto;
+    /* สไตล์หน้าสรุปผลระดับโปร */
+    .summary-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-      min-width: 440px;
+    @media (min-width: 540px) {
+      .summary-kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
     }
 
-    th, td {
-      padding: 9px 6px;
-      text-align: center;
-      border-bottom: 1px solid rgba(125, 211, 252, 0.14);
-      color: var(--text);
+    .kpi-tile {
+      padding: 11px 10px;
+      border-radius: 14px;
+      background: rgba(4, 12, 28, 0.52);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    th {
-      background: rgba(14, 165, 233, 0.16);
-      color: #bae6fd;
+    .kpi-tile .kpi-label {
+      font-size: 0.73rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .kpi-tile .kpi-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .kpi-tile .kpi-sub {
+      font-size: 0.7rem;
+      color: #7dd3fc;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .watchlist-box {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.09);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .watchlist-title {
+      font-size: 0.78rem;
       font-weight: 700;
+      color: #fca5a5;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    th:first-child, td:first-child {
-      text-align: left;
-      padding-left: 8px;
+    .watchlist-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .watch-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(12, 27, 56, 0.72);
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .watch-chip:active {
+      transform: scale(0.95);
+    }
+
+    .summary-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-student-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--glass-row);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .summary-student-card:active {
+      transform: scale(0.985);
+      border-color: var(--primary-bright);
+    }
+
+    .summary-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .summary-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .rate-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      white-space: nowrap;
+    }
+
+    .rate-pill.warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .rate-pill.alert {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.48);
+    }
+
+    .progress-track {
+      height: 6px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(4, 12, 28, 0.65);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #10b981);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .summary-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      text-align: center;
+      font-size: 0.72rem;
+    }
+
+    .metric-cell {
+      padding: 4px 2px;
+      border-radius: 8px;
+      background: rgba(4, 12, 28, 0.42);
+      border: 1px solid rgba(125, 211, 252, 0.12);
+    }
+
+    .metric-cell span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.66rem;
+    }
+
+    .metric-cell strong {
+      font-size: 0.82rem;
+      color: #ffffff;
+    }
+
+    /* โมดอลดูรายละเอียดรายบุคคล */
+    .detail-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .detail-modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 84vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 20px 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .detail-section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin: 12px 0 6px;
+    }
+
+    .detail-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(4, 12, 28, 0.48);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      margin-bottom: 5px;
     }
 
     .hidden {
@@ -690,7 +888,7 @@
       font-size: 0.85rem;
       font-weight: 600;
       pointer-events: none;
-      z-index: 99;
+      z-index: 150;
       white-space: nowrap;
       box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55), 0 0 20px rgba(56, 189, 248, 0.22);
       transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
@@ -747,8 +945,8 @@
             เพิ่มหัวข้องานใหม่ สลับดูทีละงาน และกดส่งแล้ว / ยังไม่ส่งรายบุคคล
           </div>
           <div class="spec-item">
-            <strong>3. สรุปผลรายวิชา</strong>
-            เลือกดูยอดเข้าเรียนและงานค้างได้ทั้งรายวิชาหรือดูแยกทีละวิชา
+            <strong>3. แดชบอร์ดสรุปผลรายบุคคล</strong>
+            ดู % เข้าเรียน คัดคนเสี่ยงงานค้าง/ขาดลา กดเจาะลึกเป็นรายคน และก๊อปปี้สรุปส่งกลุ่มได้
           </div>
         </div>
         <button type="button" class="btn-cyan-glass ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
@@ -830,28 +1028,74 @@
 
       <div id="tab-summary" class="card glass-card hidden">
         <div class="controls-bar">
-          <h3 style="margin:0; font-size:1rem; color:#e0f2fe;">สรุปการเข้าเรียนและงานค้าง</h3>
-          <span id="summary-sessions-badge" style="font-size:0.78rem; color:var(--muted);">บันทึกแล้ว 0 คาบ/รอบ</span>
+          <div>
+            <h3 style="margin:0; font-size:1.02rem; color:#ffffff;">สรุปผลการเรียนและงานรายบุคคล</h3>
+            <span id="summary-sessions-badge" style="font-size:0.76rem; color:var(--muted);">บันทึกแล้ว 0 คาบ/รอบ</span>
+          </div>
+          <button type="button" class="btn btn-outline ripple-host" onclick="copySummaryReport()">คัดลอกรายงาน</button>
         </div>
+
+        <div class="summary-kpi-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label">อัตราเข้าเรียนเฉลี่ย</span>
+            <strong class="kpi-val" id="kpi-rate">100%</strong>
+            <span class="kpi-sub" id="kpi-present-total">มา/สายรวม 0 ครั้ง</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">ขาด / ลาสะสม</span>
+            <strong class="kpi-val" id="kpi-absence-total" style="color:#fca5a5;">0</strong>
+            <span class="kpi-sub">ครั้งตลอดรอบที่บันทึก</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">งานค้างรวมทั้งห้อง</span>
+            <strong class="kpi-val" id="kpi-pending-total" style="color:#fde68a;">0</strong>
+            <span class="kpi-sub" id="kpi-task-count">จาก 2 หัวข้องาน</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">ต้องติดตามเป็นพิเศษ</span>
+            <strong class="kpi-val" id="kpi-risk-count" style="color:#7dd3fc;">0 คน</strong>
+            <span class="kpi-sub">จิ้มที่การ์ดเพื่อดูรายละเอียด</span>
+          </div>
+        </div>
+
+        <div id="watchlist-panel" class="watchlist-box hidden">
+          <div class="watchlist-title">
+            <span>จุดโฟกัส: นักเรียนที่ค้างงานหรือขาด/ลา</span>
+            <span id="watchlist-badge">0 คน</span>
+          </div>
+          <div id="watchlist-chips" class="watchlist-chips"></div>
+        </div>
+
         <div class="search-row">
-          <select id="summary-subject-filter" onchange="renderSummary()" style="width:100%;"></select>
+          <select id="summary-subject-filter" onchange="renderSummary()" style="flex:1; min-width:155px;"></select>
+          <select id="summary-focus-filter" onchange="renderSummary()">
+            <option value="all">ทุกคน (18 คน)</option>
+            <option value="pending_only">เฉพาะคนค้างงาน</option>
+            <option value="absent_only">เฉพาะคนมีขาด/ลา</option>
+          </select>
+          <select id="summary-sort" onchange="renderSummary()">
+            <option value="index">เรียงตามเลขที่</option>
+            <option value="rate_asc">เรียง % น้อยไปมาก</option>
+            <option value="pending_desc">เรียงค้างงานมากไปน้อย</option>
+          </select>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>เลขที่ / ชื่อ</th>
-                <th>มา</th>
-                <th>สาย</th>
-                <th>ลา</th>
-                <th>ขาด</th>
-                <th>ค้างงาน</th>
-              </tr>
-            </thead>
-            <tbody id="summary-body"></tbody>
-          </table>
+
+        <div class="search-row" style="margin-top:-4px;">
+          <input type="search" id="summary-search" placeholder="ค้นหาชื่อในหน้าสรุป..." oninput="renderSummary()" style="width:100%;" />
         </div>
+
+        <div id="summary-card-list" class="summary-card-list"></div>
       </div>
+    </div>
+  </div>
+
+  <div id="student-detail-modal" class="detail-modal-backdrop hidden" onclick="closeStudentModal(event)">
+    <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="modal-student-name">รายละเอียดนักเรียน</h3>
+        <button type="button" class="btn btn-outline ripple-host" onclick="closeStudentModal()">ปิด</button>
+      </div>
+      <div id="modal-student-body"></div>
     </div>
   </div>
 
@@ -900,6 +1144,7 @@
     let currentDayStatus = {};
     let toastTimer = null;
     let isSystemInfoMode = false;
+    let lastSummaryReportText = "";
 
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
 
@@ -969,7 +1214,7 @@
         document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
         document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "เข้าสู่ระบบ";
         document.getElementById("auth-subtitle").textContent = isSystemInfoMode
-          ? "เช็กชื่อรอบเดียว บันทึกแยกตามรายวิชา"
+          ? "แดชบอร์ดสรุปผลรายบุคคล & แยกวิชา"
           : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
         document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
         card.classList.remove("swapping");
@@ -1215,21 +1460,8 @@
       renderTaskList();
     }
 
-    function renderSummary() {
-      const filterVal = document.getElementById("summary-subject-filter").value;
-      const targetSubj = filterVal && filterVal.startsWith("SUBJ::") ? filterVal.replace("SUBJ::", "") : null;
-
-      const matchingKeys = Object.keys(attendanceData).filter(k => {
-        if (!targetSubj) return true;
-        return k.startsWith(targetSubj + "::");
-      });
-
-      document.getElementById("summary-sessions-badge").textContent =
-        "บันทึกแล้ว " + matchingKeys.length + " คาบ/รอบ";
-
-      const tbody = document.getElementById("summary-body");
-      tbody.innerHTML = "";
-      STUDENTS.forEach((name, idx) => {
+    function computeStudentStats(matchingKeys) {
+      return STUDENTS.map((name, idx) => {
         let p = 0, l = 0, lv = 0, ab = 0;
         matchingKeys.forEach(key => {
           const day = attendanceData[key] || {};
@@ -1238,18 +1470,196 @@
           else if (day[idx] === "leave") lv++;
           else if (day[idx] === "absent") ab++;
         });
+        const totalSessions = p + l + lv + ab;
+        const rate = totalSessions > 0 ? Math.round(((p + l) / totalSessions) * 100) : 100;
         const pendingTasks = tasksData.filter(t => !t.done.includes(idx)).length;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${name}</td>
-          <td style="color:#6ee7b7; font-weight:600;">${p}</td>
-          <td style="color:#fde68a; font-weight:600;">${l}</td>
-          <td style="color:#7dd3fc; font-weight:600;">${lv}</td>
-          <td style="color:#fca5a5; font-weight:600;">${ab}</td>
-          <td style="font-weight:700; color:${pendingTasks > 0 ? '#fca5a5' : '#6ee7b7'}">${pendingTasks}</td>
-        `;
-        tbody.appendChild(tr);
+        const absentOrLeave = ab + lv;
+        const needsAttention = pendingTasks > 0 || absentOrLeave > 0;
+        return { idx, name, p, l, lv, ab, totalSessions, rate, pendingTasks, absentOrLeave, needsAttention };
       });
+    }
+
+    function renderSummary() {
+      const filterVal = document.getElementById("summary-subject-filter").value;
+      const targetSubj = filterVal && filterVal.startsWith("SUBJ::") ? filterVal.replace("SUBJ::", "") : null;
+      const focusFilter = document.getElementById("summary-focus-filter").value;
+      const sortMode = document.getElementById("summary-sort").value;
+      const searchVal = (document.getElementById("summary-search").value || "").trim().toLowerCase();
+
+      const matchingKeys = Object.keys(attendanceData).filter(k => {
+        if (!targetSubj) return true;
+        return k.startsWith(targetSubj + "::");
+      });
+
+      document.getElementById("summary-sessions-badge").textContent =
+        (targetSubj ? `วิชา ${targetSubj} • ` : "ทุกรายวิชา • ") +
+        "บันทึกแล้ว " + matchingKeys.length + " คาบ/รอบ";
+
+      const allStats = computeStudentStats(matchingKeys);
+
+      // อัปเดต KPI ด้านบน
+      const sumP = allStats.reduce((a, b) => a + b.p, 0);
+      const sumL = allStats.reduce((a, b) => a + b.l, 0);
+      const sumLv = allStats.reduce((a, b) => a + b.lv, 0);
+      const sumAb = allStats.reduce((a, b) => a + b.ab, 0);
+      const sumSessions = sumP + sumL + sumLv + sumAb;
+      const avgRate = sumSessions > 0 ? Math.round(((sumP + sumL) / sumSessions) * 100) : 100;
+      const sumPending = allStats.reduce((a, b) => a + b.pendingTasks, 0);
+      const riskStudents = allStats.filter(s => s.needsAttention);
+
+      document.getElementById("kpi-rate").textContent = avgRate + "%";
+      document.getElementById("kpi-present-total").textContent = `มา/สายรวม ${sumP + sumL} ครั้ง`;
+      document.getElementById("kpi-absence-total").textContent = (sumAb + sumLv) + "";
+      document.getElementById("kpi-pending-total").textContent = sumPending + "";
+      document.getElementById("kpi-task-count").textContent = `จาก ${tasksData.length} หัวข้องาน`;
+      document.getElementById("kpi-risk-count").textContent = riskStudents.length + " คน";
+
+      // กล่อง Watchlist คนที่ต้องดูแลเป็นพิเศษ
+      const watchPanel = document.getElementById("watchlist-panel");
+      const watchChips = document.getElementById("watchlist-chips");
+      document.getElementById("watchlist-badge").textContent = riskStudents.length + " คน";
+      if (riskStudents.length > 0) {
+        watchPanel.classList.remove("hidden");
+        watchChips.innerHTML = riskStudents.map(s => {
+          const tags = [];
+          if (s.pendingTasks > 0) tags.push(`ค้าง ${s.pendingTasks}`);
+          if (s.absentOrLeave > 0) tags.push(`ขาด/ลา ${s.absentOrLeave}`);
+          return `<button type="button" class="watch-chip" onclick="openStudentModal(${s.idx})">${s.name} • ${tags.join(", ")}</button>`;
+        }).join("");
+      } else {
+        watchPanel.classList.add("hidden");
+        watchChips.innerHTML = "";
+      }
+
+      // กรองและเรียงลำดับรายบุคคล
+      let filtered = allStats.filter(s => {
+        if (searchVal && !s.name.toLowerCase().includes(searchVal)) return false;
+        if (focusFilter === "pending_only" && s.pendingTasks === 0) return false;
+        if (focusFilter === "absent_only" && s.absentOrLeave === 0) return false;
+        return true;
+      });
+
+      if (sortMode === "rate_asc") {
+        filtered.sort((a, b) => a.rate - b.rate || b.pendingTasks - a.pendingTasks);
+      } else if (sortMode === "pending_desc") {
+        filtered.sort((a, b) => b.pendingTasks - a.pendingTasks || a.rate - b.rate);
+      } else {
+        filtered.sort((a, b) => a.idx - b.idx);
+      }
+
+      const listEl = document.getElementById("summary-card-list");
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบข้อมูลนักเรียนที่ตรงกับตัวกรอง</div>";
+      } else {
+        filtered.forEach(s => {
+          const pillClass = s.rate >= 85 ? "" : s.rate >= 70 ? "warn" : "alert";
+          const card = document.createElement("div");
+          card.className = "summary-student-card";
+          card.onclick = () => openStudentModal(s.idx);
+          card.innerHTML = `
+            <div class="summary-top-row">
+              <div class="summary-name">${s.name}</div>
+              <span class="rate-pill ${pillClass}">เข้าเรียน ${s.rate}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${s.rate}%;"></div>
+            </div>
+            <div class="summary-metrics-row">
+              <div class="metric-cell"><span>มา</span><strong style="color:#6ee7b7;">${s.p}</strong></div>
+              <div class="metric-cell"><span>สาย</span><strong style="color:#fde68a;">${s.l}</strong></div>
+              <div class="metric-cell"><span>ลา</span><strong style="color:#7dd3fc;">${s.lv}</strong></div>
+              <div class="metric-cell"><span>ขาด</span><strong style="color:#fca5a5;">${s.ab}</strong></div>
+              <div class="metric-cell"><span>ค้างงาน</span><strong style="color:${s.pendingTasks > 0 ? '#fca5a5' : '#6ee7b7'};">${s.pendingTasks}</strong></div>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      // เตรียมข้อความสรุปสำหรับคัดลอกส่งแชต
+      const headerLabel = targetSubj ? `วิชา ${targetSubj}` : "ทุกรายวิชา";
+      const lines = [
+        `📊 สรุปผลห้องเรียน (18 คน) — ${headerLabel}`,
+        `อัตราเข้าเรียนเฉลี่ย: ${avgRate}% | ขาด/ลารวม: ${sumAb + sumLv} | งานค้างรวม: ${sumPending}`,
+        "----------------------------------------"
+      ];
+      allStats.forEach(s => {
+        lines.push(`${s.name} | เข้าเรียน ${s.rate}% (มา ${s.p} สาย ${s.l} ลา ${s.lv} ขาด ${s.ab}) | ค้างงาน ${s.pendingTasks}`);
+      });
+      lastSummaryReportText = lines.join("\n");
+    }
+
+    function openStudentModal(studentIdx) {
+      pulseHaptic();
+      const name = STUDENTS[studentIdx];
+      document.getElementById("modal-student-name").textContent = name;
+
+      const subjBreakdownHtml = subjectsData.map(subj => {
+        const keys = Object.keys(attendanceData).filter(k => k.startsWith(subj + "::"));
+        let p = 0, l = 0, lv = 0, ab = 0;
+        keys.forEach(k => {
+          const st = (attendanceData[k] || {})[studentIdx];
+          if (st === "present") p++;
+          else if (st === "late") l++;
+          else if (st === "leave") lv++;
+          else if (st === "absent") ab++;
+        });
+        return `
+          <div class="detail-list-item">
+            <span><strong>${subj}</strong> (${keys.length} คาบ)</span>
+            <span style="color:var(--muted);">มา ${p} · สาย ${l} · ลา ${lv} · ขาด ${ab}</span>
+          </div>
+        `;
+      }).join("");
+
+      const tasksBreakdownHtml = tasksData.map(t => {
+        const isDone = t.done.includes(studentIdx);
+        return `
+          <div class="detail-list-item">
+            <span>${t.title}</span>
+            <span style="font-weight:700; color:${isDone ? '#6ee7b7' : '#fca5a5'};">${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("modal-student-body").innerHTML = `
+        <div class="detail-section-title">สรุปการเข้าเรียนแยกตามรายวิชา</div>
+        ${subjBreakdownHtml}
+        <div class="detail-section-title">สถานะการส่งงานทั้งหมด (${tasksData.length} งาน)</div>
+        ${tasksBreakdownHtml || "<div style='color:var(--muted); font-size:0.8rem;'>ยังไม่มีหัวข้องาน</div>"}
+      `;
+
+      document.getElementById("student-detail-modal").classList.remove("hidden");
+    }
+
+    function closeStudentModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("student-detail-modal").classList.add("hidden");
+    }
+
+    function copySummaryReport() {
+      pulseHaptic();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummaryReportText)
+          .then(() => showToast("คัดลอกรายงานสรุปแล้ว"))
+          .catch(() => fallbackCopy(lastSummaryReportText));
+      } else {
+        fallbackCopy(lastSummaryReportText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("คัดลอกรายงานสรุปแล้ว");
     }
 
     syncAuthView();
