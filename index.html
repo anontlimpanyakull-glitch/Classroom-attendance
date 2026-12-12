@@ -231,7 +231,7 @@
       border: 1px solid rgba(248, 113, 113, 0.45);
       padding: 9px 12px;
       border-radius: 11px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 12px;
       display: none;
@@ -251,7 +251,12 @@
       transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
 
-    .btn-cyan-glass:active {
+    .btn-cyan-glass:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-cyan-glass:active:not(:disabled) {
       transform: scale(0.96);
     }
 
@@ -259,9 +264,10 @@
       margin-top: 15px;
       padding-top: 12px;
       border-top: 1px solid rgba(125, 211, 252, 0.16);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--muted);
       text-align: center;
+      line-height: 1.5;
     }
 
     .login-hint strong {
@@ -310,7 +316,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     header h1 {
@@ -321,17 +328,23 @@
 
     header p {
       margin: 2px 0 0;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
 
     .btn-logout {
       background: rgba(14, 165, 233, 0.14);
       color: #e0f2fe;
       border: 1px solid rgba(125, 211, 252, 0.35);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -403,6 +416,22 @@
       flex-wrap: wrap;
     }
 
+    .lock-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .lock-pill.locked {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
     .mini-stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -457,6 +486,7 @@
 
     input[type="date"],
     input[type="text"],
+    input[type="password"],
     input[type="search"],
     select {
       padding: 9px 11px;
@@ -471,6 +501,7 @@
 
     input[type="date"]:focus,
     input[type="text"]:focus,
+    input[type="password"]:focus,
     input[type="search"]:focus,
     select:focus {
       outline: none;
@@ -489,7 +520,12 @@
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
     }
 
-    .btn:active {
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn:active:not(:disabled) {
       transform: scale(0.95);
     }
 
@@ -571,11 +607,16 @@
       transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .status-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .status-btn:last-child {
       border-right: none;
     }
 
-    .status-btn:active {
+    .status-btn:active:not(:disabled) {
       transform: scale(0.9);
     }
 
@@ -825,6 +866,7 @@
       background: rgba(4, 12, 28, 0.48);
       border: 1px solid rgba(125, 211, 252, 0.16);
       margin-bottom: 5px;
+      gap: 8px;
     }
 
     .hidden {
@@ -877,33 +919,34 @@
 
         <div class="field">
           <label for="login-user">ชื่อผู้ใช้</label>
-          <input type="text" id="login-user" autocomplete="username" placeholder="admin" required />
+          <input type="text" id="login-user" autocomplete="username" placeholder="admin" maxlength="40" required />
         </div>
 
         <div class="field">
           <label for="login-pass">รหัสผ่าน</label>
-          <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" required />
+          <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" maxlength="64" required />
         </div>
 
-        <button type="submit" class="btn-cyan-glass ripple-host" style="margin-top: 8px;">Sign In →</button>
+        <button type="submit" id="btn-signin" class="btn-cyan-glass ripple-host" style="margin-top: 8px;">Sign In →</button>
 
         <div class="login-hint">
-          บัญชีเริ่มต้น: <strong>admin</strong> / รหัสผ่าน: <strong>1234</strong>
+          บัญชีเริ่มต้น: <strong>admin</strong> / รหัสผ่าน: <strong>1234</strong><br />
+          <span>แฮช SHA-256 + ล็อกกันเดารหัส + หมดอายุเซสชันอัตโนมัติ</span>
         </div>
       </form>
 
       <div id="system-info-view" class="hidden">
         <div class="system-spec-list">
           <div class="spec-item">
-            <strong>1. เช็กชื่อรอบเดียว แยกตามรายวิชา</strong>
-            เลือกรายวิชาและวันที่ แล้วติ๊ก มา / สาย / ลา / ขาด ครบ 18 คน บันทึกแยกแต่ละวิชาอัตโนมัติ
+            <strong>ความปลอดภัยระดับเบราว์เซอร์</strong>
+            เก็บรหัสผ่านแบบ SHA-256 Hash ล็อกชั่วคราวเมื่อกรอกผิดซ้ำ 5 ครั้ง และตัดเซสชันอัตโนมัติเมื่อหมดเวลาหรือซ่อนแอปนาน
           </div>
           <div class="spec-item">
-            <strong>2. ติดตามงานแยกตามรายวิชา</strong>
-            เลือกรายวิชา เพิ่มหัวข้องานเฉพาะวิชานั้น และกดส่งแล้ว / ยังไม่ส่งรายบุคคล
+            <strong>เช็กชื่อ & ใบงานแยกตามรายวิชา</strong>
+            แยกข้อมูลชัดเจนตามรายวิชา มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ และตรวจสอบความถูกต้องของข้อมูลทุกครั้ง
           </div>
           <div class="spec-item">
-            <strong>3. แดชบอร์ดสรุปผลรายบุคคล</strong>
+            <strong>แดชบอร์ดสรุปผลรายบุคคล</strong>
             ดู % เข้าเรียนและงานค้างแยกวิชา กดจิ้มดูรายละเอียดรายคน และก๊อปปี้สรุปส่งกลุ่มได้
           </div>
         </div>
@@ -919,7 +962,10 @@
           <h1>ระบบเช็กชื่อ & ติดตามงาน</h1>
           <p id="active-user-label">สมาชิกห้องเรียน 18 คน</p>
         </div>
-        <button type="button" class="btn-logout ripple-host" onclick="handleLogout()">ออกจากระบบ</button>
+        <div class="header-actions">
+          <button type="button" class="btn-logout ripple-host" onclick="openSecurityModal()">รหัสผ่าน</button>
+          <button type="button" class="btn-logout ripple-host" onclick="handleLogout()">ออกจากระบบ</button>
+        </div>
       </div>
     </header>
 
@@ -934,7 +980,7 @@
       <div id="tab-attendance" class="card glass-card">
         <div class="subject-banner">
           <select id="att-subject" onchange="renderAttendance()" style="flex:1; min-width:150px;"></select>
-          <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." style="width:140px;" />
+          <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." maxlength="40" style="width:140px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addSubject()">+ วิชา</button>
         </div>
 
@@ -947,9 +993,11 @@
 
         <div class="controls-bar">
           <input type="date" id="att-date" onchange="renderAttendance()" />
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-outline ripple-host" onclick="markAllPresent()">มาทั้งหมด</button>
-            <button type="button" class="btn btn-danger-soft ripple-host" onclick="clearCurrentDaySubject()">ล้างรอบนี้</button>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span id="session-lock-badge" class="lock-pill">เปิดแก้ไข</span>
+            <button type="button" id="btn-toggle-lock" class="btn btn-outline ripple-host" onclick="toggleSessionLock()">ล็อกรอบ</button>
+            <button type="button" id="btn-mark-all" class="btn btn-outline ripple-host" onclick="markAllPresent()">มาทั้งหมด</button>
+            <button type="button" id="btn-clear-day" class="btn btn-danger-soft ripple-host" onclick="clearCurrentDaySubject()">ล้างรอบนี้</button>
           </div>
         </div>
 
@@ -965,7 +1013,7 @@
         </div>
 
         <div id="attendance-list"></div>
-        <button type="button" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อแยกตามรายวิชา</button>
+        <button type="button" id="btn-save-att" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อแยกตามรายวิชา</button>
       </div>
 
       <div id="tab-tasks" class="card glass-card hidden">
@@ -973,7 +1021,7 @@
           <select id="task-subject" onchange="renderTaskSelect()" style="flex:1; min-width:150px;"></select>
         </div>
         <div class="controls-bar">
-          <input type="text" id="new-task-input" placeholder="พิมพ์ชื่องานของวิชานี้..." style="flex:1; min-width:160px;" />
+          <input type="text" id="new-task-input" placeholder="พิมพ์ชื่องานของวิชานี้..." maxlength="80" style="flex:1; min-width:160px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addTask()">+ เพิ่มงาน</button>
         </div>
         <div class="search-row">
@@ -1052,12 +1100,46 @@
     </div>
   </div>
 
+  <div id="security-modal" class="detail-modal-backdrop hidden" onclick="closeSecurityModal(event)">
+    <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>ตั้งค่าความปลอดภัยบัญชี</h3>
+        <button type="button" class="btn btn-outline ripple-host" onclick="closeSecurityModal()">ปิด</button>
+      </div>
+      <form onsubmit="handleChangePassword(event)">
+        <div class="field">
+          <label for="old-pass">รหัสผ่านปัจจุบัน</label>
+          <input type="password" id="old-pass" required />
+        </div>
+        <div class="field">
+          <label for="new-pass">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label>
+          <input type="password" id="new-pass" minlength="4" maxlength="64" required />
+        </div>
+        <div class="field">
+          <label for="confirm-pass">ยืนยันรหัสผ่านใหม่</label>
+          <input type="password" id="confirm-pass" minlength="4" maxlength="64" required />
+        </div>
+        <button type="submit" class="btn btn-primary ripple-host" style="margin-top:4px;">บันทึกรหัสผ่านใหม่</button>
+      </form>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(125,211,252,0.16); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:0.76rem; color:var(--muted);">รีเซ็ตรหัสกลับเป็น 1234</span>
+        <button type="button" class="btn btn-danger-soft ripple-host" onclick="resetDefaultPassword()">รีเซ็ตรหัสผ่าน</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast">บันทึกเรียบร้อยแล้ว</div>
 
   <script>
     const AUTH_USER = "admin";
-    const AUTH_PASS = "1234";
-    const AUTH_KEY = "cls_auth_logged_in_18";
+    const DEFAULT_PLAIN_PASS = "1234";
+    const PASS_HASH_KEY = "cls_pass_hash_v1";
+    const AUTH_SESSION_KEY = "cls_auth_session_v1";
+    const LOCKOUT_KEY = "cls_auth_lockout_v1";
+    const SESSION_TTL_MS = 60 * 60 * 1000;
+    const BACKGROUND_LOCK_MS = 10 * 60 * 1000;
+    const MAX_FAILED_ATTEMPTS = 5;
+    const LOCKOUT_DURATION_MS = 30 * 1000;
 
     const STUDENTS = [
       "1. นายกฤติเดช เงินแก้ว",
@@ -1093,13 +1175,76 @@
       "วิทยาศาสตร์": [{ id: 201, title: "ใบงานสรุปเนื้อหาหน่วยที่ 1", done: [] }]
     };
 
-    let subjectsData = JSON.parse(localStorage.getItem("cls_subjects_18") || JSON.stringify(DEFAULT_SUBJECTS));
-    let attendanceData = JSON.parse(localStorage.getItem("cls_att_by_subj_18") || "{}");
-    let tasksBySubject = JSON.parse(localStorage.getItem("cls_tasks_by_subj_18") || JSON.stringify(DEFAULT_TASKS_BY_SUBJ));
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSaveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        showToast("พื้นที่จัดเก็บของเบราว์เซอร์เต็ม");
+      }
+    }
+
+    async function sha256Hex(text) {
+      const salt = "cls18_salt_2026::";
+      const enc = new TextEncoder().encode(salt + text);
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function ensureDefaultPasswordHash() {
+      const existing = localStorage.getItem(PASS_HASH_KEY);
+      if (!existing) {
+        const h = await sha256Hex(DEFAULT_PLAIN_PASS);
+        localStorage.setItem(PASS_HASH_KEY, h);
+      }
+    }
+
+    let subjectsData = safeLoadJSON("cls_subjects_18", DEFAULT_SUBJECTS);
+    if (!Array.isArray(subjectsData) || subjectsData.length === 0) {
+      subjectsData = [...DEFAULT_SUBJECTS];
+    }
+    subjectsData = subjectsData.map(s => String(s).trim()).filter(Boolean).slice(0, 50);
+
+    let attendanceData = safeLoadJSON("cls_att_by_subj_18", {});
+    if (typeof attendanceData !== "object" || Array.isArray(attendanceData) || !attendanceData) {
+      attendanceData = {};
+    }
+
+    let lockedSessions = safeLoadJSON("cls_locked_sessions_v1", {});
+    if (typeof lockedSessions !== "object" || Array.isArray(lockedSessions) || !lockedSessions) {
+      lockedSessions = {};
+    }
+
+    let tasksBySubject = safeLoadJSON("cls_tasks_by_subj_18", DEFAULT_TASKS_BY_SUBJ);
+    if (typeof tasksBySubject !== "object" || Array.isArray(tasksBySubject) || !tasksBySubject) {
+      tasksBySubject = { ...DEFAULT_TASKS_BY_SUBJ };
+    }
+
     let currentDayStatus = {};
     let toastTimer = null;
     let isSystemInfoMode = false;
     let lastSummaryReportText = "";
+    let hiddenAtTimestamp = null;
+    let lockoutInterval = null;
 
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
 
@@ -1107,8 +1252,50 @@
       return `${subject}::${date}`;
     }
 
+    function isSessionLocked(subject, date) {
+      return Boolean(lockedSessions[getSessionKey(subject, date)]);
+    }
+
+    function updateLockUI() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      const locked = isSessionLocked(subject, date);
+      const badge = document.getElementById("session-lock-badge");
+      const btn = document.getElementById("btn-toggle-lock");
+      const markAllBtn = document.getElementById("btn-mark-all");
+      const clearBtn = document.getElementById("btn-clear-day");
+      const saveBtn = document.getElementById("btn-save-att");
+
+      badge.textContent = locked ? "ล็อกรอบแล้ว" : "เปิดแก้ไข";
+      badge.classList.toggle("locked", locked);
+      btn.textContent = locked ? "ปลดล็อก" : "ล็อกรอบ";
+      markAllBtn.disabled = locked;
+      clearBtn.disabled = locked;
+      saveBtn.disabled = locked;
+
+      document.querySelectorAll("#attendance-list .status-btn").forEach(b => {
+        b.disabled = locked;
+      });
+    }
+
+    function toggleSessionLock() {
+      pulseHaptic();
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      const key = getSessionKey(subject, date);
+      if (lockedSessions[key]) {
+        delete lockedSessions[key];
+        showToast("ปลดล็อกรอบเช็กชื่อแล้ว");
+      } else {
+        lockedSessions[key] = true;
+        showToast("ล็อกรอบเช็กชื่อกันแก้ไขแล้ว");
+      }
+      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+      updateLockUI();
+    }
+
     function getTasksForSubject(subject) {
-      if (!tasksBySubject[subject]) {
+      if (!Array.isArray(tasksBySubject[subject])) {
         tasksBySubject[subject] = [];
       }
       return tasksBySubject[subject];
@@ -1130,13 +1317,13 @@
     function renderSubjectSelects() {
       const attSubj = document.getElementById("att-subject");
       const prevAtt = attSubj.value || subjectsData[0];
-      attSubj.innerHTML = subjectsData.map(s => `<option value="${s}">${s}</option>`).join("");
+      attSubj.innerHTML = subjectsData.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
       attSubj.value = subjectsData.includes(prevAtt) ? prevAtt : subjectsData[0];
 
       const taskSubj = document.getElementById("task-subject");
       if (taskSubj) {
         const prevTaskSubj = taskSubj.value || subjectsData[0];
-        taskSubj.innerHTML = subjectsData.map(s => `<option value="${s}">${s}</option>`).join("");
+        taskSubj.innerHTML = subjectsData.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
         taskSubj.value = subjectsData.includes(prevTaskSubj) ? prevTaskSubj : subjectsData[0];
       }
 
@@ -1145,7 +1332,7 @@
         const prevSum = sumSubj.value || "ALL";
         sumSubj.innerHTML =
           `<option value="ALL">สรุปทุกรายวิชารวมกัน</option>` +
-          subjectsData.map(s => `<option value="SUBJ::${s}">เฉพาะวิชา: ${s}</option>`).join("");
+          subjectsData.map(s => `<option value="SUBJ::${escapeHtml(s)}">เฉพาะวิชา: ${escapeHtml(s)}</option>`).join("");
         sumSubj.value = prevSum;
       }
     }
@@ -1157,7 +1344,7 @@
       pulseHaptic();
       if (!subjectsData.includes(name)) {
         subjectsData.push(name);
-        localStorage.setItem("cls_subjects_18", JSON.stringify(subjectsData));
+        safeSaveJSON("cls_subjects_18", subjectsData);
       }
       input.value = "";
       renderSubjectSelects();
@@ -1212,8 +1399,58 @@
       setTimeout(() => box.classList.remove("bump"), 220);
     }
 
+    function hasValidSession() {
+      const sess = safeLoadJSON(AUTH_SESSION_KEY, null);
+      if (!sess || sess.user !== AUTH_USER || typeof sess.exp !== "number") return false;
+      if (Date.now() > sess.exp) {
+        localStorage.removeItem(AUTH_SESSION_KEY);
+        return false;
+      }
+      return true;
+    }
+
+    function refreshSessionExp() {
+      if (!hasValidSession()) return;
+      safeSaveJSON(AUTH_SESSION_KEY, { user: AUTH_USER, exp: Date.now() + SESSION_TTL_MS });
+    }
+
+    function getLockoutState() {
+      const state = safeLoadJSON(LOCKOUT_KEY, { fails: 0, until: 0 });
+      return {
+        fails: Number(state.fails) || 0,
+        until: Number(state.until) || 0
+      };
+    }
+
+    function syncLockoutUI() {
+      const errEl = document.getElementById("login-error");
+      const signBtn = document.getElementById("btn-signin");
+      const state = getLockoutState();
+      const remainingMs = state.until - Date.now();
+
+      if (remainingMs > 0) {
+        const sec = Math.ceil(remainingMs / 1000);
+        signBtn.disabled = true;
+        errEl.style.display = "block";
+        errEl.textContent = `กรอกรหัสผิดเกินกำหนด ระบบล็อกชั่วคราวอีก ${sec} วินาที`;
+        if (!lockoutInterval) {
+          lockoutInterval = setInterval(syncLockoutUI, 500);
+        }
+      } else {
+        signBtn.disabled = false;
+        if (lockoutInterval) {
+          clearInterval(lockoutInterval);
+          lockoutInterval = null;
+        }
+        if (errEl.textContent.startsWith("กรอกรหัสผิดเกินกำหนด")) {
+          errEl.style.display = "none";
+          errEl.textContent = "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+        }
+      }
+    }
+
     function syncAuthView() {
-      const isLoggedIn = localStorage.getItem(AUTH_KEY) === "true";
+      const isLoggedIn = hasValidSession();
       document.getElementById("login-screen").classList.toggle("hidden", isLoggedIn);
       document.getElementById("app-screen").classList.toggle("hidden", !isLoggedIn);
       if (isLoggedIn) {
@@ -1221,29 +1458,51 @@
         document.getElementById("tab-slider").style.transform = "translateX(0%)";
         renderSubjectSelects();
         renderAttendance();
+      } else {
+        syncLockoutUI();
       }
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
+      await ensureDefaultPasswordHash();
+      const lockState = getLockoutState();
+      if (lockState.until > Date.now()) {
+        syncLockoutUI();
+        return;
+      }
+
       const u = document.getElementById("login-user").value.trim();
       const p = document.getElementById("login-pass").value;
       const err = document.getElementById("login-error");
+      const inputHash = await sha256Hex(p);
+      const savedHash = localStorage.getItem(PASS_HASH_KEY);
 
-      if (u === AUTH_USER && p === AUTH_PASS) {
+      if (u === AUTH_USER && savedHash && inputHash === savedHash) {
+        localStorage.removeItem(LOCKOUT_KEY);
         err.style.display = "none";
-        localStorage.setItem(AUTH_KEY, "true");
+        safeSaveJSON(AUTH_SESSION_KEY, { user: AUTH_USER, exp: Date.now() + SESSION_TTL_MS });
         document.getElementById("login-pass").value = "";
         pulseHaptic();
         syncAuthView();
         showToast("เข้าสู่ระบบสำเร็จ");
       } else {
-        err.style.display = "block";
+        const nextFails = lockState.fails + 1;
+        if (nextFails >= MAX_FAILED_ATTEMPTS) {
+          safeSaveJSON(LOCKOUT_KEY, { fails: 0, until: Date.now() + LOCKOUT_DURATION_MS });
+          syncLockoutUI();
+        } else {
+          safeSaveJSON(LOCKOUT_KEY, { fails: nextFails, until: 0 });
+          err.style.display = "block";
+          err.textContent = `ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (ผิดแล้ว ${nextFails}/${MAX_FAILED_ATTEMPTS} ครั้ง)`;
+        }
       }
     }
 
-    function handleLogout() {
-      localStorage.removeItem(AUTH_KEY);
+    function handleLogout(reasonMsg) {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById("student-detail-modal").classList.add("hidden");
+      document.getElementById("security-modal").classList.add("hidden");
       isSystemInfoMode = false;
       document.getElementById("login-form").classList.remove("hidden");
       document.getElementById("system-info-view").classList.add("hidden");
@@ -1252,7 +1511,68 @@
       document.getElementById("auth-mode-btn").textContent = "ข้อมูลระบบ ↻";
       pulseHaptic();
       syncAuthView();
-      showToast("ออกจากระบบแล้ว");
+      showToast(typeof reasonMsg === "string" ? reasonMsg : "ออกจากระบบแล้ว");
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!hasValidSession()) return;
+      if (document.hidden) {
+        hiddenAtTimestamp = Date.now();
+      } else if (hiddenAtTimestamp && (Date.now() - hiddenAtTimestamp > BACKGROUND_LOCK_MS)) {
+        hiddenAtTimestamp = null;
+        handleLogout("ล็อกอัตโนมัติเนื่องจากพักหน้าจอนาน");
+      } else {
+        hiddenAtTimestamp = null;
+        refreshSessionExp();
+      }
+    });
+
+    function openSecurityModal() {
+      pulseHaptic();
+      refreshSessionExp();
+      document.getElementById("old-pass").value = "";
+      document.getElementById("new-pass").value = "";
+      document.getElementById("confirm-pass").value = "";
+      document.getElementById("security-modal").classList.remove("hidden");
+    }
+
+    function closeSecurityModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("security-modal").classList.add("hidden");
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      await ensureDefaultPasswordHash();
+      const oldP = document.getElementById("old-pass").value;
+      const newP = document.getElementById("new-pass").value;
+      const confP = document.getElementById("confirm-pass").value;
+
+      const oldHash = await sha256Hex(oldP);
+      if (oldHash !== localStorage.getItem(PASS_HASH_KEY)) {
+        showToast("รหัสผ่านปัจจุบันไม่ถูกต้อง");
+        return;
+      }
+      if (newP.length < 4) {
+        showToast("รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร");
+        return;
+      }
+      if (newP !== confP) {
+        showToast("ยืนยันรหัสผ่านใหม่ไม่ตรงกัน");
+        return;
+      }
+      const newHash = await sha256Hex(newP);
+      localStorage.setItem(PASS_HASH_KEY, newHash);
+      refreshSessionExp();
+      document.getElementById("security-modal").classList.add("hidden");
+      showToast("เปลี่ยนรหัสผ่านเรียบร้อยแล้ว");
+    }
+
+    async function resetDefaultPassword() {
+      const h = await sha256Hex(DEFAULT_PLAIN_PASS);
+      localStorage.setItem(PASS_HASH_KEY, h);
+      document.getElementById("security-modal").classList.add("hidden");
+      showToast("รีเซ็ตรหัสผ่านเป็น 1234 แล้ว");
     }
 
     function showToast(msg) {
@@ -1260,7 +1580,7 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
     function updateAttendanceStats() {
@@ -1278,6 +1598,11 @@
     }
 
     function switchTab(name, index, btn) {
+      if (!hasValidSession()) {
+        syncAuthView();
+        return;
+      }
+      refreshSessionExp();
       pulseHaptic();
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
@@ -1302,10 +1627,12 @@
       const searchVal = (document.getElementById("att-search").value || "").trim().toLowerCase();
       const filterVal = document.getElementById("att-filter").value;
       const saved = attendanceData[getSessionKey(subject, date)] || {};
+      const validStatuses = ["present", "late", "leave", "absent"];
       currentDayStatus = {};
 
       STUDENTS.forEach((_, idx) => {
-        currentDayStatus[idx] = saved[idx] || "present";
+        const st = saved[idx];
+        currentDayStatus[idx] = validStatuses.includes(st) ? st : "present";
       });
 
       const container = document.getElementById("attendance-list");
@@ -1323,7 +1650,7 @@
         row.className = "student-box";
         row.dataset.studentIndex = idx;
         row.innerHTML = `
-          <div class="student-name">${name}</div>
+          <div class="student-name">${escapeHtml(name)}</div>
           <div class="status-group">
             ${["present:มา", "late:สาย", "leave:ลา", "absent:ขาด"].map(item => {
               const [key, label] = item.split(":");
@@ -1338,9 +1665,16 @@
         container.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบรายชื่อที่ตรงกับเงื่อนไข</div>";
       }
       updateAttendanceStats();
+      updateLockUI();
     }
 
     function setStatus(idx, status, btnEl) {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) {
+        showToast("รอบนี้ถูกล็อกอยู่ กดปลดล็อกก่อนแก้ไข");
+        return;
+      }
       pulseHaptic();
       currentDayStatus[idx] = status;
       const row = btnEl ? btnEl.closest(".student-box") : document.querySelector(`.student-box[data-student-index="${idx}"]`);
@@ -1357,6 +1691,9 @@
     }
 
     function markAllPresent() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return;
       pulseHaptic();
       STUDENTS.forEach((_, idx) => {
         currentDayStatus[idx] = "present";
@@ -1366,21 +1703,28 @@
     }
 
     function clearCurrentDaySubject() {
-      pulseHaptic();
       const subject = document.getElementById("att-subject").value;
       const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return;
+      pulseHaptic();
       delete attendanceData[getSessionKey(subject, date)];
-      localStorage.setItem("cls_att_by_subj_18", JSON.stringify(attendanceData));
+      safeSaveJSON("cls_att_by_subj_18", attendanceData);
       renderAttendance();
       showToast("ล้างข้อมูลวิชา " + subject + " (" + date + ") แล้ว");
     }
 
     function saveAttendance() {
-      pulseHaptic();
       const subject = document.getElementById("att-subject").value;
       const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return;
+      if (!date) {
+        showToast("กรุณาเลือกวันที่ก่อนบันทึก");
+        return;
+      }
+      pulseHaptic();
+      refreshSessionExp();
       attendanceData[getSessionKey(subject, date)] = { ...currentDayStatus };
-      localStorage.setItem("cls_att_by_subj_18", JSON.stringify(attendanceData));
+      safeSaveJSON("cls_att_by_subj_18", attendanceData);
       showToast("บันทึกวิชา " + subject + " (" + date + ") แล้ว");
     }
 
@@ -1389,9 +1733,9 @@
       const list = getTasksForSubject(subject);
       const sel = document.getElementById("task-select");
       if (list.length === 0) {
-        sel.innerHTML = `<option value="">ยังไม่มีงานในวิชา${subject}</option>`;
+        sel.innerHTML = `<option value="">ยังไม่มีงานในวิชา${escapeHtml(subject)}</option>`;
       } else {
-        sel.innerHTML = list.map((t, i) => `<option value="${i}">${t.title}</option>`).join("");
+        sel.innerHTML = list.map((t, i) => `<option value="${i}">${escapeHtml(t.title)}</option>`).join("");
       }
       renderTaskList();
     }
@@ -1404,7 +1748,7 @@
       pulseHaptic();
       const list = getTasksForSubject(subject);
       list.push({ id: Date.now(), title, done: [] });
-      localStorage.setItem("cls_tasks_by_subj_18", JSON.stringify(tasksBySubject));
+      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
       input.value = "";
       renderTaskSelect();
       document.getElementById("task-select").value = list.length - 1;
@@ -1415,29 +1759,31 @@
     function renderTaskList() {
       const subject = document.getElementById("task-subject").value;
       const list = getTasksForSubject(subject);
-      const taskIdx = document.getElementById("task-select").value;
+      const taskIdx = Number(document.getElementById("task-select").value);
       const taskFilter = document.getElementById("task-filter").value;
       const task = list[taskIdx];
       const container = document.getElementById("task-student-list");
       if (!task) {
-        container.innerHTML = `<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ยังไม่มีหัวข้องานในวิชา ${subject}</div>`;
+        container.innerHTML = `<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ยังไม่มีหัวข้องานในวิชา ${escapeHtml(subject)}</div>`;
         return;
       }
       container.innerHTML = "";
       let shown = 0;
+      const doneArr = Array.isArray(task.done) ? task.done : [];
       STUDENTS.forEach((name, sIdx) => {
-        const isDone = task.done.includes(sIdx);
+        const isDone = doneArr.includes(sIdx);
         if (taskFilter === "done" && !isDone) return;
         if (taskFilter === "pending" && isDone) return;
         shown++;
         const row = document.createElement("div");
         row.className = "student-box";
         row.innerHTML = `
-          <div class="student-name">${name}</div>
-          <button type="button" class="task-check ripple-host ${isDone ? "done" : "pending"}" onclick="toggleTask('${subject}', ${taskIdx}, ${sIdx})">
+          <div class="student-name">${escapeHtml(name)}</div>
+          <button type="button" class="task-check ripple-host ${isDone ? "done" : "pending"}" data-sidx="${sIdx}">
             ${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}
           </button>
         `;
+        row.querySelector(".task-check").addEventListener("click", () => toggleTask(subject, taskIdx, sIdx));
         container.appendChild(row);
       });
       if (shown === 0) {
@@ -1449,10 +1795,11 @@
       pulseHaptic();
       const task = getTasksForSubject(subject)[taskIdx];
       if (!task) return;
+      if (!Array.isArray(task.done)) task.done = [];
       const pos = task.done.indexOf(sIdx);
       if (pos === -1) task.done.push(sIdx);
       else task.done.splice(pos, 1);
-      localStorage.setItem("cls_tasks_by_subj_18", JSON.stringify(tasksBySubject));
+      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
       renderTaskList();
     }
 
@@ -1468,7 +1815,7 @@
         });
         const totalSessions = p + l + lv + ab;
         const rate = totalSessions > 0 ? Math.round(((p + l) / totalSessions) * 100) : 100;
-        const pendingTasks = matchingTasks.filter(t => !t.done.includes(idx)).length;
+        const pendingTasks = matchingTasks.filter(t => !(Array.isArray(t.done) && t.done.includes(idx))).length;
         const absentOrLeave = ab + lv;
         return { idx, name, p, l, lv, ab, totalSessions, rate, pendingTasks, absentOrLeave };
       });
@@ -1536,7 +1883,7 @@
           card.onclick = () => openStudentModal(s.idx);
           card.innerHTML = `
             <div class="summary-top-row">
-              <div class="summary-name">${s.name}</div>
+              <div class="summary-name">${escapeHtml(s.name)}</div>
               <span class="rate-pill ${pillClass}">เข้าเรียน ${s.rate}%</span>
             </div>
             <div class="progress-track">
@@ -1582,10 +1929,10 @@
           else if (st === "absent") ab++;
         });
         const subjTasks = getTasksForSubject(subj);
-        const subjPending = subjTasks.filter(t => !t.done.includes(studentIdx)).length;
+        const subjPending = subjTasks.filter(t => !(Array.isArray(t.done) && t.done.includes(studentIdx))).length;
         return `
           <div class="detail-list-item">
-            <span><strong>${subj}</strong> (${keys.length} คาบ · ค้าง ${subjPending})</span>
+            <span><strong>${escapeHtml(subj)}</strong> (${keys.length} คาบ · ค้าง ${subjPending})</span>
             <span style="color:var(--muted);">มา ${p} · สาย ${l} · ลา ${lv} · ขาด ${ab}</span>
           </div>
         `;
@@ -1593,10 +1940,10 @@
 
       const allTasks = getMatchingTasks(null);
       const tasksBreakdownHtml = allTasks.map(t => {
-        const isDone = t.done.includes(studentIdx);
+        const isDone = Array.isArray(t.done) && t.done.includes(studentIdx);
         return `
           <div class="detail-list-item">
-            <span><strong>[${t.subject}]</strong> ${t.title}</span>
+            <span><strong>[${escapeHtml(t.subject)}]</strong> ${escapeHtml(t.title)}</span>
             <span style="font-weight:700; color:${isDone ? '#6ee7b7' : '#fca5a5'};">${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}</span>
           </div>
         `;
@@ -1640,7 +1987,9 @@
       showToast("คัดลอกรายงานสรุปแล้ว");
     }
 
-    syncAuthView();
+    ensureDefaultPasswordHash().then(() => {
+      syncAuthView();
+    });
   </script>
 </body>
 </html>
