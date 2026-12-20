@@ -27,10 +27,20 @@
       --absent-soft: rgba(239, 68, 68, 0.16);
     }
 
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      margin: 0; min-height: 100vh; color: var(--text); padding-bottom: 78px; line-height: 1.42; position: relative; overflow-x: hidden;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      padding-bottom: 78px;
+      line-height: 1.42;
+      position: relative;
+      overflow-x: hidden;
       background:
         radial-gradient(circle at 18% 16%, rgba(14, 165, 233, 0.32), transparent 44%),
         radial-gradient(circle at 84% 28%, rgba(37, 99, 235, 0.28), transparent 48%),
@@ -38,104 +48,431 @@
         linear-gradient(155deg, #030916 0%, var(--bg-navy) 52%, var(--bg-void) 100%);
     }
 
-    .ambient-glow { position: fixed; width: 340px; height: 340px; border-radius: 50%; filter: blur(72px); pointer-events: none; z-index: 0; animation: floatGlow 7s ease-in-out infinite alternate; }
-    .ambient-glow.top-left { top: 4%; left: -85px; background: rgba(14, 165, 233, 0.34); }
-    .ambient-glow.bottom-right { bottom: 8%; right: -85px; background: rgba(29, 78, 216, 0.34); animation-delay: -3.5s; }
-    @keyframes floatGlow { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(16px, -18px) scale(1.08); } }
+    .ambient-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(72px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 7s ease-in-out infinite alternate;
+    }
+
+    .ambient-glow.top-left {
+      top: 4%;
+      left: -85px;
+      background: rgba(14, 165, 233, 0.34);
+    }
+
+    .ambient-glow.bottom-right {
+      bottom: 8%;
+      right: -85px;
+      background: rgba(29, 78, 216, 0.34);
+      animation-delay: -3.5s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(16px, -18px) scale(1.08); }
+    }
 
     .ripple-host { position: relative; overflow: hidden; }
 
-    .glass-card {
-      background: var(--glass-card); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 48px rgba(2, 6, 23, 0.55), 0 0 28px rgba(14, 165, 233, 0.12), inset 0 1px 0 var(--glass-shine);
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(224, 242, 254, 0.45);
+      pointer-events: none;
+      animation: rippleAnim 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    @keyframes rippleAnim { to { transform: scale(3.2); opacity: 0; } }
+
+    @keyframes pulsePresent {
+      0% { background: rgba(16, 185, 129, 0.24); box-shadow: 0 0 18px rgba(16, 185, 129, 0.26); }
+      100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
+    }
+    @keyframes pulseLate {
+      0% { background: rgba(245, 158, 11, 0.24); box-shadow: 0 0 18px rgba(245, 158, 11, 0.26); }
+      100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
+    }
+    @keyframes pulseLeave {
+      0% { background: rgba(56, 189, 248, 0.25); box-shadow: 0 0 18px rgba(56, 189, 248, 0.28); }
+      100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
+    }
+    @keyframes pulseAbsent {
+      0% { background: rgba(239, 68, 68, 0.24); box-shadow: 0 0 18px rgba(239, 68, 68, 0.26); }
+      100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
+    }
+
+    .pulse-present { animation: pulsePresent 620ms ease-out; }
+    .pulse-late { animation: pulseLate 620ms ease-out; }
+    .pulse-leave { animation: pulseLeave 620ms ease-out; }
+    .pulse-absent { animation: pulseAbsent 620ms ease-out; }
+
+    .glass-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 20px 48px rgba(2, 6, 23, 0.55),
+        0 0 28px rgba(14, 165, 233, 0.12),
+        inset 0 1px 0 var(--glass-shine);
+    }
+
+    /* ========== GLASSY V3 LOGIN STAGE ========== */
     .login-stage {
-      position: relative; z-index: 1; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
-      padding: clamp(16px, 4vw, 36px); perspective: 1400px;
-      background: radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.26), transparent 46%), radial-gradient(circle at 82% 76%, rgba(37, 99, 235, 0.32), transparent 52%), linear-gradient(155deg, #030916 0%, #071936 52%, #020611 100%);
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 36px);
+      perspective: 1400px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.26), transparent 46%),
+        radial-gradient(circle at 82% 76%, rgba(37, 99, 235, 0.32), transparent 52%),
+        linear-gradient(155deg, #030916 0%, #071936 52%, #020611 100%);
       overflow: hidden;
     }
 
     .v3-glow-ring {
-      position: relative; width: 100%; max-width: 440px; padding: 1.5px; border-radius: 28px;
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 1.5px;
+      border-radius: 28px;
       background: linear-gradient(135deg, rgba(125, 211, 252, 0.9), rgba(14, 165, 233, 0.18) 45%, rgba(56, 189, 248, 0.92));
       box-shadow: 0 28px 70px rgba(2, 6, 23, 0.85), 0 0 46px rgba(14, 165, 233, 0.28);
       animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.35s ease, opacity 0.3s ease;
     }
-    @keyframes cardEnter { 0% { opacity: 0; transform: translateY(20px) rotateX(8deg) scale(0.96); } 100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); } }
+
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translateY(20px) rotateX(8deg) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+    }
+
+    .v3-glow-ring.pressing { transform: scale(0.96) translateY(2px); }
+    .v3-glow-ring.swapping { transform: scale(0.975) rotateY(10deg); }
+    .v3-glow-ring.folding-to-next { animation: v3ExitFold 720ms cubic-bezier(0.32, 0, 0.24, 1) forwards; }
+
+    @keyframes v3ExitFold {
+      0% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.88) translateY(-14px); }
+    }
 
     .v3-glass-card {
-      position: relative; border-radius: 26.5px; padding: clamp(22px, 5vw, 30px) clamp(18px, 4.5vw, 24px) 22px;
-      background: radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.18), transparent 50%), linear-gradient(160deg, rgba(11, 27, 56, 0.9), rgba(4, 11, 24, 0.95));
-      backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); overflow: hidden;
+      position: relative;
+      border-radius: 26.5px;
+      padding: clamp(22px, 5vw, 30px) clamp(18px, 4.5vw, 24px) 22px;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.18), transparent 50%),
+        linear-gradient(160deg, rgba(11, 27, 56, 0.9), rgba(4, 11, 24, 0.95));
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      overflow: hidden;
     }
 
-    .auth-content-layer { position: relative; z-index: 2; }
+    .fold-shutter {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(125deg, rgba(56, 189, 248, 0.08) 0%, rgba(125, 211, 252, 0.34) 48%, rgba(14, 165, 233, 0.12) 100%);
+      transform: translateX(-100%) skewX(-10deg);
+    }
+    .fold-shutter.active { opacity: 1; animation: shutterSweep 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes shutterSweep {
+      0% { opacity: 0.85; transform: translateX(-105%) skewX(-10deg); }
+      45% { opacity: 1; transform: translateX(0%) skewX(0deg); }
+      100% { opacity: 0; transform: translateX(105%) skewX(10deg); }
+    }
+
+    .auth-content-layer { position: relative; z-index: 2; transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .auth-content-layer.folding-out { opacity: 0; transform: scale(0.94) translateY(6px); }
+    .auth-content-layer.unfolding-in { animation: unfoldReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes unfoldReveal {
+      0% { opacity: 0; transform: scale(0.96) translateY(-6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     .v3-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
-    .brand-lockup { display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; color: #e0f2fe; background: rgba(14, 165, 233, 0.16); border: 1px solid rgba(125, 211, 252, 0.38); margin-bottom: 12px; }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
     .brand-logo-svg { width: 22px; height: 22px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65)); }
-    .brand-pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+
+    .brand-pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
 
     .v3-header h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 1.6rem); font-weight: 800; color: #f8fafc; }
     .v3-header p { margin: 4px 0 0; font-size: 0.85rem; color: #94a3b8; }
-    .v3-pill-btn { padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(125, 211, 252, 0.36); background: rgba(14, 165, 233, 0.16); color: #e0f2fe; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .v3-pill-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      background: rgba(14, 165, 233, 0.16);
+      color: #e0f2fe;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+    .v3-pill-btn:active { transform: scale(0.93); }
 
     .v3-field { margin-bottom: 14px; }
     .v3-field label { display: block; font-size: 0.82rem; font-weight: 600; color: #e2e8f0; margin-bottom: 7px; }
     .v3-input-wrap { position: relative; display: flex; align-items: center; }
-    .v3-input-wrap input { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(3, 10, 24, 0.72); color: #f8fafc; font-size: 0.95rem; outline: none; }
+
+    .input-icon {
+      position: absolute;
+      left: 13px;
+      width: 18px;
+      height: 18px;
+      color: rgba(125, 211, 252, 0.78);
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .v3-input-wrap input {
+      width: 100%;
+      padding: 13px 14px 13px 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(3, 10, 24, 0.72);
+      color: #f8fafc;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
     .v3-input-wrap.has-toggle input { padding-right: 72px; }
     .v3-input-wrap input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22); }
-    .v3-eye-btn { position: absolute; right: 10px; padding: 6px 12px; border-radius: 10px; border: 1px solid rgba(125, 211, 252, 0.32); background: rgba(15, 23, 42, 0.85); color: #e0f2fe; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
 
-    .login-error { background: rgba(239, 68, 68, 0.18); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.45); padding: 9px 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; display: none; }
+    .v3-eye-btn {
+      position: absolute;
+      right: 10px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e0f2fe;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .login-error {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
 
     .v3-submit-btn {
-      position: relative; width: 100%; margin-top: 8px; padding: 14px 16px; border: 1px solid rgba(186, 230, 253, 0.45); border-radius: 14px;
-      background: linear-gradient(110deg, #0369a1 0%, #0284c7 35%, #0ea5e9 68%, #38bdf8 100%); background-size: 200% 100%;
-      color: #ffffff; font-size: 1rem; font-weight: 800; cursor: pointer; box-shadow: 0 12px 30px rgba(14, 165, 233, 0.42);
+      position: relative;
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 16px;
+      border: 1px solid rgba(186, 230, 253, 0.45);
+      border-radius: 14px;
+      background: linear-gradient(110deg, #0369a1 0%, #0284c7 35%, #0ea5e9 68%, #38bdf8 100%);
+      background-size: 200% 100%;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(14, 165, 233, 0.42);
+      transition: transform 0.16s ease, filter 0.15s ease, background-position 0.45s ease, box-shadow 0.25s ease;
     }
+    .v3-submit-btn:hover:not(:disabled) { background-position: 100% 0; box-shadow: 0 16px 34px rgba(56, 189, 248, 0.5); transform: translateY(-1px); }
     .v3-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .v3-submit-btn:active:not(:disabled) { transform: scale(0.96); filter: brightness(1.08); }
 
-    .v3-action-row { margin-top: 12px; padding: 12px 14px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(3, 10, 24, 0.65); border: 1px solid rgba(125, 211, 252, 0.2); font-size: 0.84rem; color: #e2e8f0; }
+    .v3-action-row {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(3, 10, 24, 0.65);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
     .v3-action-left { display: inline-flex; align-items: center; gap: 9px; }
-    .v3-google-g { font-weight: 900; font-size: 1rem; background: linear-gradient(135deg, #f97316, #facc15, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .v3-action-btn { padding: 7px 13px; border-radius: 10px; border: 1px solid rgba(125, 211, 252, 0.28); background: rgba(15, 23, 42, 0.85); color: #f8fafc; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .v3-google-g {
+      font-weight: 900;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #f97316, #facc15, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .v3-action-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .v3-footer { margin-top: 16px; text-align: center; font-size: 0.78rem; color: #94a3b8; line-height: 1.55; }
     .system-spec-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
-    .spec-item { padding: 11px 13px; border-radius: 14px; background: rgba(3, 10, 24, 0.62); border: 1px solid rgba(125, 211, 252, 0.2); font-size: 0.82rem; color: #e0f2fe; }
+    .spec-item {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(3, 10, 24, 0.62);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      font-size: 0.82rem;
+      color: #e0f2fe;
+    }
     .spec-item strong { display: block; color: #7dd3fc; margin-bottom: 2px; }
 
+    /* ========== APP SHELL ========== */
     #app-screen { position: relative; z-index: 1; }
     #app-screen.spring-enter { animation: appSpringBounce 760ms cubic-bezier(0.28, 1.38, 0.52, 1) both; }
-    @keyframes appSpringBounce { 0% { opacity: 0; transform: scale(0.9) translateY(22px); } 60% { opacity: 1; transform: scale(1.02) translateY(-3px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
 
-    header { background: rgba(9, 20, 42, 0.62); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border-bottom: 1px solid var(--glass-border); padding: 16px; }
+    @keyframes appSpringBounce {
+      0% { opacity: 0; transform: scale(0.9) translateY(22px); }
+      60% { opacity: 1; transform: scale(1.02) translateY(-3px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    header {
+      background: rgba(9, 20, 42, 0.62);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px rgba(2, 6, 23, 0.38);
+      padding: 16px;
+    }
+
     .header-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .header-brand { display: flex; align-items: center; gap: 10px; }
     header h1 { margin: 0; font-size: 1.14rem; color: var(--text); }
     header p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
     .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
-    .btn-logout { background: rgba(14, 165, 233, 0.14); color: #e0f2fe; border: 1px solid rgba(125, 211, 252, 0.35); padding: 7px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-logout {
+      background: rgba(14, 165, 233, 0.14);
+      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+    .btn-logout:active { transform: scale(0.92) translateY(1px); }
+
     .container { max-width: 960px; margin: 0 auto; padding: clamp(12px, 3vw, 20px); }
 
     .tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
-    .tab-slider { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); background: linear-gradient(90deg, rgba(2, 132, 199, 0.88) 0%, rgba(56, 189, 248, 0.82) 100%); border: 1px solid rgba(186, 230, 253, 0.52); border-radius: 10px; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); z-index: 0; }
-    .tab-btn { position: relative; z-index: 1; padding: 9px 6px; border: none; background: transparent; color: var(--muted); border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .tab-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.88) 0%, rgba(56, 189, 248, 0.82) 100%);
+      border: 1px solid rgba(186, 230, 253, 0.52);
+      border-radius: 10px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.34);
+      z-index: 0;
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      padding: 9px 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.14s ease;
+    }
+    .tab-btn:active { transform: scale(0.94); }
     .tab-btn.active { color: #ffffff; }
     .card { border-radius: 20px; padding: clamp(12px, 3vw, 18px); margin-bottom: 14px; }
     .subject-banner { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
 
-    .lock-pill { font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .lock-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
     .lock-pill.locked { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(251, 191, 36, 0.45); }
 
     .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-    .stat-box { border-radius: 12px; padding: 9px 4px; text-align: center; border: 1px solid transparent; }
+    .stat-box {
+      border-radius: 12px;
+      padding: 9px 4px;
+      text-align: center;
+      border: 1px solid transparent;
+      backdrop-filter: blur(14px);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stat-box.bump { transform: scale(1.07); }
     .stat-box strong { display: block; font-size: 1.15rem; color: #ffffff; }
     .stat-box span { font-size: 0.74rem; font-weight: 700; }
+
     .stat-present { background: var(--present-soft); border-color: rgba(52, 211, 153, 0.42); color: #6ee7b7; }
     .stat-late { background: var(--late-soft); border-color: rgba(251, 191, 36, 0.42); color: #fde68a; }
     .stat-leave { background: var(--leave-soft); border-color: rgba(125, 211, 252, 0.45); color: #7dd3fc; }
@@ -144,68 +481,218 @@
     .controls-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .search-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 
-    input[type="date"], input[type="text"], input[type="password"], input[type="search"], select {
-      padding: 9px 11px; border: 1px solid rgba(125, 211, 252, 0.28); border-radius: 11px; font-size: 0.88rem;
-      background: rgba(4, 12, 28, 0.5); color: var(--text); color-scheme: dark;
+    input[type="date"],
+    input[type="text"],
+    input[type="password"],
+    input[type="search"],
+    select {
+      padding: 9px 11px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 11px;
+      font-size: 0.88rem;
+      background: rgba(4, 12, 28, 0.5);
+      color: var(--text);
+      color-scheme: dark;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
-    .btn { padding: 9px 11px; border: none; border-radius: 11px; font-weight: 700; cursor: pointer; font-size: 0.82rem; white-space: nowrap; }
+    input[type="date"]:focus,
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="search"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary-bright);
+      background: rgba(6, 18, 40, 0.76);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn {
+      padding: 9px 11px;
+      border: none;
+      border-radius: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.15s ease;
+    }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%); color: #ffffff; width: 100%; margin-top: 12px; font-size: 0.94rem; padding: 12px; border: 1px solid rgba(186, 230, 253, 0.52); }
+    .btn:active:not(:disabled) { transform: scale(0.93) translateY(1px); filter: brightness(1.08); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      color: #ffffff;
+      width: 100%;
+      margin-top: 12px;
+      font-size: 0.94rem;
+      padding: 12px;
+      border: 1px solid rgba(186, 230, 253, 0.52);
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.32);
+    }
     .btn-outline { background: rgba(14, 165, 233, 0.15); color: #e0f2fe; border: 1px solid rgba(125, 211, 252, 0.35); }
     .btn-danger-soft { background: rgba(239, 68, 68, 0.14); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.35); }
 
     #attendance-list, #task-student-list { display: flex; flex-direction: column; gap: 7px; }
-    @media (min-width: 768px) { #attendance-list, #task-student-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+    @media (min-width: 768px) {
+      #attendance-list, #task-student-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
 
-    .student-box { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; gap: 8px; border-radius: 12px; background: var(--glass-row); border: 1px solid rgba(125, 211, 252, 0.2); }
-    .student-name { flex: 1; min-width: 0; font-size: 0.83rem; font-weight: 600; color: var(--text); }
+    .student-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      gap: 8px;
+      flex-wrap: nowrap;
+      border-radius: 12px;
+      background: var(--glass-row);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .student-name { flex: 1; min-width: 0; font-size: 0.83rem; font-weight: 600; color: var(--text); line-height: 1.3; }
 
-    .status-group { display: inline-flex; width: 164px; flex-shrink: 0; border-radius: 9px; overflow: hidden; background: rgba(4, 12, 28, 0.55); border: 1px solid rgba(125, 211, 252, 0.26); }
-    .status-btn { flex: 1; padding: 6px 0; border: none; border-right: 1px solid rgba(125, 211, 252, 0.15); background: transparent; color: var(--muted); font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .status-group {
+      display: inline-flex;
+      width: 164px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      overflow: hidden;
+      background: rgba(4, 12, 28, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+    }
+    .status-btn {
+      flex: 1;
+      padding: 6px 0;
+      border: none;
+      border-right: 1px solid rgba(125, 211, 252, 0.15);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: transform 0.14s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .status-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .status-btn:last-child { border-right: none; }
-    .status-btn.active { color: #ffffff; }
-    .status-btn.active[data-status="present"] { background: rgba(16, 185, 129, 0.72); }
-    .status-btn.active[data-status="late"] { background: rgba(245, 158, 11, 0.72); }
-    .status-btn.active[data-status="leave"] { background: rgba(56, 189, 248, 0.72); }
-    .status-btn.active[data-status="absent"] { background: rgba(239, 68, 68, 0.72); }
+    .status-btn:active:not(:disabled) { transform: scale(0.88) translateY(1px); }
+    .status-btn.active { color: #ffffff; transform: scale(1.02); }
+    .status-btn.active[data-status="present"] { background: linear-gradient(135deg, rgba(16, 185, 129, 0.55), rgba(5, 150, 105, 0.78)); }
+    .status-btn.active[data-status="late"] { background: linear-gradient(135deg, rgba(245, 158, 11, 0.58), rgba(217, 119, 6, 0.78)); }
+    .status-btn.active[data-status="leave"] { background: linear-gradient(135deg, rgba(56, 189, 248, 0.58), rgba(2, 132, 199, 0.78)); }
+    .status-btn.active[data-status="absent"] { background: linear-gradient(135deg, rgba(239, 68, 68, 0.58), rgba(185, 28, 28, 0.78)); }
 
-    .task-check { padding: 6px 12px; border-radius: 999px; border: 1px solid transparent; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .task-check { padding: 6px 12px; border-radius: 999px; border: 1px solid transparent; font-size: 0.78rem; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
     .task-check.done { background: rgba(16, 185, 129, 0.24); color: #a7f3d0; border-color: rgba(110, 231, 183, 0.5); }
     .task-check.pending { background: rgba(239, 68, 68, 0.22); color: #fecaca; border-color: rgba(252, 165, 165, 0.45); }
 
     .summary-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (min-width: 540px) { .summary-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+
     .kpi-tile { padding: 11px 10px; border-radius: 14px; background: rgba(4, 12, 28, 0.52); border: 1px solid rgba(125, 211, 252, 0.24); }
     .kpi-tile .kpi-label { font-size: 0.73rem; color: var(--muted); display: block; margin-bottom: 3px; }
     .kpi-tile .kpi-val { font-size: 1.2rem; font-weight: 800; color: #ffffff; }
     .kpi-tile .kpi-sub { font-size: 0.7rem; color: #7dd3fc; display: block; margin-top: 2px; }
 
     .summary-card-list { display: flex; flex-direction: column; gap: 8px; }
-    @media (min-width: 768px) { .summary-card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+    @media (min-width: 768px) {
+      .summary-card-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
     .summary-student-card { padding: 10px 12px; border-radius: 14px; background: var(--glass-row); border: 1px solid rgba(125, 211, 252, 0.22); cursor: pointer; }
     .summary-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
     .summary-name { font-size: 0.85rem; font-weight: 700; color: #ffffff; }
-    .rate-pill { font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.42); }
+
+    .rate-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      white-space: nowrap;
+    }
     .rate-pill.warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; border-color: rgba(251, 191, 36, 0.45); }
     .rate-pill.alert { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border-color: rgba(248, 113, 113, 0.48); }
+
     .progress-track { height: 6px; width: 100%; border-radius: 999px; background: rgba(4, 12, 28, 0.65); overflow: hidden; margin-bottom: 8px; }
     .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0284c7, #38bdf8, #10b981); }
+
     .summary-metrics-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; text-align: center; font-size: 0.72rem; }
     .metric-cell { padding: 4px 2px; border-radius: 8px; background: rgba(4, 12, 28, 0.42); border: 1px solid rgba(125, 211, 252, 0.12); }
     .metric-cell span { display: block; color: var(--muted); font-size: 0.66rem; }
     .metric-cell strong { font-size: 0.82rem; color: #ffffff; }
 
-    .detail-modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .detail-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
     .detail-modal-card { width: 100%; max-width: 440px; max-height: 84vh; overflow-y: auto; border-radius: 22px; padding: 20px 16px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .modal-head h3 { margin: 0; font-size: 1rem; color: #ffffff; }
     .detail-section-title { font-size: 0.78rem; font-weight: 700; color: #7dd3fc; margin: 12px 0 6px; }
-    .detail-list-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; padding: 7px 10px; border-radius: 10px; background: rgba(4, 12, 28, 0.48); border: 1px solid rgba(125, 211, 252, 0.16); margin-bottom: 5px; gap: 8px; }
-    .backup-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+    .detail-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(4, 12, 28, 0.48);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .backup-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     .hidden { display: none !important; }
 
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(12px); opacity: 0; background: rgba(9, 20, 42, 0.88); border: 1px solid rgba(125, 211, 252, 0.45); color: #ffffff; padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; pointer-events: none; z-index: 150; transition: opacity 0.22s ease, transform 0.25s ease; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      opacity: 0;
+      background: rgba(9, 20, 42, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      pointer-events: none;
+      z-index: 150;
+      white-space: nowrap;
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
@@ -216,15 +703,23 @@
   <div id="login-screen" class="login-stage">
     <div id="auth-shell" class="v3-glow-ring">
       <div id="auth-card" class="v3-glass-card">
+        <div id="fold-shutter" class="fold-shutter"></div>
+
         <div class="v3-header">
           <div>
             <div class="brand-lockup">
               <svg class="brand-logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <defs><linearGradient id="cpGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#10b981" /></linearGradient></defs>
+                <defs>
+                  <linearGradient id="cpGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#10b981" />
+                  </linearGradient>
+                </defs>
                 <rect x="2" y="2" width="24" height="24" rx="7" fill="rgba(7,25,54,0.9)" stroke="url(#cpGrad)" stroke-width="1.8" />
                 <path d="M6.5 14.5H10.5L12.5 9.5L15.5 18.5L17.5 14.5H21.5" stroke="url(#cpGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>ClassPulse</span><span class="brand-pulse-dot"></span>
+              <span>ClassPulse</span>
+              <span class="brand-pulse-dot"></span>
             </div>
             <h1 id="auth-title">Welcome Back</h1>
             <p id="auth-subtitle">ระบบเช็กชื่อ &amp; ติดตามงาน (18 คน)</p>
@@ -235,25 +730,66 @@
         <div id="auth-content-layer" class="auth-content-layer">
           <form id="login-form" onsubmit="handleLogin(event)">
             <div id="login-error" class="login-error">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+
             <div class="v3-field">
               <label for="login-user">ชื่อผู้ใช้</label>
-              <div class="v3-input-wrap"><input type="text" id="login-user" autocomplete="username" maxlength="40" required /></div>
+              <div class="v3-input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21a8 8 0 0 0-16 0" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                <input type="text" id="login-user" autocomplete="username" maxlength="40" required />
+              </div>
             </div>
+
             <div class="v3-field">
               <label for="login-pass">รหัสผ่าน</label>
               <div class="v3-input-wrap has-toggle">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
                 <input type="password" id="login-pass" autocomplete="current-password" maxlength="64" required />
                 <button type="button" id="toggle-pass-btn" class="v3-eye-btn" onclick="togglePasswordVisibility()">แสดง</button>
               </div>
             </div>
+
             <button type="submit" id="btn-signin" class="v3-submit-btn ripple-host">Sign In →</button>
-            <div class="v3-action-row"><span class="v3-action-left">🔒 ลืมรหัสผ่าน? / รีเซ็ตเดโม</span><button type="button" class="v3-action-btn" onclick="showResetHelp()">ช่วยเหลือ</button></div>
-            <div class="v3-action-row"><span class="v3-action-left"><span class="v3-google-g">G</span> กรอกบัญชีเดโม (admin)</span><button type="button" class="v3-action-btn" onclick="fillDemoCredentials()">เชื่อมต่อ</button></div>
-            <div class="v3-footer">PBKDF2-SHA256 + สำรอง/ส่งออกไฟล์ในเครื่อง</div>
+
+            <div class="v3-action-row">
+              <span class="v3-action-left">🔒 ลืมรหัสผ่าน? / รีเซ็ตเดโม</span>
+              <button type="button" class="v3-action-btn" onclick="showResetHelp()">ช่วยเหลือ</button>
+            </div>
+
+            <div class="v3-action-row">
+              <span class="v3-action-left"><span class="v3-google-g">G</span> กรอกบัญชีเดโม (admin)</span>
+              <button type="button" class="v3-action-btn" onclick="fillDemoCredentials()">เชื่อมต่อ</button>
+            </div>
+
+            <div class="v3-footer">
+              PBKDF2-SHA256 + ล็อกกันเดารหัส + สำรอง/ส่งออกไฟล์ในเครื่อง<br />
+              เก็บข้อมูลบนเบราว์เซอร์ (localStorage) ไม่ต้องเชื่อมต่อชีตภายนอก
+            </div>
           </form>
+
           <div id="system-info-view" class="hidden">
             <div class="system-spec-list">
-              <div class="spec-item"><strong>โหมดออฟไลน์เต็มรูปแบบ</strong>บันทึกในเครื่อง พร้อมปุ่มโหลดเดโม ม.4/1 และส่งออก CSV แบบจัดกลุ่มตามวิชา</div>
+              <div class="spec-item">
+                <strong>ความปลอดภัยระดับเบราว์เซอร์</strong>
+                แฮชรหัสผ่านด้วย PBKDF2-SHA256 (100,000 iterations) ล็อกชั่วคราวเมื่อกรอกผิดซ้ำ 5 ครั้ง และตัดเซสชันอัตโนมัติเมื่อหมดเวลา
+              </div>
+              <div class="spec-item">
+                <strong>เช็กชื่อ &amp; ใบงานแยกตามรายวิชา</strong>
+                เพิ่ม แก้ไข และย้ายข้อมูลรายวิชาอัตโนมัติ มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
+              </div>
+              <div class="spec-item">
+                <strong>สำรอง &amp; ส่งออกข้อมูลในเครื่อง</strong>
+                รองรับการส่งออก/นำเข้าไฟล์สำรอง (.json) และดาวน์โหลด CSV เช็กชื่อและงานเปิดใน Excel / Numbers ได้ทันที
+              </div>
             </div>
             <button type="button" class="v3-submit-btn ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
           </div>
@@ -266,6 +802,16 @@
     <header>
       <div class="header-inner">
         <div class="header-brand">
+          <svg class="brand-logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cpHeaderGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="rgba(7,25,54,0.9)" stroke="url(#cpHeaderGrad)" stroke-width="1.8" />
+            <path d="M6.5 14.5H10.5L12.5 9.5L15.5 18.5L17.5 14.5H21.5" stroke="url(#cpHeaderGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
           <div>
             <h1>ClassPulse • ระบบเช็กชื่อ &amp; ติดตามงาน</h1>
             <p id="active-user-label">สมาชิกห้องเรียน 18 คน • บันทึกในเครื่อง</p>
@@ -294,12 +840,14 @@
           <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." maxlength="40" style="flex:1; min-width:110px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addSubject()">+ วิชา</button>
         </div>
+
         <div class="mini-stats">
           <div id="box-present" class="stat-box stat-present"><strong id="cnt-present">0</strong><span>มา</span></div>
           <div id="box-late" class="stat-box stat-late"><strong id="cnt-late">0</strong><span>สาย</span></div>
           <div id="box-leave" class="stat-box stat-leave"><strong id="cnt-leave">0</strong><span>ลา</span></div>
           <div id="box-absent" class="stat-box stat-absent"><strong id="cnt-absent">0</strong><span>ขาด</span></div>
         </div>
+
         <div class="controls-bar">
           <input type="date" id="att-date" onchange="renderAttendance()" />
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
@@ -309,12 +857,18 @@
             <button type="button" id="btn-clear-day" class="btn btn-danger-soft ripple-host" onclick="clearCurrentDaySubject()">ล้างรอบนี้</button>
           </div>
         </div>
+
         <div class="search-row">
           <input type="search" id="att-search" placeholder="ค้นหาเลขที่หรือชื่อ..." oninput="renderAttendance()" style="flex:1; min-width:150px;" />
           <select id="att-filter" onchange="renderAttendance()">
-            <option value="all">ทุกสถานะ</option><option value="present">เฉพาะ มา</option><option value="late">เฉพาะ สาย</option><option value="leave">เฉพาะ ลา</option><option value="absent">เฉพาะ ขาด</option>
+            <option value="all">ทุกสถานะ</option>
+            <option value="present">เฉพาะ มา</option>
+            <option value="late">เฉพาะ สาย</option>
+            <option value="leave">เฉพาะ ลา</option>
+            <option value="absent">เฉพาะ ขาด</option>
           </select>
         </div>
+
         <div id="attendance-list"></div>
         <button type="button" id="btn-save-att" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อลงเครื่อง</button>
       </div>
@@ -333,7 +887,9 @@
         <div class="search-row">
           <select id="task-select" onchange="renderTaskList()" style="flex:1; min-width:160px;"></select>
           <select id="task-filter" onchange="renderTaskList()">
-            <option value="all">ทั้งหมด</option><option value="pending">ยังไม่ส่ง</option><option value="done">ส่งแล้ว</option>
+            <option value="all">ทั้งหมด</option>
+            <option value="pending">ยังไม่ส่ง</option>
+            <option value="done">ส่งแล้ว</option>
           </select>
         </div>
         <div id="task-student-list"></div>
@@ -341,40 +897,81 @@
 
       <div id="tab-summary" class="card glass-card hidden">
         <div class="controls-bar">
-          <div><h3 style="margin:0; font-size:1.02rem; color:#ffffff;">สรุปผลการเรียนและงานรายบุคคล</h3><span id="summary-sessions-badge" style="font-size:0.76rem; color:var(--muted);">บันทึกแล้ว 0 คาบ/รอบ</span></div>
+          <div>
+            <h3 style="margin:0; font-size:1.02rem; color:#ffffff;">สรุปผลการเรียนและงานรายบุคคล</h3>
+            <span id="summary-sessions-badge" style="font-size:0.76rem; color:var(--muted);">บันทึกแล้ว 0 คาบ/รอบ</span>
+          </div>
           <button type="button" class="btn btn-outline ripple-host" onclick="copySummaryReport()">คัดลอกรายงาน</button>
         </div>
+
         <div class="summary-kpi-grid">
-          <div class="kpi-tile"><span class="kpi-label">อัตราเข้าเรียนเฉลี่ย</span><strong class="kpi-val" id="kpi-rate">100%</strong><span class="kpi-sub" id="kpi-present-total">มา/สายรวม 0 ครั้ง</span></div>
-          <div class="kpi-tile"><span class="kpi-label">ขาด / ลาสะสม</span><strong class="kpi-val" id="kpi-absence-total" style="color:#fca5a5;">0</strong><span class="kpi-sub">ครั้งตลอดรอบที่บันทึก</span></div>
-          <div class="kpi-tile"><span class="kpi-label">งานค้างรวมทั้งห้อง</span><strong class="kpi-val" id="kpi-pending-total" style="color:#fde68a;">0</strong><span class="kpi-sub" id="kpi-task-count">จาก 0 หัวข้องาน</span></div>
-          <div class="kpi-tile"><span class="kpi-label">นักเรียนทั้งหมด</span><strong class="kpi-val" id="kpi-student-total" style="color:#7dd3fc;">18 คน</strong><span class="kpi-sub">จิ้มการ์ดเพื่อดูรายวิชา</span></div>
+          <div class="kpi-tile">
+            <span class="kpi-label">อัตราเข้าเรียนเฉลี่ย</span>
+            <strong class="kpi-val" id="kpi-rate">100%</strong>
+            <span class="kpi-sub" id="kpi-present-total">มา/สายรวม 0 ครั้ง</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">ขาด / ลาสะสม</span>
+            <strong class="kpi-val" id="kpi-absence-total" style="color:#fca5a5;">0</strong>
+            <span class="kpi-sub">ครั้งตลอดรอบที่บันทึก</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">งานค้างรวมทั้งห้อง</span>
+            <strong class="kpi-val" id="kpi-pending-total" style="color:#fde68a;">0</strong>
+            <span class="kpi-sub" id="kpi-task-count">จาก 0 หัวข้องาน</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">นักเรียนทั้งหมด</span>
+            <strong class="kpi-val" id="kpi-student-total" style="color:#7dd3fc;">18 คน</strong>
+            <span class="kpi-sub">จิ้มการ์ดเพื่อดูรายวิชา</span>
+          </div>
         </div>
+
         <div class="search-row">
           <select id="summary-subject-filter" onchange="renderSummary()" style="flex:1; min-width:155px;"></select>
-          <select id="summary-focus-filter" onchange="renderSummary()"><option value="all">ทุกคน (18 คน)</option><option value="pending_only">เฉพาะคนค้างงาน</option><option value="absent_only">เฉพาะคนมีขาด/ลา</option></select>
-          <select id="summary-sort" onchange="renderSummary()"><option value="index">เรียงตามเลขที่</option><option value="rate_asc">เรียง % น้อยไปมาก</option><option value="pending_desc">เรียงค้างงานมากไปน้อย</option></select>
+          <select id="summary-focus-filter" onchange="renderSummary()">
+            <option value="all">ทุกคน (18 คน)</option>
+            <option value="pending_only">เฉพาะคนค้างงาน</option>
+            <option value="absent_only">เฉพาะคนมีขาด/ลา</option>
+          </select>
+          <select id="summary-sort" onchange="renderSummary()">
+            <option value="index">เรียงตามเลขที่</option>
+            <option value="rate_asc">เรียง % น้อยไปมาก</option>
+            <option value="pending_desc">เรียงค้างงานมากไปน้อย</option>
+          </select>
         </div>
-        <div class="search-row" style="margin-top:-4px;"><input type="search" id="summary-search" placeholder="ค้นหาชื่อในหน้าสรุป..." oninput="renderSummary()" style="width:100%;" /></div>
+
+        <div class="search-row" style="margin-top:-4px;">
+          <input type="search" id="summary-search" placeholder="ค้นหาชื่อในหน้าสรุป..." oninput="renderSummary()" style="width:100%;" />
+        </div>
+
         <div id="summary-card-list" class="summary-card-list"></div>
       </div>
     </div>
   </div>
 
+  <!-- โมดัลสำรองข้อมูลและส่งออก CSV -->
   <div id="backup-modal" class="detail-modal-backdrop hidden" onclick="closeBackupModal(event)">
     <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
-      <div class="modal-head"><h3>สำรองข้อมูล &amp; ส่งออก CSV</h3><button type="button" class="btn btn-outline ripple-host" onclick="closeBackupModal()">ปิด</button></div>
+      <div class="modal-head">
+        <h3>สำรองข้อมูล &amp; ส่งออก CSV</h3>
+        <button type="button" class="btn btn-outline ripple-host" onclick="closeBackupModal()">ปิด</button>
+      </div>
+      <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">
+        ข้อมูลทั้งหมดเก็บอยู่ในเบราว์เซอร์เครื่องนี้ แนะนำให้กดส่งออกไฟล์สำรอง (.json) เก็บไว้ในแอปไฟล์หรือ iCloud เป็นระยะ
+      </p>
       <div class="detail-section-title">ทดลองเร็ว (ไม่ต้องสร้างไฟล์เอง)</div>
       <div class="backup-action-grid">
         <button type="button" class="btn btn-outline ripple-host" onclick="loadM4DemoData()">โหลดเดโม ม.4/1</button>
         <button type="button" class="btn btn-danger-soft ripple-host" onclick="resetWorkspaceData()">ล้างข้อมูลเริ่มใหม่</button>
       </div>
-      <div class="detail-section-title" style="margin-top:14px;">สำรอง / กู้คืนไฟล์ JSON</div>
+      <div class="detail-section-title" style="margin-top:14px;">สำรอง / กู้คืนข้อมูลทั้งหมด</div>
       <div class="backup-action-grid">
         <button type="button" class="btn btn-outline ripple-host" onclick="exportBackupJSON()">ส่งออกสำรอง (.json)</button>
         <button type="button" class="btn btn-outline ripple-host" onclick="document.getElementById('import-json-input').click()">นำเข้าสำรอง (.json)</button>
       </div>
       <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
+
       <div class="detail-section-title" style="margin-top:14px;">ดาวน์โหลดรายงาน Excel / Numbers (.csv)</div>
       <div class="backup-action-grid">
         <button type="button" class="btn btn-outline ripple-host" onclick="exportAttendanceCSV()">CSV เช็กชื่อ</button>
@@ -386,28 +983,55 @@
 
   <div id="student-detail-modal" class="detail-modal-backdrop hidden" onclick="closeStudentModal(event)">
     <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
-      <div class="modal-head"><h3 id="modal-student-name">รายละเอียดนักเรียน</h3><button type="button" class="btn btn-outline ripple-host" onclick="closeStudentModal()">ปิด</button></div>
+      <div class="modal-head">
+        <h3 id="modal-student-name">รายละเอียดนักเรียน</h3>
+        <button type="button" class="btn btn-outline ripple-host" onclick="closeStudentModal()">ปิด</button>
+      </div>
       <div id="modal-student-body"></div>
     </div>
   </div>
 
   <div id="security-modal" class="detail-modal-backdrop hidden" onclick="closeSecurityModal(event)">
     <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
-      <div class="modal-head"><h3>ตั้งค่าความปลอดภัยบัญชี</h3><button type="button" class="btn btn-outline ripple-host" onclick="closeSecurityModal()">ปิด</button></div>
+      <div class="modal-head">
+        <h3>ตั้งค่าความปลอดภัยบัญชี</h3>
+        <button type="button" class="btn btn-outline ripple-host" onclick="closeSecurityModal()">ปิด</button>
+      </div>
       <form onsubmit="handleChangePassword(event)">
-        <div class="v3-field"><label for="old-pass">รหัสผ่านปัจจุบัน</label><input type="password" id="old-pass" required style="width:100%;" /></div>
-        <div class="v3-field"><label for="new-pass">รหัสผ่านใหม่</label><input type="password" id="new-pass" minlength="4" maxlength="64" required style="width:100%;" /></div>
-        <div class="v3-field"><label for="confirm-pass">ยืนยันรหัสผ่านใหม่</label><input type="password" id="confirm-pass" minlength="4" maxlength="64" required style="width:100%;" /></div>
+        <div class="v3-field">
+          <label for="old-pass">รหัสผ่านปัจจุบัน</label>
+          <input type="password" id="old-pass" required style="width:100%;" />
+        </div>
+        <div class="v3-field">
+          <label for="new-pass">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label>
+          <input type="password" id="new-pass" minlength="4" maxlength="64" required style="width:100%;" />
+        </div>
+        <div class="v3-field">
+          <label for="confirm-pass">ยืนยันรหัสผ่านใหม่</label>
+          <input type="password" id="confirm-pass" minlength="4" maxlength="64" required style="width:100%;" />
+        </div>
         <button type="submit" class="btn btn-primary ripple-host" style="margin-top:4px;">บันทึกรหัสผ่านใหม่</button>
       </form>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(125,211,252,0.16); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:0.76rem; color:var(--muted);">รีเซ็ตรหัสกลับเป็น 1234</span>
+        <button type="button" class="btn btn-danger-soft ripple-host" onclick="resetDefaultPassword()">รีเซ็ตรหัสผ่าน</button>
+      </div>
     </div>
   </div>
 
   <div id="toast" class="toast">บันทึกเรียบร้อยแล้ว</div>
 
   <script>
-    const AUTH_USER = "admin", DEFAULT_PLAIN_PASS = "1234", PASS_RECORD_KEY = "cls_pass_pbkdf2_v1", AUTH_SESSION_KEY = "cls_auth_session_v1", LOCKOUT_KEY = "cls_auth_lockout_v1";
-    const SESSION_TTL_MS = 3600000, MAX_FAILED_ATTEMPTS = 5, LOCKOUT_DURATION_MS = 30000, PBKDF2_ITERATIONS = 100000;
+    const AUTH_USER = "admin";
+    const DEFAULT_PLAIN_PASS = "1234";
+    const PASS_RECORD_KEY = "cls_pass_pbkdf2_v1";
+    const AUTH_SESSION_KEY = "cls_auth_session_v1";
+    const LOCKOUT_KEY = "cls_auth_lockout_v1";
+    const SESSION_TTL_MS = 60 * 60 * 1000;
+    const BACKGROUND_LOCK_MS = 10 * 60 * 1000;
+    const MAX_FAILED_ATTEMPTS = 5;
+    const LOCKOUT_DURATION_MS = 30 * 1000;
+    const PBKDF2_ITERATIONS = 100000;
 
     const STUDENTS = [
       "1. นายกฤติเดช เงินแก้ว", "2. นายฐิติภัทร คงทอง", "3. นายมุสลิม บินหามะ", "4. นายวรยุทธ ยาโม",
@@ -450,25 +1074,100 @@
       }
     };
 
-    const DEFAULT_SUBJECTS = [...M4_DEMO_PAYLOAD.subjectsData];
-    const DEFAULT_TASKS_BY_SUBJ = JSON.parse(JSON.stringify(M4_DEMO_PAYLOAD.tasksBySubject));
+    const DEFAULT_SUBJECTS = ["คณิตศาสตร์", "วิทยาศาสตร์", "ภาษาอังกฤษ", "ภาษาไทย", "สังคมศึกษา"];
+    const DEFAULT_TASKS_BY_SUBJ = {
+      "คณิตศาสตร์": [{ id: 101, title: "แบบฝึกหัดบทที่ 1", done: [] }],
+      "วิทยาศาสตร์": [{ id: 201, title: "ใบงานสรุปเนื้อหาหน่วยที่ 1", done: [] }]
+    };
 
-    function escapeHtml(str) { return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
-    function safeLoadJSON(key, fb) { try { const r = localStorage.getItem(key); return r ? (JSON.parse(r) ?? fb) : fb; } catch { return fb; } }
-    function safeSaveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch { showToast("พื้นที่จัดเก็บเต็ม"); } }
-    function bytesToHex(buf) { return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join(""); }
-    function hexToBytes(hex) { const o = new Uint8Array(hex.length/2); for (let i=0;i<o.length;i++) o[i]=parseInt(hex.slice(i*2,i*2+2),16); return o; }
-    function constantTimeEqualHex(a,b) { if (typeof a!=="string"||typeof b!=="string"||a.length!==b.length) return false; let d=0; for(let i=0;i<a.length;i++) d|=a.charCodeAt(i)^b.charCodeAt(i); return d===0; }
-    async function derivePasswordHash(p,s,iter=PBKDF2_ITERATIONS){ const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]); const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:hexToBytes(s),iterations:iter,hash:"SHA-256"},km,256); return bytesToHex(bits); }
-    async function createPasswordRecord(p){ const s=bytesToHex(crypto.getRandomValues(new Uint8Array(16))); return {salt:s,hash:await derivePasswordHash(p,s),iter:PBKDF2_ITERATIONS}; }
-    async function ensureDefaultPasswordRecord(){ const ex=safeLoadJSON(PASS_RECORD_KEY,null); if(!ex||!ex.salt||!ex.hash){ const r=await createPasswordRecord(DEFAULT_PLAIN_PASS); safeSaveJSON(PASS_RECORD_KEY,r); return r; } return ex; }
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
 
-    let subjectsData = safeLoadJSON("cls_subjects_18", DEFAULT_SUBJECTS);
-    let attendanceData = safeLoadJSON("cls_att_by_subj_18", M4_DEMO_PAYLOAD.attendanceData);
-    let lockedSessions = safeLoadJSON("cls_locked_sessions_v1", M4_DEMO_PAYLOAD.lockedSessions);
-    let tasksBySubject = safeLoadJSON("cls_tasks_by_subj_18", DEFAULT_TASKS_BY_SUBJ);
-    let currentDayStatus = {}, toastTimer = null, isSystemInfoMode = false, lastSummaryReportText = "", lockoutInterval = null;
-    document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSaveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        showToast("พื้นที่จัดเก็บของเบราว์เซอร์เต็ม");
+      }
+    }
+
+    function bytesToHex(buf) {
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function hexToBytes(hex) {
+      const out = new Uint8Array(hex.length / 2);
+      for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+      return out;
+    }
+
+    function constantTimeEqualHex(a, b) {
+      if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+
+    async function derivePasswordHash(password, saltHex, iterations = PBKDF2_ITERATIONS) {
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+      );
+      const bits = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt: hexToBytes(saltHex), iterations, hash: "SHA-256" },
+        keyMaterial,
+        256
+      );
+      return bytesToHex(bits);
+    }
+
+    async function createPasswordRecord(password) {
+      const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+      const saltHex = bytesToHex(saltBytes);
+      const hashHex = await derivePasswordHash(password, saltHex, PBKDF2_ITERATIONS);
+      return { salt: saltHex, hash: hashHex, iter: PBKDF2_ITERATIONS };
+    }
+
+    async function ensureDefaultPasswordRecord() {
+      const existing = safeLoadJSON(PASS_RECORD_KEY, null);
+      if (!existing || !existing.salt || !existing.hash) {
+        const rec = await createPasswordRecord(DEFAULT_PLAIN_PASS);
+        safeSaveJSON(PASS_RECORD_KEY, rec);
+        return rec;
+      }
+      return existing;
+    }
+
+    // ========== สำรอง / นำเข้า JSON & ส่งออก CSV ==========
+    function openBackupModal() {
+      pulseHaptic();
+      refreshSessionExp();
+      const totalSessions = Object.keys(attendanceData).length;
+      const totalTasks = getMatchingTasks(null).length;
+      document.getElementById("backup-status-text").textContent =
+        `ข้อมูลปัจจุบัน: ${subjectsData.length} วิชา • ${totalSessions} รอบเช็กชื่อ • ${totalTasks} หัวข้องาน`;
+      document.getElementById("backup-modal").classList.remove("hidden");
+    }
+
+    function closeBackupModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("backup-modal").classList.add("hidden");
+    }
 
     function applyStateBundle(bundle, msg) {
       subjectsData = [...bundle.subjectsData];
@@ -479,135 +1178,979 @@
       safeSaveJSON("cls_att_by_subj_18", attendanceData);
       safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
       safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
-      renderSubjectSelects(); renderAttendance(); renderTaskSelect(); renderSummary();
+      renderSubjectSelects();
+      renderAttendance();
+      renderTaskSelect();
+      renderSummary();
       document.getElementById("backup-status-text").textContent = msg;
       showToast(msg);
     }
 
-    function loadM4DemoData() { applyStateBundle(M4_DEMO_PAYLOAD, "โหลดเดโม ม.4/1 (ส่งงานคละกัน) แล้ว"); }
-    function resetWorkspaceData() { applyStateBundle({ subjectsData: DEFAULT_SUBJECTS, attendanceData: {}, lockedSessions: {}, tasksBySubject: {} }, "ล้างข้อมูลเริ่มใหม่เรียบร้อยแล้ว"); }
+    function loadM4DemoData() {
+      pulseHaptic();
+      applyStateBundle(M4_DEMO_PAYLOAD, "โหลดเดโม ม.4/1 (ส่งงานคละกัน) เรียบร้อยแล้ว");
+    }
 
-    function openBackupModal() { refreshSessionExp(); document.getElementById("backup-status-text").textContent = `${subjectsData.length} วิชา • ${Object.keys(attendanceData).length} รอบเช็กชื่อ • ${getMatchingTasks(null).length} หัวข้องาน`; document.getElementById("backup-modal").classList.remove("hidden"); }
-    function closeBackupModal(e) { if (e && e.target !== e.currentTarget) return; document.getElementById("backup-modal").classList.add("hidden"); }
+    function resetWorkspaceData() {
+      pulseHaptic();
+      applyStateBundle(
+        { subjectsData: DEFAULT_SUBJECTS, attendanceData: {}, lockedSessions: {}, tasksBySubject: {} },
+        "ล้างข้อมูลเริ่มใหม่เรียบร้อยแล้ว"
+      );
+    }
 
     function downloadLocalFile(filename, content, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.href = url; link.download = filename; link.rel = "noopener";
+      link.href = url;
+      link.download = filename;
       document.body.appendChild(link);
-      link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-      setTimeout(() => { link.remove(); URL.revokeObjectURL(url); }, 2500);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
-    function csvCell(v) { return '"' + String(v ?? "").replace(/"/g, '""') + '"'; }
-    function statusToThai(s) { return ({ present:"มา", late:"สาย", leave:"ลา", absent:"ขาด" })[s] || s || "-"; }
+
+    function csvCell(val) {
+      return '"' + String(val ?? "").replace(/"/g, '""') + '"';
+    }
+
+    function statusToThai(status) {
+      return ({ present: "มา", late: "สาย", leave: "ลา", absent: "ขาด" })[status] || status || "-";
+    }
 
     function exportBackupJSON() {
+      pulseHaptic();
       const stamp = new Date().toISOString().slice(0, 10);
-      downloadLocalFile(`classpulse-backup-${stamp}.json`, JSON.stringify({ subjectsData, attendanceData, lockedSessions, tasksBySubject, students: STUDENTS }, null, 2), "application/json;charset=utf-8");
-      document.getElementById("backup-status-text").textContent = `ส่งออก classpulse-backup-${stamp}.json แล้ว`;
+      const payload = {
+        subjectsData,
+        attendanceData,
+        lockedSessions,
+        tasksBySubject,
+        students: STUDENTS,
+        exportedAt: new Date().toISOString()
+      };
+      downloadLocalFile(
+        `classpulse-backup-${stamp}.json`,
+        JSON.stringify(payload, null, 2),
+        "application/json;charset=utf-8"
+      );
+      document.getElementById("backup-status-text").textContent = `ส่งออกไฟล์สำรอง classpulse-backup-${stamp}.json แล้ว`;
+      showToast("ดาวน์โหลดไฟล์สำรอง (.json) แล้ว");
     }
 
-    function importBackupJSON(e) {
-      const file = e.target.files?.[0]; if (!file) return;
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const raw = JSON.parse(String(reader.result || "{}"));
-          const d = raw?.data && typeof raw.data === "object" ? raw.data : raw;
-          applyStateBundle({
-            subjectsData: Array.isArray(d.subjectsData) && d.subjectsData.length ? d.subjectsData : DEFAULT_SUBJECTS,
-            attendanceData: d.attendanceData || {},
-            lockedSessions: d.lockedSessions || {},
-            tasksBySubject: d.tasksBySubject || {}
-          }, `นำเข้า ${file.name} สำเร็จ`);
-        } catch { showToast("ไฟล์ไม่ถูกต้อง"); }
-        e.target.value = "";
+          const data = (raw && raw.data && typeof raw.data === "object" && !Array.isArray(raw.data)) ? raw.data : raw;
+
+          if (Array.isArray(data.subjectsData) && data.subjectsData.length > 0) {
+            subjectsData = data.subjectsData.map(s => String(s).trim()).filter(Boolean).slice(0, 50);
+            safeSaveJSON("cls_subjects_18", subjectsData);
+          }
+          if (data.attendanceData && typeof data.attendanceData === "object" && !Array.isArray(data.attendanceData)) {
+            attendanceData = data.attendanceData;
+            safeSaveJSON("cls_att_by_subj_18", attendanceData);
+          }
+          if (data.lockedSessions && typeof data.lockedSessions === "object" && !Array.isArray(data.lockedSessions)) {
+            lockedSessions = data.lockedSessions;
+            safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+          }
+          if (data.tasksBySubject && typeof data.tasksBySubject === "object" && !Array.isArray(data.tasksBySubject)) {
+            tasksBySubject = data.tasksBySubject;
+            safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+          }
+
+          renderSubjectSelects();
+          renderAttendance();
+          renderTaskSelect();
+          renderSummary();
+          document.getElementById("backup-status-text").textContent = `นำเข้าข้อมูลจาก ${file.name} เรียบร้อยแล้ว`;
+          showToast("นำเข้าข้อมูลสำรองสำเร็จ");
+        } catch {
+          showToast("ไฟล์สำรองไม่ถูกต้องหรือเสียหาย");
+        } finally {
+          event.target.value = "";
+        }
       };
       reader.readAsText(file, "utf-8");
     }
 
     function exportAttendanceCSV() {
+      pulseHaptic();
       const stamp = new Date().toISOString().slice(0, 10);
       const lines = [];
-      Object.keys(attendanceData).sort().forEach(k => {
-        const [subj, date] = k.includes("::") ? k.split("::") : [k, "-"];
-        const rec = attendanceData[k] || {};
-        lines.push([`วิชา: ${subj}`, `วันที่: ${date}`, ""].map(csvCell).join(","));
+
+      Object.keys(attendanceData).sort().forEach(key => {
+        const [subject, date] = key.includes("::") ? key.split("::") : [key, "-"];
+        const records = attendanceData[key] || {};
+
+        lines.push([`วิชา: ${subject}`, `วันที่: ${date}`, ""].map(csvCell).join(","));
         lines.push(["เลขที่", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(","));
-        STUDENTS.forEach((full, i) => {
-          const cleanName = full.replace(/^\d+\.\s*/, "").trim();
-          const st = statusToThai(rec[i] ?? rec[String(i)]);
-          lines.push([i + 1, cleanName, st].map(csvCell).join(","));
+
+        STUDENTS.forEach((fullName, idx) => {
+          const cleanName = fullName.replace(/^\d+\.\s*/, "").trim();
+          const raw = records[idx] !== undefined ? records[idx] : records[String(idx)];
+          lines.push([idx + 1, cleanName, statusToThai(raw)].map(csvCell).join(","));
         });
+
         lines.push("");
       });
-      downloadLocalFile(`classpulse-attendance-${stamp}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
-      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV เช็กชื่อ (จัดกลุ่มตามวิชา) แล้ว";
+
+      downloadLocalFile(
+        `classpulse-attendance-${stamp}.csv`,
+        "\uFEFF" + lines.join("\n"),
+        "text/csv;charset=utf-8"
+      );
+      document.getElementById("backup-status-text").textContent = `ดาวน์โหลด CSV เช็กชื่อ (จัดกลุ่มตามวิชา) แล้ว`;
+      showToast("ดาวน์โหลด CSV เช็กชื่อแล้ว");
     }
 
     function exportAssignmentsCSV() {
+      pulseHaptic();
       const stamp = new Date().toISOString().slice(0, 10);
       const lines = [];
-      Object.keys(tasksBySubject).forEach(subj => {
-        (tasksBySubject[subj] || []).forEach(task => {
-          const done = new Set((task.done || []).map(Number));
-          lines.push([`วิชา: ${subj}`, `ชื่องาน: ${task.title || ""}`, ""].map(csvCell).join(","));
+
+      Object.keys(tasksBySubject).forEach(subject => {
+        const tasks = Array.isArray(tasksBySubject[subject]) ? tasksBySubject[subject] : [];
+        tasks.forEach(task => {
+          const doneSet = new Set((task.done || []).map(Number));
+
+          lines.push([`วิชา: ${subject}`, `ชื่องาน: ${task.title || ""}`, ""].map(csvCell).join(","));
           lines.push(["เลขที่", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(","));
-          STUDENTS.forEach((full, i) => {
-            const cleanName = full.replace(/^\d+\.\s*/, "").trim();
-            lines.push([i + 1, cleanName, done.has(i) ? "ส่งแล้ว" : "ยังไม่ส่ง"].map(csvCell).join(","));
+
+          STUDENTS.forEach((fullName, idx) => {
+            const cleanName = fullName.replace(/^\d+\.\s*/, "").trim();
+            lines.push([
+              idx + 1,
+              cleanName,
+              doneSet.has(idx) ? "ส่งแล้ว" : "ยังไม่ส่ง"
+            ].map(csvCell).join(","));
           });
+
           lines.push("");
         });
       });
-      downloadLocalFile(`classpulse-assignments-${stamp}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
-      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV ติดตามงาน (จัดกลุ่มตามวิชา) แล้ว";
+
+      downloadLocalFile(
+        `classpulse-assignments-${stamp}.csv`,
+        "\uFEFF" + lines.join("\n"),
+        "text/csv;charset=utf-8"
+      );
+      document.getElementById("backup-status-text").textContent = `ดาวน์โหลด CSV ติดตามงาน (จัดกลุ่มตามวิชา) แล้ว`;
+      showToast("ดาวน์โหลด CSV ติดตามงานแล้ว");
     }
 
-    function getSessionKey(s,d){return `${s}::${d}`;}
-    function isSessionLocked(s,d){return Boolean(lockedSessions[getSessionKey(s,d)]);}
-    function getTasksForSubject(s){if(!Array.isArray(tasksBySubject[s]))tasksBySubject[s]=[];return tasksBySubject[s];}
-    function getMatchingTasks(t){if(t)return getTasksForSubject(t).map(x=>({...x,subject:t}));const a=[];subjectsData.forEach(s=>getTasksForSubject(s).forEach(x=>a.push({...x,subject:s})));return a;}
-    function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200);}
-    function togglePasswordVisibility(){const i=document.getElementById("login-pass"),b=document.getElementById("toggle-pass-btn");const h=i.type==="password";i.type=h?"text":"password";b.textContent=h?"ซ่อน":"แสดง";}
-    function fillDemoCredentials(){document.getElementById("login-user").value=AUTH_USER;document.getElementById("login-pass").value=DEFAULT_PLAIN_PASS;showToast("กรอกข้อมูลเดโมแล้ว");}
-    function showResetHelp(){fillDemoCredentials();showToast("รหัสผ่านเริ่มต้นคือ 1234");}
-    function toggleAuthMode(){isSystemInfoMode=!isSystemInfoMode;document.getElementById("login-form").classList.toggle("hidden",isSystemInfoMode);document.getElementById("system-info-view").classList.toggle("hidden",!isSystemInfoMode);document.getElementById("auth-mode-btn").textContent=isSystemInfoMode?"ล็อกอิน ↻":"ข้อมูลระบบ ↻";}
-    function hasValidSession(){const s=safeLoadJSON(AUTH_SESSION_KEY,null);if(!s||s.user!==AUTH_USER||typeof s.exp!=="number"||Date.now()>s.exp){localStorage.removeItem(AUTH_SESSION_KEY);return false;}return true;}
-    function refreshSessionExp(){if(hasValidSession())safeSaveJSON(AUTH_SESSION_KEY,{user:AUTH_USER,exp:Date.now()+SESSION_TTL_MS});}
-    function getLockoutState(){const s=safeLoadJSON(LOCKOUT_KEY,{fails:0,until:0});return{fails:Number(s.fails)||0,until:Number(s.until)||0};}
-    function syncLockoutUI(){const e=document.getElementById("login-error"),b=document.getElementById("btn-signin"),rem=getLockoutState().until-Date.now();if(rem>0){b.disabled=true;e.style.display="block";e.textContent=`ล็อกชั่วคราวอีก ${Math.ceil(rem/1000)} วินาที`;if(!lockoutInterval)lockoutInterval=setInterval(syncLockoutUI,500);}else{b.disabled=false;clearInterval(lockoutInterval);lockoutInterval=null;}}
-    function syncAuthView(anim){const ok=hasValidSession();document.getElementById("login-screen").classList.toggle("hidden",ok);document.getElementById("app-screen").classList.toggle("hidden",!ok);if(ok){if(anim){const a=document.getElementById("app-screen");a.classList.remove("spring-enter");void a.offsetWidth;a.classList.add("spring-enter");}renderSubjectSelects();renderAttendance();}else syncLockoutUI();}
-    async function handleLogin(e){e.preventDefault();const rec=await ensureDefaultPasswordRecord();if(getLockoutState().until>Date.now()){syncLockoutUI();return;}const u=document.getElementById("login-user").value.trim(),p=document.getElementById("login-pass").value,err=document.getElementById("login-error");const ok=constantTimeEqualHex(u,AUTH_USER)&&constantTimeEqualHex(await derivePasswordHash(p,rec.salt,rec.iter||PBKDF2_ITERATIONS),rec.hash);if(ok){localStorage.removeItem(LOCKOUT_KEY);err.style.display="none";safeSaveJSON(AUTH_SESSION_KEY,{user:AUTH_USER,exp:Date.now()+SESSION_TTL_MS});document.getElementById("login-pass").value="";syncAuthView(true);showToast("เข้าสู่ระบบสำเร็จ");}else{const n=getLockoutState().fails+1;if(n>=MAX_FAILED_ATTEMPTS){safeSaveJSON(LOCKOUT_KEY,{fails:0,until:Date.now()+LOCKOUT_DURATION_MS});syncLockoutUI();}else{safeSaveJSON(LOCKOUT_KEY,{fails:n,until:0});err.style.display="block";err.textContent=`รหัสผ่านไม่ถูกต้อง (${n}/${MAX_FAILED_ATTEMPTS})`;}}}
-    function handleLogout(){localStorage.removeItem(AUTH_SESSION_KEY);["student-detail-modal","security-modal","backup-modal"].forEach(id=>document.getElementById(id).classList.add("hidden"));syncAuthView(false);showToast("ออกจากระบบแล้ว");}
-    function openSecurityModal(){refreshSessionExp();document.getElementById("security-modal").classList.remove("hidden");}
-    function closeSecurityModal(e){if(e&&e.target!==e.currentTarget)return;document.getElementById("security-modal").classList.add("hidden");}
-    async function handleChangePassword(e){e.preventDefault();const rec=await ensureDefaultPasswordRecord();const o=document.getElementById("old-pass").value,n=document.getElementById("new-pass").value,c=document.getElementById("confirm-pass").value;if(!constantTimeEqualHex(await derivePasswordHash(o,rec.salt,rec.iter||PBKDF2_ITERATIONS),rec.hash))return showToast("รหัสเดิมไม่ถูกต้อง");if(n!==c)return showToast("ยืนยันรหัสไม่ตรงกัน");safeSaveJSON(PASS_RECORD_KEY,await createPasswordRecord(n));document.getElementById("security-modal").classList.add("hidden");showToast("เปลี่ยนรหัสผ่านแล้ว");}
-    function renderSubjectSelects(){const a=document.getElementById("att-subject"),pa=a.value||subjectsData[0];a.innerHTML=subjectsData.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");a.value=subjectsData.includes(pa)?pa:subjectsData[0];const t=document.getElementById("task-subject"),pt=t.value||subjectsData[0];t.innerHTML=subjectsData.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");t.value=subjectsData.includes(pt)?pt:subjectsData[0];const u=document.getElementById("summary-subject-filter"),pu=u.value||"ALL";u.innerHTML=`<option value="ALL">สรุปทุกรายวิชารวมกัน</option>`+subjectsData.map(s=>`<option value="SUBJ::${escapeHtml(s)}">เฉพาะวิชา: ${escapeHtml(s)}</option>`).join("");u.value=pu;}
-    function addSubject(){const i=document.getElementById("new-subject-input"),n=i.value.trim();if(!n)return;if(!subjectsData.includes(n)){subjectsData.push(n);safeSaveJSON("cls_subjects_18",subjectsData);}i.value="";renderSubjectSelects();document.getElementById("att-subject").value=n;renderAttendance();}
-    function addTaskSubject(){const i=document.getElementById("new-task-subject-input"),n=i.value.trim();if(!n)return;if(!subjectsData.includes(n)){subjectsData.push(n);safeSaveJSON("cls_subjects_18",subjectsData);}if(!Array.isArray(tasksBySubject[n]))tasksBySubject[n]=[];safeSaveJSON("cls_tasks_by_subj_18",tasksBySubject);i.value="";renderSubjectSelects();document.getElementById("task-subject").value=n;renderTaskSelect();}
-    function renameSubject(src){const sel=document.getElementById(src==="task"?"task-subject":"att-subject"),oldN=sel.value;const inp=prompt("แก้ไขชื่อรายวิชา:",oldN);if(!inp)return;const newN=inp.trim().slice(0,40);if(!newN||newN===oldN)return;subjectsData=subjectsData.map(s=>s===oldN?newN:s);safeSaveJSON("cls_subjects_18",subjectsData);const na={};Object.entries(attendanceData).forEach(([k,v])=>na[k.startsWith(oldN+"::")?newN+"::"+k.slice(oldN.length+2):k]=v);attendanceData=na;safeSaveJSON("cls_att_by_subj_18",attendanceData);if(tasksBySubject[oldN]){tasksBySubject[newN]=tasksBySubject[oldN];delete tasksBySubject[oldN];safeSaveJSON("cls_tasks_by_subj_18",tasksBySubject);}renderSubjectSelects();renderAttendance();renderTaskSelect();renderSummary();}
-    function switchTab(name,idx,btn){if(!hasValidSession()){syncAuthView(false);return;}refreshSessionExp();document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.getElementById("tab-slider").style.transform=`translateX(${idx*100}%)`;["attendance","tasks","summary"].forEach(id=>document.getElementById("tab-"+id).classList.add("hidden"));document.getElementById("tab-"+name).classList.remove("hidden");if(name==="tasks"){renderSubjectSelects();renderTaskSelect();}if(name==="summary"){renderSubjectSelects();renderSummary();}}
-    function updateAttendanceStats(){let p=0,l=0,lv=0,ab=0;Object.values(currentDayStatus).forEach(s=>{if(s==="present")p++;else if(s==="late")l++;else if(s==="leave")lv++;else if(s==="absent")ab++;});document.getElementById("cnt-present").textContent=p;document.getElementById("cnt-late").textContent=l;document.getElementById("cnt-leave").textContent=lv;document.getElementById("cnt-absent").textContent=ab;}
-    function updateLockUI(){const s=document.getElementById("att-subject").value,d=document.getElementById("att-date").value,lk=isSessionLocked(s,d);document.getElementById("session-lock-badge").textContent=lk?"ล็อกรอบแล้ว":"เปิดแก้ไข";document.getElementById("session-lock-badge").classList.toggle("locked",lk);document.getElementById("btn-toggle-lock").textContent=lk?"ปลดล็อก":"ล็อกรอบ";["btn-mark-all","btn-clear-day","btn-save-att"].forEach(id=>document.getElementById(id).disabled=lk);document.querySelectorAll("#attendance-list .status-btn").forEach(b=>b.disabled=lk);}
-    function toggleSessionLock(){const s=document.getElementById("att-subject").value,d=document.getElementById("att-date").value,k=getSessionKey(s,d);if(lockedSessions[k])delete lockedSessions[k];else lockedSessions[k]=true;safeSaveJSON("cls_locked_sessions_v1",lockedSessions);updateLockUI();}
-    function renderAttendance(){const s=document.getElementById("att-subject").value,d=document.getElementById("att-date").value,q=(document.getElementById("att-search").value||"").trim().toLowerCase(),f=document.getElementById("att-filter").value,saved=attendanceData[getSessionKey(s,d)]||{};currentDayStatus={};STUDENTS.forEach((_,i)=>currentDayStatus[i]=["present","late","leave","absent"].includes(saved[i])?saved[i]:"present");const c=document.getElementById("attendance-list");c.innerHTML="";STUDENTS.forEach((name,i)=>{const st=currentDayStatus[i];if((q&&!name.toLowerCase().includes(q))||(f!=="all"&&st!==f))return;const row=document.createElement("div");row.className="student-box";row.dataset.studentIndex=i;row.innerHTML=`<div class="student-name">${escapeHtml(name)}</div><div class="status-group">${["present:มา","late:สาย","leave:ลา","absent:ขาด"].map(x=>{const[k,l]=x.split(":");return`<button type="button" class="status-btn ${st===k?"active":""}" data-status="${k}" onclick="setStatus(${i},'${k}',this)">${l}</button>`;}).join("")}</div>`;c.appendChild(row);});updateAttendanceStats();updateLockUI();}
-    function setStatus(i,st,btn){const s=document.getElementById("att-subject").value,d=document.getElementById("att-date").value;if(isSessionLocked(s,d))return showToast("รอบนี้ถูกล็อกอยู่");currentDayStatus[i]=st;const row=btn.closest(".student-box");row.querySelectorAll(".status-btn").forEach(b=>b.classList.toggle("active",b.dataset.status===st));updateAttendanceStats();}
-    function markAllPresent(){STUDENTS.forEach((_,i)=>currentDayStatus[i]="present");renderAttendance();}
-    function clearCurrentDaySubject(){delete attendanceData[getSessionKey(document.getElementById("att-subject").value,document.getElementById("att-date").value)];safeSaveJSON("cls_att_by_subj_18",attendanceData);renderAttendance();}
-    function saveAttendance(){const s=document.getElementById("att-subject").value,d=document.getElementById("att-date").value;if(isSessionLocked(s,d)||!d)return;attendanceData[getSessionKey(s,d)]={...currentDayStatus};safeSaveJSON("cls_att_by_subj_18",attendanceData);showToast("บันทึกลงเครื่องแล้ว");}
-    function renderTaskSelect(){const s=document.getElementById("task-subject").value,list=getTasksForSubject(s),sel=document.getElementById("task-select");sel.innerHTML=list.length?list.map((t,i)=>`<option value="${i}">${escapeHtml(t.title)}</option>`).join(""):`<option value="">ยังไม่มีงานในวิชา${escapeHtml(s)}</option>`;renderTaskList();}
-    function addTask(){const s=document.getElementById("task-subject").value,i=document.getElementById("new-task-input"),title=i.value.trim();if(!title)return;getTasksForSubject(s).push({id:Date.now(),title,done:[]});safeSaveJSON("cls_tasks_by_subj_18",tasksBySubject);i.value="";renderTaskSelect();}
-    function renderTaskList(){const s=document.getElementById("task-subject").value,list=getTasksForSubject(s),idx=Number(document.getElementById("task-select").value),f=document.getElementById("task-filter").value,task=list[idx],c=document.getElementById("task-student-list");c.innerHTML="";if(!task){c.innerHTML="<div style='text-align:center;padding:18px;color:var(--muted);'>ยังไม่มีหัวข้องาน</div>";return;}STUDENTS.forEach((name,si)=>{const done=Array.isArray(task.done)&&task.done.includes(si);if((f==="done"&&!done)||(f==="pending"&&done))return;const row=document.createElement("div");row.className="student-box";row.innerHTML=`<div class="student-name">${escapeHtml(name)}</div><button type="button" class="task-check ${done?"done":"pending"}">${done?"ส่งแล้ว":"ยังไม่ส่ง"}</button>`;row.querySelector(".task-check").onclick=()=>toggleTask(s,idx,si);c.appendChild(row);});}
-    function toggleTask(s,ti,si){const t=getTasksForSubject(s)[ti];if(!t)return;t.done=t.done||[];const p=t.done.indexOf(si);if(p===-1)t.done.push(si);else t.done.splice(p,1);safeSaveJSON("cls_tasks_by_subj_18",tasksBySubject);renderTaskList();}
-    function computeStudentStats(keys,tasks){return STUDENTS.map((name,i)=>{let p=0,l=0,lv=0,ab=0;keys.forEach(k=>{const st=(attendanceData[k]||{})[i];if(st==="present")p++;else if(st==="late")l++;else if(st==="leave")lv++;else if(st==="absent")ab++;});const tot=p+l+lv+ab,rate=tot?Math.round(((p+l)/tot)*100):100,pendingTasks=tasks.filter(t=>!(t.done||[]).includes(i)).length;return{idx:i,name,p,l,lv,ab,rate,pendingTasks,absentOrLeave:ab+lv};});}
-    function renderSummary(){const fv=document.getElementById("summary-subject-filter").value,subj=fv?.startsWith("SUBJ::")?fv.slice(6):null,ff=document.getElementById("summary-focus-filter").value,sm=document.getElementById("summary-sort").value,q=(document.getElementById("summary-search").value||"").trim().toLowerCase();const keys=Object.keys(attendanceData).filter(k=>!subj||k.startsWith(subj+"::")),tasks=getMatchingTasks(subj);document.getElementById("summary-sessions-badge").textContent=(subj?`วิชา ${subj} • `:"ทุกรายวิชา • ")+`บันทึกแล้ว ${keys.length} คาบ/รอบ`;const all=computeStudentStats(keys,tasks);const sP=all.reduce((a,b)=>a+b.p,0),sL=all.reduce((a,b)=>a+b.l,0),sLv=all.reduce((a,b)=>a+b.lv,0),sAb=all.reduce((a,b)=>a+b.ab,0),tot=sP+sL+sLv+sAb,avg=tot?Math.round(((sP+sL)/tot)*100):100,pend=all.reduce((a,b)=>a+b.pendingTasks,0);document.getElementById("kpi-rate").textContent=avg+"%";document.getElementById("kpi-present-total").textContent=`มา/สายรวม ${sP+sL} ครั้ง`;document.getElementById("kpi-absence-total").textContent=String(sAb+sLv);document.getElementById("kpi-pending-total").textContent=String(pend);document.getElementById("kpi-task-count").textContent=`จาก ${tasks.length} หัวข้องาน`;let list=all.filter(s=>(!q||s.name.toLowerCase().includes(q))&&(ff!=="pending_only"||s.pendingTasks>0)&&(ff!=="absent_only"||s.absentOrLeave>0));if(sm==="rate_asc")list.sort((a,b)=>a.rate-b.rate);else if(sm==="pending_desc")list.sort((a,b)=>b.pendingTasks-a.pendingTasks);const el=document.getElementById("summary-card-list");el.innerHTML="";list.forEach(s=>{const pc=s.rate>=85?"":s.rate>=70?"warn":"alert";const d=document.createElement("div");d.className="summary-student-card";d.onclick=()=>openStudentModal(s.idx);d.innerHTML=`<div class="summary-top-row"><div class="summary-name">${escapeHtml(s.name)}</div><span class="rate-pill ${pc}">เข้าเรียน ${s.rate}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${s.rate}%;"></div></div><div class="summary-metrics-row"><div class="metric-cell"><span>มา</span><strong>${s.p}</strong></div><div class="metric-cell"><span>สาย</span><strong>${s.l}</strong></div><div class="metric-cell"><span>ลา</span><strong>${s.lv}</strong></div><div class="metric-cell"><span>ขาด</span><strong>${s.ab}</strong></div><div class="metric-cell"><span>ค้างงาน</span><strong>${s.pendingTasks}</strong></div></div>`;el.appendChild(d);});lastSummaryReportText=[`📊 สรุปผลห้องเรียน (18 คน) — ${subj||"ทุกรายวิชา"}`,`อัตราเข้าเรียนเฉลี่ย ${avg}% | ขาด/ลารวม ${sAb+sLv} | ค้างงานรวม ${pend}`,...all.map(s=>`${s.name} | ${s.rate}% | ค้าง ${s.pendingTasks}`)].join("\n");}
-    function openStudentModal(i){document.getElementById("modal-student-name").textContent=STUDENTS[i];const all=getMatchingTasks(null);document.getElementById("modal-student-body").innerHTML=all.map(t=>{const done=(t.done||[]).includes(i);return`<div class="detail-list-item"><span>[${escapeHtml(t.subject)}] ${escapeHtml(t.title)}</span><strong style="color:${done?"#6ee7b7":"#fca5a5"};">${done?"ส่งแล้ว":"ยังไม่ส่ง"}</strong></div>`;}).join("");document.getElementById("student-detail-modal").classList.remove("hidden");}
-    function closeStudentModal(e){if(e&&e.target!==e.currentTarget)return;document.getElementById("student-detail-modal").classList.add("hidden");}
-    function copySummaryReport(){navigator.clipboard?.writeText(lastSummaryReportText).then(()=>showToast("คัดลอกรายงานแล้ว")).catch(()=>showToast("คัดลอกไม่สำเร็จ"));}
+    // ========== AUTH & CORE APP ==========
+    function togglePasswordVisibility() {
+      const input = document.getElementById("login-pass");
+      const btn = document.getElementById("toggle-pass-btn");
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.textContent = isHidden ? "ซ่อน" : "แสดง";
+    }
 
-    ensureDefaultPasswordRecord().then(() => syncAuthView(false));
+    function fillDemoCredentials() {
+      pulseHaptic();
+      document.getElementById("login-user").value = AUTH_USER;
+      document.getElementById("login-pass").value = DEFAULT_PLAIN_PASS;
+      showToast("กรอกข้อมูลเดโม (admin / 1234) แล้ว");
+    }
+
+    function showResetHelp() {
+      fillDemoCredentials();
+      showToast("รหัสผ่านเริ่มต้นคือ 1234 (เปลี่ยนได้ในเมนูรหัสผ่านหลังเข้าสู่ระบบ)");
+    }
+
+    let subjectsData = safeLoadJSON("cls_subjects_18", DEFAULT_SUBJECTS);
+    if (!Array.isArray(subjectsData) || subjectsData.length === 0) subjectsData = [...DEFAULT_SUBJECTS];
+    subjectsData = subjectsData.map(s => String(s).trim()).filter(Boolean).slice(0, 50);
+
+    let attendanceData = safeLoadJSON("cls_att_by_subj_18", {});
+    if (typeof attendanceData !== "object" || Array.isArray(attendanceData) || !attendanceData) attendanceData = {};
+
+    let lockedSessions = safeLoadJSON("cls_locked_sessions_v1", {});
+    if (typeof lockedSessions !== "object" || Array.isArray(lockedSessions) || !lockedSessions) lockedSessions = {};
+
+    let tasksBySubject = safeLoadJSON("cls_tasks_by_subj_18", DEFAULT_TASKS_BY_SUBJ);
+    if (typeof tasksBySubject !== "object" || Array.isArray(tasksBySubject) || !tasksBySubject) tasksBySubject = { ...DEFAULT_TASKS_BY_SUBJ };
+
+    let currentDayStatus = {};
+    let toastTimer = null;
+    let isSystemInfoMode = false;
+    let isLoggingInTransition = false;
+    let lastSummaryReportText = "";
+    let hiddenAtTimestamp = null;
+    let lockoutInterval = null;
+
+    document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
+
+    function getSessionKey(subject, date) { return `${subject}::${date}`; }
+    function isSessionLocked(subject, date) { return Boolean(lockedSessions[getSessionKey(subject, date)]); }
+
+    function updateLockUI() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      const locked = isSessionLocked(subject, date);
+      const badge = document.getElementById("session-lock-badge");
+      const btn = document.getElementById("btn-toggle-lock");
+      const markAllBtn = document.getElementById("btn-mark-all");
+      const clearBtn = document.getElementById("btn-clear-day");
+      const saveBtn = document.getElementById("btn-save-att");
+
+      badge.textContent = locked ? "ล็อกรอบแล้ว" : "เปิดแก้ไข";
+      badge.classList.toggle("locked", locked);
+      btn.textContent = locked ? "ปลดล็อก" : "ล็อกรอบ";
+      markAllBtn.disabled = locked;
+      clearBtn.disabled = locked;
+      saveBtn.disabled = locked;
+      document.querySelectorAll("#attendance-list .status-btn").forEach(b => { b.disabled = locked; });
+    }
+
+    function toggleSessionLock() {
+      pulseHaptic();
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      const key = getSessionKey(subject, date);
+      if (lockedSessions[key]) {
+        delete lockedSessions[key];
+        showToast("ปลดล็อกรอบเช็กชื่อแล้ว");
+      } else {
+        lockedSessions[key] = true;
+        showToast("ล็อกรอบเช็กชื่อกันแก้ไขแล้ว");
+      }
+      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+      updateLockUI();
+    }
+
+    function getTasksForSubject(subject) {
+      if (!Array.isArray(tasksBySubject[subject])) tasksBySubject[subject] = [];
+      return tasksBySubject[subject];
+    }
+
+    function getMatchingTasks(targetSubj) {
+      if (targetSubj) return getTasksForSubject(targetSubj).map(t => ({ ...t, subject: targetSubj }));
+      const all = [];
+      subjectsData.forEach(subj => getTasksForSubject(subj).forEach(t => all.push({ ...t, subject: subj })));
+      return all;
+    }
+
+    function renderSubjectSelects() {
+      const attSubj = document.getElementById("att-subject");
+      const prevAtt = attSubj.value || subjectsData[0];
+      attSubj.innerHTML = subjectsData.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      attSubj.value = subjectsData.includes(prevAtt) ? prevAtt : subjectsData[0];
+
+      const taskSubj = document.getElementById("task-subject");
+      if (taskSubj) {
+        const prevTaskSubj = taskSubj.value || subjectsData[0];
+        taskSubj.innerHTML = subjectsData.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+        taskSubj.value = subjectsData.includes(prevTaskSubj) ? prevTaskSubj : subjectsData[0];
+      }
+
+      const sumSubj = document.getElementById("summary-subject-filter");
+      if (sumSubj) {
+        const prevSum = sumSubj.value || "ALL";
+        sumSubj.innerHTML =
+          `<option value="ALL">สรุปทุกรายวิชารวมกัน</option>` +
+          subjectsData.map(s => `<option value="SUBJ::${escapeHtml(s)}">เฉพาะวิชา: ${escapeHtml(s)}</option>`).join("");
+        sumSubj.value = prevSum;
+      }
+    }
+
+    function addSubject() {
+      const input = document.getElementById("new-subject-input");
+      const name = input.value.trim();
+      if (!name) return;
+      pulseHaptic();
+      if (!subjectsData.includes(name)) {
+        subjectsData.push(name);
+        safeSaveJSON("cls_subjects_18", subjectsData);
+      }
+      input.value = "";
+      renderSubjectSelects();
+      document.getElementById("att-subject").value = name;
+      renderAttendance();
+      showToast("เพิ่มรายวิชา '" + name + "' แล้ว");
+    }
+
+    function addTaskSubject() {
+      const input = document.getElementById("new-task-subject-input");
+      const name = input.value.trim();
+      if (!name) return;
+      pulseHaptic();
+      if (!subjectsData.includes(name)) {
+        subjectsData.push(name);
+        safeSaveJSON("cls_subjects_18", subjectsData);
+      }
+      if (!Array.isArray(tasksBySubject[name])) {
+        tasksBySubject[name] = [];
+        safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      }
+      input.value = "";
+      renderSubjectSelects();
+      document.getElementById("task-subject").value = name;
+      renderTaskSelect();
+      showToast("เพิ่มวิชาการบ้าน '" + name + "' แล้ว");
+    }
+
+    function migrateSubjectRecords(oldName, newName) {
+      const nextAtt = {};
+      Object.entries(attendanceData).forEach(([key, val]) => {
+        if (key.startsWith(oldName + "::")) {
+          nextAtt[newName + "::" + key.slice(oldName.length + 2)] = val;
+        } else {
+          nextAtt[key] = val;
+        }
+      });
+      attendanceData = nextAtt;
+      safeSaveJSON("cls_att_by_subj_18", attendanceData);
+
+      const nextLocks = {};
+      Object.entries(lockedSessions).forEach(([key, val]) => {
+        if (key.startsWith(oldName + "::")) {
+          nextLocks[newName + "::" + key.slice(oldName.length + 2)] = val;
+        } else {
+          nextLocks[key] = val;
+        }
+      });
+      lockedSessions = nextLocks;
+      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+
+      if (Object.prototype.hasOwnProperty.call(tasksBySubject, oldName)) {
+        const oldTasks = tasksBySubject[oldName];
+        delete tasksBySubject[oldName];
+        tasksBySubject[newName] = Array.isArray(tasksBySubject[newName])
+          ? [...tasksBySubject[newName], ...oldTasks]
+          : oldTasks;
+        safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      }
+    }
+
+    function renameSubject(source) {
+      const selectEl = document.getElementById(source === "task" ? "task-subject" : "att-subject");
+      const oldName = selectEl ? selectEl.value : "";
+      if (!oldName) return;
+
+      const input = prompt("แก้ไขชื่อรายวิชา:", oldName);
+      if (input === null) return;
+      const newName = input.trim().slice(0, 40);
+      if (!newName || newName === oldName) return;
+
+      if (subjectsData.includes(newName)) {
+        return showToast("มีรายวิชา '" + newName + "' อยู่แล้ว");
+      }
+
+      pulseHaptic();
+      subjectsData = subjectsData.map(s => (s === oldName ? newName : s));
+      safeSaveJSON("cls_subjects_18", subjectsData);
+      migrateSubjectRecords(oldName, newName);
+
+      renderSubjectSelects();
+      document.getElementById("att-subject").value = source === "att" ? newName : document.getElementById("att-subject").value;
+      document.getElementById("task-subject").value = source === "task" ? newName : document.getElementById("task-subject").value;
+
+      renderAttendance();
+      renderTaskSelect();
+      renderSummary();
+      showToast("เปลี่ยนชื่อวิชาเป็น '" + newName + "' แล้ว");
+    }
+
+    document.addEventListener("pointerdown", function (e) {
+      const host = e.target.closest(".ripple-host");
+      if (!host) return;
+      const rect = host.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const wave = document.createElement("span");
+      wave.className = "ripple-wave";
+      wave.style.width = wave.style.height = size + "px";
+      wave.style.left = (e.clientX - rect.left - size / 2) + "px";
+      wave.style.top = (e.clientY - rect.top - size / 2) + "px";
+      host.appendChild(wave);
+      setTimeout(() => wave.remove(), 540);
+    });
+
+    function pulseHaptic() { if (navigator.vibrate) navigator.vibrate(14); }
+
+    function toggleAuthMode() {
+      if (isLoggingInTransition) return;
+      pulseHaptic();
+      const shell = document.getElementById("auth-shell");
+      const shutter = document.getElementById("fold-shutter");
+      const content = document.getElementById("auth-content-layer");
+
+      shell.classList.add("pressing", "swapping");
+      shutter.classList.remove("active");
+      void shutter.offsetWidth;
+      shutter.classList.add("active");
+      content.classList.add("folding-out");
+
+      setTimeout(() => {
+        isSystemInfoMode = !isSystemInfoMode;
+        document.getElementById("login-form").classList.toggle("hidden", isSystemInfoMode);
+        document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
+        document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "Welcome Back";
+        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "ClassPulse • Glassy v3 (Offline Ready)" : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
+        document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
+        content.classList.remove("folding-out", "unfolding-in");
+        void content.offsetWidth;
+        content.classList.add("unfolding-in");
+        shell.classList.remove("pressing", "swapping");
+      }, 260);
+    }
+
+    function bumpStatBox(status) {
+      const box = document.getElementById("box-" + status);
+      if (!box) return;
+      box.classList.remove("bump");
+      void box.offsetWidth;
+      box.classList.add("bump");
+      setTimeout(() => box.classList.remove("bump"), 220);
+    }
+
+    function hasValidSession() {
+      const sess = safeLoadJSON(AUTH_SESSION_KEY, null);
+      if (!sess || sess.user !== AUTH_USER || typeof sess.exp !== "number") return false;
+      if (Date.now() > sess.exp) {
+        localStorage.removeItem(AUTH_SESSION_KEY);
+        return false;
+      }
+      return true;
+    }
+
+    function refreshSessionExp() {
+      if (!hasValidSession()) return;
+      safeSaveJSON(AUTH_SESSION_KEY, { user: AUTH_USER, exp: Date.now() + SESSION_TTL_MS });
+    }
+
+    function getLockoutState() {
+      const state = safeLoadJSON(LOCKOUT_KEY, { fails: 0, until: 0 });
+      return { fails: Number(state.fails) || 0, until: Number(state.until) || 0 };
+    }
+
+    function syncLockoutUI() {
+      const errEl = document.getElementById("login-error");
+      const signBtn = document.getElementById("btn-signin");
+      const state = getLockoutState();
+      const remainingMs = state.until - Date.now();
+
+      if (remainingMs > 0) {
+        const sec = Math.ceil(remainingMs / 1000);
+        signBtn.disabled = true;
+        errEl.style.display = "block";
+        errEl.textContent = `กรอกรหัสผิดเกินกำหนด ระบบล็อกชั่วคราวอีก ${sec} วินาที`;
+        if (!lockoutInterval) lockoutInterval = setInterval(syncLockoutUI, 500);
+      } else {
+        signBtn.disabled = false;
+        if (lockoutInterval) { clearInterval(lockoutInterval); lockoutInterval = null; }
+        if (errEl.textContent.startsWith("กรอกรหัสผิดเกินกำหนด")) {
+          errEl.style.display = "none";
+          errEl.textContent = "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+        }
+      }
+    }
+
+    function syncAuthView(animateSpringToApp) {
+      const isLoggedIn = hasValidSession();
+      const loginScreen = document.getElementById("login-screen");
+      const appScreen = document.getElementById("app-screen");
+      const shell = document.getElementById("auth-shell");
+      const content = document.getElementById("auth-content-layer");
+
+      if (isLoggedIn) {
+        loginScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        shell.classList.remove("folding-to-next");
+        content.classList.remove("folding-out");
+        if (animateSpringToApp) {
+          appScreen.classList.remove("spring-enter");
+          void appScreen.offsetWidth;
+          appScreen.classList.add("spring-enter");
+          setTimeout(() => appScreen.classList.remove("spring-enter"), 780);
+        }
+        document.getElementById("active-user-label").textContent = `ผู้ดูแล: ${AUTH_USER} • ห้องเรียน 18 คน (บันทึกในเครื่อง)`;
+        document.getElementById("tab-slider").style.transform = "translateX(0%)";
+        renderSubjectSelects();
+        renderAttendance();
+      } else {
+        loginScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+        appScreen.classList.remove("spring-enter");
+        shell.classList.remove("folding-to-next");
+        content.classList.remove("folding-out");
+        syncLockoutUI();
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      if (isLoggingInTransition) return;
+      const rec = await ensureDefaultPasswordRecord();
+      const lockState = getLockoutState();
+      if (lockState.until > Date.now()) { syncLockoutUI(); return; }
+
+      const userInput = document.getElementById("login-user");
+      const passInput = document.getElementById("login-pass");
+      const u = userInput.value.trim();
+      const p = passInput.value;
+      const err = document.getElementById("login-error");
+      const derivedHex = await derivePasswordHash(p, rec.salt, rec.iter || PBKDF2_ITERATIONS);
+      const isUserOk = constantTimeEqualHex(u, AUTH_USER);
+      const isPassOk = constantTimeEqualHex(derivedHex, rec.hash);
+
+      if (isUserOk && isPassOk) {
+        isLoggingInTransition = true;
+        localStorage.removeItem(LOCKOUT_KEY);
+        err.style.display = "none";
+        safeSaveJSON(AUTH_SESSION_KEY, { user: AUTH_USER, exp: Date.now() + SESSION_TTL_MS });
+        passInput.value = "";
+        passInput.type = "password";
+        document.getElementById("toggle-pass-btn").textContent = "แสดง";
+        pulseHaptic();
+
+        const shell = document.getElementById("auth-shell");
+        const content = document.getElementById("auth-content-layer");
+        const shutter = document.getElementById("fold-shutter");
+
+        content.classList.add("folding-out");
+        shell.classList.add("folding-to-next");
+        shutter.classList.remove("active");
+        void shutter.offsetWidth;
+        shutter.classList.add("active");
+
+        setTimeout(() => {
+          syncAuthView(true);
+          isLoggingInTransition = false;
+          showToast("เข้าสู่ระบบสำเร็จ");
+        }, 680);
+      } else {
+        passInput.value = "";
+        const shell = document.getElementById("auth-shell");
+        shell.classList.add("pressing");
+        setTimeout(() => shell.classList.remove("pressing"), 180);
+
+        const nextFails = lockState.fails + 1;
+        if (nextFails >= MAX_FAILED_ATTEMPTS) {
+          safeSaveJSON(LOCKOUT_KEY, { fails: 0, until: Date.now() + LOCKOUT_DURATION_MS });
+          syncLockoutUI();
+        } else {
+          safeSaveJSON(LOCKOUT_KEY, { fails: nextFails, until: 0 });
+          err.style.display = "block";
+          err.textContent = `ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (ผิดแล้ว ${nextFails}/${MAX_FAILED_ATTEMPTS} ครั้ง)`;
+        }
+      }
+    }
+
+    function handleLogout(reasonMsg) {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById("student-detail-modal").classList.add("hidden");
+      document.getElementById("security-modal").classList.add("hidden");
+      document.getElementById("backup-modal").classList.add("hidden");
+      isSystemInfoMode = false;
+      isLoggingInTransition = false;
+      document.getElementById("login-form").classList.remove("hidden");
+      document.getElementById("system-info-view").classList.add("hidden");
+      document.getElementById("auth-title").textContent = "Welcome Back";
+      document.getElementById("auth-subtitle").textContent = "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
+      document.getElementById("auth-mode-btn").textContent = "ข้อมูลระบบ ↻";
+      pulseHaptic();
+      syncAuthView(false);
+      showToast(typeof reasonMsg === "string" ? reasonMsg : "ออกจากระบบแล้ว");
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!hasValidSession()) return;
+      if (document.hidden) hiddenAtTimestamp = Date.now();
+      else if (hiddenAtTimestamp && (Date.now() - hiddenAtTimestamp > BACKGROUND_LOCK_MS)) {
+        hiddenAtTimestamp = null;
+        handleLogout("ล็อกอัตโนมัติเนื่องจากพักหน้าจอนาน");
+      } else {
+        hiddenAtTimestamp = null;
+        refreshSessionExp();
+      }
+    });
+
+    function openSecurityModal() {
+      pulseHaptic();
+      refreshSessionExp();
+      document.getElementById("old-pass").value = "";
+      document.getElementById("new-pass").value = "";
+      document.getElementById("confirm-pass").value = "";
+      document.getElementById("security-modal").classList.remove("hidden");
+    }
+
+    function closeSecurityModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("security-modal").classList.add("hidden");
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const rec = await ensureDefaultPasswordRecord();
+      const oldP = document.getElementById("old-pass").value;
+      const newP = document.getElementById("new-pass").value;
+      const confP = document.getElementById("confirm-pass").value;
+      const oldDerived = await derivePasswordHash(oldP, rec.salt, rec.iter || PBKDF2_ITERATIONS);
+      if (!constantTimeEqualHex(oldDerived, rec.hash)) return showToast("รหัสผ่านปัจจุบันไม่ถูกต้อง");
+      if (newP.length < 4) return showToast("รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร");
+      if (newP !== confP) return showToast("ยืนยันรหัสผ่านใหม่ไม่ตรงกัน");
+      const nextRec = await createPasswordRecord(newP);
+      safeSaveJSON(PASS_RECORD_KEY, nextRec);
+      refreshSessionExp();
+      document.getElementById("security-modal").classList.add("hidden");
+      showToast("เปลี่ยนรหัสผ่านเรียบร้อยแล้ว");
+    }
+
+    async function resetDefaultPassword() {
+      const nextRec = await createPasswordRecord(DEFAULT_PLAIN_PASS);
+      safeSaveJSON(PASS_RECORD_KEY, nextRec);
+      document.getElementById("security-modal").classList.add("hidden");
+      showToast("รีเซ็ตรหัสผ่านเป็น 1234 แล้ว");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function updateAttendanceStats() {
+      let p = 0, l = 0, lv = 0, ab = 0;
+      Object.values(currentDayStatus).forEach(st => {
+        if (st === "present") p++; else if (st === "late") l++; else if (st === "leave") lv++; else if (st === "absent") ab++;
+      });
+      document.getElementById("cnt-present").textContent = p;
+      document.getElementById("cnt-late").textContent = l;
+      document.getElementById("cnt-leave").textContent = lv;
+      document.getElementById("cnt-absent").textContent = ab;
+    }
+
+    function switchTab(name, index, btn) {
+      if (!hasValidSession()) { syncAuthView(false); return; }
+      refreshSessionExp();
+      pulseHaptic();
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-slider").style.transform = `translateX(${index * 100}%)`;
+      ["attendance", "tasks", "summary"].forEach(id => document.getElementById("tab-" + id).classList.add("hidden"));
+      const targetTab = document.getElementById("tab-" + name);
+      targetTab.classList.remove("hidden", "unfolding-in");
+      void targetTab.offsetWidth;
+      targetTab.classList.add("unfolding-in");
+      if (name === "tasks") { renderSubjectSelects(); renderTaskSelect(); }
+      if (name === "summary") { renderSubjectSelects(); renderSummary(); }
+    }
+
+    function renderAttendance() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      const searchVal = (document.getElementById("att-search").value || "").trim().toLowerCase();
+      const filterVal = document.getElementById("att-filter").value;
+      const saved = attendanceData[getSessionKey(subject, date)] || {};
+      const validStatuses = ["present", "late", "leave", "absent"];
+      currentDayStatus = {};
+
+      STUDENTS.forEach((_, idx) => {
+        const st = saved[idx];
+        currentDayStatus[idx] = validStatuses.includes(st) ? st : "present";
+      });
+
+      const container = document.getElementById("attendance-list");
+      container.innerHTML = "";
+      let shownCount = 0;
+
+      STUDENTS.forEach((name, idx) => {
+        const st = currentDayStatus[idx];
+        if (searchVal && !name.toLowerCase().includes(searchVal)) return;
+        if (filterVal !== "all" && st !== filterVal) return;
+        shownCount++;
+        const row = document.createElement("div");
+        row.className = "student-box";
+        row.dataset.studentIndex = idx;
+        row.innerHTML = `
+          <div class="student-name">${escapeHtml(name)}</div>
+          <div class="status-group">
+            ${["present:มา", "late:สาย", "leave:ลา", "absent:ขาด"].map(item => {
+              const [key, label] = item.split(":");
+              return `<button type="button" class="status-btn ripple-host ${st === key ? "active" : ""}" data-status="${key}" onclick="setStatus(${idx}, '${key}', this)">${label}</button>`;
+            }).join("")}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      if (shownCount === 0) container.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบรายชื่อที่ตรงกับเงื่อนไข</div>";
+      updateAttendanceStats();
+      updateLockUI();
+    }
+
+    function setStatus(idx, status, btnEl) {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return showToast("รอบนี้ถูกล็อกอยู่ กดปลดล็อกก่อนแก้ไข");
+      pulseHaptic();
+      currentDayStatus[idx] = status;
+      const row = btnEl ? btnEl.closest(".student-box") : document.querySelector(`.student-box[data-student-index="${idx}"]`);
+      if (row) {
+        row.querySelectorAll(".status-btn").forEach(b => b.classList.toggle("active", b.dataset.status === status));
+        row.classList.remove("pulse-present", "pulse-late", "pulse-leave", "pulse-absent");
+        void row.offsetWidth;
+        row.classList.add("pulse-" + status);
+      }
+      bumpStatBox(status);
+      updateAttendanceStats();
+    }
+
+    function markAllPresent() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return;
+      pulseHaptic();
+      STUDENTS.forEach((_, idx) => { currentDayStatus[idx] = "present"; });
+      renderAttendance();
+      showToast("ตั้งค่าเป็น 'มา' ทั้งหมดแล้ว");
+    }
+
+    function clearCurrentDaySubject() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return;
+      pulseHaptic();
+      delete attendanceData[getSessionKey(subject, date)];
+      safeSaveJSON("cls_att_by_subj_18", attendanceData);
+      renderAttendance();
+      showToast("ล้างข้อมูลวิชา " + subject + " (" + date + ") แล้ว");
+    }
+
+    function saveAttendance() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return;
+      if (!date) return showToast("กรุณาเลือกวันที่ก่อนบันทึก");
+      pulseHaptic();
+      refreshSessionExp();
+      attendanceData[getSessionKey(subject, date)] = { ...currentDayStatus };
+      safeSaveJSON("cls_att_by_subj_18", attendanceData);
+      showToast("บันทึกวิชา " + subject + " (" + date + ") ลงเครื่องแล้ว");
+    }
+
+    function renderTaskSelect() {
+      const subject = document.getElementById("task-subject").value;
+      const list = getTasksForSubject(subject);
+      const sel = document.getElementById("task-select");
+      sel.innerHTML = list.length === 0
+        ? `<option value="">ยังไม่มีงานในวิชา${escapeHtml(subject)}</option>`
+        : list.map((t, i) => `<option value="${i}">${escapeHtml(t.title)}</option>`).join("");
+      renderTaskList();
+    }
+
+    function addTask() {
+      const subject = document.getElementById("task-subject").value;
+      const input = document.getElementById("new-task-input");
+      const title = input.value.trim();
+      if (!title || !subject) return;
+      pulseHaptic();
+      const list = getTasksForSubject(subject);
+      list.push({ id: Date.now(), title, done: [] });
+      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      input.value = "";
+      renderTaskSelect();
+      document.getElementById("task-select").value = list.length - 1;
+      renderTaskList();
+      showToast("เพิ่มงานในวิชา " + subject + " แล้ว");
+    }
+
+    function renderTaskList() {
+      const subject = document.getElementById("task-subject").value;
+      const list = getTasksForSubject(subject);
+      const taskIdx = Number(document.getElementById("task-select").value);
+      const taskFilter = document.getElementById("task-filter").value;
+      const task = list[taskIdx];
+      const container = document.getElementById("task-student-list");
+      if (!task) {
+        container.innerHTML = `<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ยังไม่มีหัวข้องานในวิชา ${escapeHtml(subject)}</div>`;
+        return;
+      }
+      container.innerHTML = "";
+      let shown = 0;
+      const doneArr = Array.isArray(task.done) ? task.done : [];
+      STUDENTS.forEach((name, sIdx) => {
+        const isDone = doneArr.includes(sIdx);
+        if (taskFilter === "done" && !isDone) return;
+        if (taskFilter === "pending" && isDone) return;
+        shown++;
+        const row = document.createElement("div");
+        row.className = "student-box";
+        row.innerHTML = `
+          <div class="student-name">${escapeHtml(name)}</div>
+          <button type="button" class="task-check ripple-host ${isDone ? "done" : "pending"}">${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}</button>
+        `;
+        row.querySelector(".task-check").addEventListener("click", () => toggleTask(subject, taskIdx, sIdx));
+        container.appendChild(row);
+      });
+      if (shown === 0) container.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่มีรายชื่อในสถานะนี้</div>";
+    }
+
+    function toggleTask(subject, taskIdx, sIdx) {
+      pulseHaptic();
+      const task = getTasksForSubject(subject)[taskIdx];
+      if (!task) return;
+      if (!Array.isArray(task.done)) task.done = [];
+      const pos = task.done.indexOf(sIdx);
+      if (pos === -1) task.done.push(sIdx); else task.done.splice(pos, 1);
+      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      renderTaskList();
+    }
+
+    function computeStudentStats(matchingKeys, matchingTasks) {
+      return STUDENTS.map((name, idx) => {
+        let p = 0, l = 0, lv = 0, ab = 0;
+        matchingKeys.forEach(key => {
+          const st = (attendanceData[key] || {})[idx];
+          if (st === "present") p++; else if (st === "late") l++; else if (st === "leave") lv++; else if (st === "absent") ab++;
+        });
+        const totalSessions = p + l + lv + ab;
+        const rate = totalSessions > 0 ? Math.round(((p + l) / totalSessions) * 100) : 100;
+        const pendingTasks = matchingTasks.filter(t => !(Array.isArray(t.done) && t.done.includes(idx))).length;
+        return { idx, name, p, l, lv, ab, totalSessions, rate, pendingTasks, absentOrLeave: ab + lv };
+      });
+    }
+
+    function renderSummary() {
+      const filterVal = document.getElementById("summary-subject-filter").value;
+      const targetSubj = filterVal && filterVal.startsWith("SUBJ::") ? filterVal.replace("SUBJ::", "") : null;
+      const focusFilter = document.getElementById("summary-focus-filter").value;
+      const sortMode = document.getElementById("summary-sort").value;
+      const searchVal = (document.getElementById("summary-search").value || "").trim().toLowerCase();
+
+      const matchingKeys = Object.keys(attendanceData).filter(k => !targetSubj || k.startsWith(targetSubj + "::"));
+      const matchingTasks = getMatchingTasks(targetSubj);
+      document.getElementById("summary-sessions-badge").textContent = (targetSubj ? `วิชา ${targetSubj} • ` : "ทุกรายวิชา • ") + "บันทึกแล้ว " + matchingKeys.length + " คาบ/รอบ";
+
+      const allStats = computeStudentStats(matchingKeys, matchingTasks);
+      const sumP = allStats.reduce((a, b) => a + b.p, 0);
+      const sumL = allStats.reduce((a, b) => a + b.l, 0);
+      const sumLv = allStats.reduce((a, b) => a + b.lv, 0);
+      const sumAb = allStats.reduce((a, b) => a + b.ab, 0);
+      const sumSessions = sumP + sumL + sumLv + sumAb;
+      const avgRate = sumSessions > 0 ? Math.round(((sumP + sumL) / sumSessions) * 100) : 100;
+      const sumPending = allStats.reduce((a, b) => a + b.pendingTasks, 0);
+
+      document.getElementById("kpi-rate").textContent = avgRate + "%";
+      document.getElementById("kpi-present-total").textContent = `มา/สายรวม ${sumP + sumL} ครั้ง`;
+      document.getElementById("kpi-absence-total").textContent = (sumAb + sumLv) + "";
+      document.getElementById("kpi-pending-total").textContent = sumPending + "";
+      document.getElementById("kpi-task-count").textContent = `จาก ${matchingTasks.length} หัวข้องาน`;
+      document.getElementById("kpi-student-total").textContent = STUDENTS.length + " คน";
+
+      let filtered = allStats.filter(s => {
+        if (searchVal && !s.name.toLowerCase().includes(searchVal)) return false;
+        if (focusFilter === "pending_only" && s.pendingTasks === 0) return false;
+        if (focusFilter === "absent_only" && s.absentOrLeave === 0) return false;
+        return true;
+      });
+
+      if (sortMode === "rate_asc") filtered.sort((a, b) => a.rate - b.rate || b.pendingTasks - a.pendingTasks);
+      else if (sortMode === "pending_desc") filtered.sort((a, b) => b.pendingTasks - a.pendingTasks || a.rate - b.rate);
+      else filtered.sort((a, b) => a.idx - b.idx);
+
+      const listEl = document.getElementById("summary-card-list");
+      listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        listEl.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบข้อมูลนักเรียนที่ตรงกับตัวกรอง</div>";
+      } else {
+        filtered.forEach(s => {
+          const pillClass = s.rate >= 85 ? "" : s.rate >= 70 ? "warn" : "alert";
+          const card = document.createElement("div");
+          card.className = "summary-student-card";
+          card.onclick = () => openStudentModal(s.idx);
+          card.innerHTML = `
+            <div class="summary-top-row">
+              <div class="summary-name">${escapeHtml(s.name)}</div>
+              <span class="rate-pill ${pillClass}">เข้าเรียน ${s.rate}%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: ${s.rate}%;"></div></div>
+            <div class="summary-metrics-row">
+              <div class="metric-cell"><span>มา</span><strong style="color:#6ee7b7;">${s.p}</strong></div>
+              <div class="metric-cell"><span>สาย</span><strong style="color:#fde68a;">${s.l}</strong></div>
+              <div class="metric-cell"><span>ลา</span><strong style="color:#7dd3fc;">${s.lv}</strong></div>
+              <div class="metric-cell"><span>ขาด</span><strong style="color:#fca5a5;">${s.ab}</strong></div>
+              <div class="metric-cell"><span>ค้างงาน</span><strong style="color:${s.pendingTasks > 0 ? '#fca5a5' : '#6ee7b7'};">${s.pendingTasks}</strong></div>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      const headerLabel = targetSubj ? `วิชา ${targetSubj}` : "ทุกรายวิชา";
+      const lines = [
+        `📊 สรุปผลห้องเรียน (18 คน) — ${headerLabel}`,
+        `อัตราเข้าเรียนเฉลี่ย: ${avgRate}% | ขาด/ลารวม: ${sumAb + sumLv} | งานค้างรวม: ${sumPending}`,
+        "----------------------------------------",
+        ...allStats.map(s => `${s.name} | เข้าเรียน ${s.rate}% (มา ${s.p} สาย ${s.l} ลา ${s.lv} ขาด ${s.ab}) | ค้างงาน ${s.pendingTasks}`)
+      ];
+      lastSummaryReportText = lines.join("\n");
+    }
+
+    function openStudentModal(studentIdx) {
+      pulseHaptic();
+      document.getElementById("modal-student-name").textContent = STUDENTS[studentIdx];
+      const subjBreakdownHtml = subjectsData.map(subj => {
+        const keys = Object.keys(attendanceData).filter(k => k.startsWith(subj + "::"));
+        let p = 0, l = 0, lv = 0, ab = 0;
+        keys.forEach(k => {
+          const st = (attendanceData[k] || {})[studentIdx];
+          if (st === "present") p++; else if (st === "late") l++; else if (st === "leave") lv++; else if (st === "absent") ab++;
+        });
+        const subjPending = getTasksForSubject(subj).filter(t => !(Array.isArray(t.done) && t.done.includes(studentIdx))).length;
+        return `<div class="detail-list-item"><span><strong>${escapeHtml(subj)}</strong> (${keys.length} คาบ · ค้าง ${subjPending})</span><span style="color:var(--muted);">มา ${p} · สาย ${l} · ลา ${lv} · ขาด ${ab}</span></div>`;
+      }).join("");
+
+      const allTasks = getMatchingTasks(null);
+      const tasksBreakdownHtml = allTasks.map(t => {
+        const isDone = Array.isArray(t.done) && t.done.includes(studentIdx);
+        return `<div class="detail-list-item"><span><strong>[${escapeHtml(t.subject)}]</strong> ${escapeHtml(t.title)}</span><span style="font-weight:700; color:${isDone ? '#6ee7b7' : '#fca5a5'};">${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}</span></div>`;
+      }).join("");
+
+      document.getElementById("modal-student-body").innerHTML = `
+        <div class="detail-section-title">สรุปการเข้าเรียนและงานค้างแยกตามรายวิชา</div>${subjBreakdownHtml}
+        <div class="detail-section-title">สถานะการส่งงานทั้งหมด (${allTasks.length} งาน)</div>${tasksBreakdownHtml || "<div style='color:var(--muted); font-size:0.8rem;'>ยังไม่มีหัวข้องาน</div>"}
+      `;
+      document.getElementById("student-detail-modal").classList.remove("hidden");
+    }
+
+    function closeStudentModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("student-detail-modal").classList.add("hidden");
+    }
+
+    function copySummaryReport() {
+      pulseHaptic();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummaryReportText).then(() => showToast("คัดลอกรายงานสรุปแล้ว")).catch(() => fallbackCopy(lastSummaryReportText));
+      } else fallbackCopy(lastSummaryReportText);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("คัดลอกรายงานสรุปแล้ว");
+    }
+
+    ensureDefaultPasswordRecord().then(() => { syncAuthView(false); });
   </script>
 </body>
 </html>
