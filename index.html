@@ -917,6 +917,8 @@
       <div id="tab-tasks" class="card glass-card hidden">
         <div class="subject-banner">
           <select id="task-subject" onchange="renderTaskSelect()" style="flex:1; min-width:150px;"></select>
+          <input type="text" id="new-task-subject-input" placeholder="เพิ่มวิชาการบ้าน..." maxlength="40" style="width:140px;" />
+          <button type="button" class="btn btn-outline ripple-host" onclick="addTaskSubject()">+ วิชา</button>
         </div>
         <div class="controls-bar">
           <input type="text" id="new-task-input" placeholder="พิมพ์ชื่องานของวิชานี้..." maxlength="80" style="flex:1; min-width:160px;" />
@@ -1221,6 +1223,26 @@
       document.getElementById("att-subject").value = name;
       renderAttendance();
       showToast("เพิ่มรายวิชา '" + name + "' แล้ว");
+    }
+
+    function addTaskSubject() {
+      const input = document.getElementById("new-task-subject-input");
+      const name = input.value.trim();
+      if (!name) return;
+      pulseHaptic();
+      if (!subjectsData.includes(name)) {
+        subjectsData.push(name);
+        safeSaveJSON("cls_subjects_18", subjectsData);
+      }
+      if (!Array.isArray(tasksBySubject[name])) {
+        tasksBySubject[name] = [];
+        safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      }
+      input.value = "";
+      renderSubjectSelects();
+      document.getElementById("task-subject").value = name;
+      renderTaskSelect();
+      showToast("เพิ่มวิชาการบ้าน '" + name + "' แล้ว");
     }
 
     document.addEventListener("pointerdown", function (e) {
