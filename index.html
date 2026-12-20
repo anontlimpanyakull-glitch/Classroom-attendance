@@ -1290,13 +1290,14 @@
         const [subject, date] = key.includes("::") ? key.split("::") : [key, "-"];
         const records = attendanceData[key] || {};
 
-        lines.push([`วิชา: ${subject}`, `วันที่: ${date}`, ""].map(csvCell).join(","));
-        lines.push(["เลขที่", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(","));
+        // หัวกลุ่มวิชาอยู่ด้านบน
+        lines.push([`วิชา: ${subject}`, "", "", ""].map(csvCell).join(","));
+        lines.push(["ชื่อ-สกุล", "เลขที่", "วันที่", "สถานะ"].map(csvCell).join(","));
 
         STUDENTS.forEach((fullName, idx) => {
           const cleanName = fullName.replace(/^\d+\.\s*/, "").trim();
           const raw = records[idx] !== undefined ? records[idx] : records[String(idx)];
-          lines.push([idx + 1, cleanName, statusToThai(raw)].map(csvCell).join(","));
+          lines.push([cleanName, idx + 1, date, statusToThai(raw)].map(csvCell).join(","));
         });
 
         lines.push("");
@@ -1307,7 +1308,7 @@
         "\uFEFF" + lines.join("\n"),
         "text/csv;charset=utf-8"
       );
-      document.getElementById("backup-status-text").textContent = `ดาวน์โหลด CSV เช็กชื่อ (จัดกลุ่มตามวิชา) แล้ว`;
+      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV เช็กชื่อ (วิชาด้านบน / ชื่อ-เลขที่ด้านหน้า) แล้ว";
       showToast("ดาวน์โหลด CSV เช็กชื่อแล้ว");
     }
 
@@ -1322,13 +1323,13 @@
           const doneSet = new Set((task.done || []).map(Number));
 
           lines.push([`วิชา: ${subject}`, `ชื่องาน: ${task.title || ""}`, ""].map(csvCell).join(","));
-          lines.push(["เลขที่", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(","));
+          lines.push(["ชื่อ-สกุล", "เลขที่", "สถานะ"].map(csvCell).join(","));
 
           STUDENTS.forEach((fullName, idx) => {
             const cleanName = fullName.replace(/^\d+\.\s*/, "").trim();
             lines.push([
-              idx + 1,
               cleanName,
+              idx + 1,
               doneSet.has(idx) ? "ส่งแล้ว" : "ยังไม่ส่ง"
             ].map(csvCell).join(","));
           });
@@ -1342,7 +1343,7 @@
         "\uFEFF" + lines.join("\n"),
         "text/csv;charset=utf-8"
       );
-      document.getElementById("backup-status-text").textContent = `ดาวน์โหลด CSV ติดตามงาน (จัดกลุ่มตามวิชา) แล้ว`;
+      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV ติดตามงาน (วิชาด้านบน / ชื่อ-เลขที่ด้านหน้า) แล้ว";
       showToast("ดาวน์โหลด CSV ติดตามงานแล้ว");
     }
 
