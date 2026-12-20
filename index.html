@@ -512,7 +512,7 @@
     .tab-btn:active { transform: scale(0.94); }
     .tab-btn.active { color: #ffffff; }
     .card { border-radius: 20px; padding: 14px 12px; margin-bottom: 14px; }
-    .subject-banner { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+    .subject-banner { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
 
     .lock-pill {
       font-size: 0.74rem;
@@ -580,12 +580,13 @@
     }
 
     .btn {
-      padding: 9px 12px;
+      padding: 9px 11px;
       border: none;
       border-radius: 11px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
+      white-space: nowrap;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.15s ease;
     }
 
@@ -877,8 +878,10 @@
 
       <div id="tab-attendance" class="card glass-card">
         <div class="subject-banner">
-          <select id="att-subject" onchange="renderAttendance()" style="flex:1; min-width:150px;"></select>
-          <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." maxlength="40" style="width:140px;" />
+          <select id="att-subject" onchange="renderAttendance()" style="flex:1; min-width:120px;"></select>
+          <button type="button" class="btn btn-outline ripple-host" onclick="renameSubject('att')">แก้ไข</button>
+          <button type="button" class="btn btn-danger-soft ripple-host" onclick="deleteSubject('att')">ลบ</button>
+          <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." maxlength="40" style="width:110px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addSubject()">+ วิชา</button>
         </div>
 
@@ -916,8 +919,10 @@
 
       <div id="tab-tasks" class="card glass-card hidden">
         <div class="subject-banner">
-          <select id="task-subject" onchange="renderTaskSelect()" style="flex:1; min-width:150px;"></select>
-          <input type="text" id="new-task-subject-input" placeholder="เพิ่มวิชาการบ้าน..." maxlength="40" style="width:140px;" />
+          <select id="task-subject" onchange="renderTaskSelect()" style="flex:1; min-width:120px;"></select>
+          <button type="button" class="btn btn-outline ripple-host" onclick="renameSubject('task')">แก้ไข</button>
+          <button type="button" class="btn btn-danger-soft ripple-host" onclick="deleteSubject('task')">ลบ</button>
+          <input type="text" id="new-task-subject-input" placeholder="เพิ่มวิชาการบ้าน..." maxlength="40" style="width:110px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addTaskSubject()">+ วิชา</button>
         </div>
         <div class="controls-bar">
@@ -1243,6 +1248,104 @@
       document.getElementById("task-subject").value = name;
       renderTaskSelect();
       showToast("เพิ่มวิชาการบ้าน '" + name + "' แล้ว");
+    }
+
+    function migrateSubjectRecords(oldName, newName) {
+      const nextAtt = {};
+      Object.entries(attendanceData).forEach(([key, val]) => {
+        if (key.startsWith(oldName + "::")) {
+          nextAtt[newName + "::" + key.slice(oldName.length + 2)] = val;
+        } else {
+          nextAtt[key] = val;
+        }
+      });
+      attendanceData = nextAtt;
+      safeSaveJSON("cls_att_by_subj_18", attendanceData);
+
+      const nextLocks = {};
+      Object.entries(lockedSessions).forEach(([key, val]) => {
+        if (key.startsWith(oldName + "::")) {
+          nextLocks[newName + "::" + key.slice(oldName.length + 2)] = val;
+        } else {
+          nextLocks[key] = val;
+        }
+      });
+      lockedSessions = nextLocks;
+      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+
+      if (Object.prototype.hasOwnProperty.call(tasksBySubject, oldName)) {
+        const oldTasks = tasksBySubject[oldName];
+        delete tasksBySubject[oldName];
+        tasksBySubject[newName] = Array.isArray(tasksBySubject[newName])
+          ? [...tasksBySubject[newName], ...oldTasks]
+          : oldTasks;
+        safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      }
+    }
+
+    function renameSubject(source) {
+      const selectEl = document.getElementById(source === "task" ? "task-subject" : "att-subject");
+      const oldName = selectEl ? selectEl.value : "";
+      if (!oldName) return;
+
+      const input = prompt("แก้ไขชื่อรายวิชา:", oldName);
+      if (input === null) return;
+      const newName = input.trim().slice(0, 40);
+      if (!newName || newName === oldName) return;
+
+      if (subjectsData.includes(newName)) {
+        return showToast("มีรายวิชา '" + newName + "' อยู่แล้ว");
+      }
+
+      pulseHaptic();
+      subjectsData = subjectsData.map(s => (s === oldName ? newName : s));
+      safeSaveJSON("cls_subjects_18", subjectsData);
+      migrateSubjectRecords(oldName, newName);
+
+      renderSubjectSelects();
+      document.getElementById("att-subject").value = source === "att" ? newName : document.getElementById("att-subject").value;
+      document.getElementById("task-subject").value = source === "task" ? newName : document.getElementById("task-subject").value;
+
+      renderAttendance();
+      renderTaskSelect();
+      renderSummary();
+      showToast("เปลี่ยนชื่อวิชาเป็น '" + newName + "' แล้ว");
+    }
+
+    function deleteSubject(source) {
+      const selectEl = document.getElementById(source === "task" ? "task-subject" : "att-subject");
+      const target = selectEl ? selectEl.value : "";
+      if (!target) return;
+
+      if (subjectsData.length <= 1) {
+        return showToast("ต้องมีรายวิชาอย่างน้อย 1 วิชา");
+      }
+
+      const ok = confirm(`ยืนยันลบวิชา "${target}"?\nข้อมูลเช็กชื่อ รอบที่ล็อก และงานของวิชานี้จะถูกลบด้วย`);
+      if (!ok) return;
+
+      pulseHaptic();
+      subjectsData = subjectsData.filter(s => s !== target);
+      safeSaveJSON("cls_subjects_18", subjectsData);
+
+      Object.keys(attendanceData).forEach(k => {
+        if (k.startsWith(target + "::")) delete attendanceData[k];
+      });
+      safeSaveJSON("cls_att_by_subj_18", attendanceData);
+
+      Object.keys(lockedSessions).forEach(k => {
+        if (k.startsWith(target + "::")) delete lockedSessions[k];
+      });
+      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+
+      delete tasksBySubject[target];
+      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+
+      renderSubjectSelects();
+      renderAttendance();
+      renderTaskSelect();
+      renderSummary();
+      showToast("ลบวิชา '" + target + "' แล้ว");
     }
 
     document.addEventListener("pointerdown", function (e) {
