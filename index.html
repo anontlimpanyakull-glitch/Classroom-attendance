@@ -9,8 +9,8 @@
       --primary: #0ea5e9;
       --primary-bright: #38bdf8;
       --primary-deep: #0369a1;
-      --bg-void: #030711;
-      --bg-navy: #071329;
+      --bg-void: #020611;
+      --bg-navy: #071936;
       --glass-card: rgba(9, 20, 42, 0.62);
       --glass-row: rgba(12, 27, 56, 0.54);
       --glass-border: rgba(125, 211, 252, 0.34);
@@ -45,7 +45,7 @@
         radial-gradient(circle at 18% 16%, rgba(14, 165, 233, 0.32), transparent 44%),
         radial-gradient(circle at 84% 28%, rgba(37, 99, 235, 0.28), transparent 48%),
         radial-gradient(circle at 50% 88%, rgba(56, 189, 248, 0.2), transparent 52%),
-        linear-gradient(155deg, #040914 0%, var(--bg-navy) 52%, var(--bg-void) 100%);
+        linear-gradient(155deg, #030916 0%, var(--bg-navy) 52%, var(--bg-void) 100%);
     }
 
     .ambient-glow {
@@ -92,10 +92,7 @@
     }
 
     @keyframes rippleAnim {
-      to {
-        transform: scale(3.2);
-        opacity: 0;
-      }
+      to { transform: scale(3.2); opacity: 0; }
     }
 
     @keyframes pulsePresent {
@@ -134,7 +131,7 @@
         inset 0 1px 0 var(--glass-shine);
     }
 
-    /* ========== LOGIN STAGE (UPGRADED) ========== */
+    /* ========== GLASSY V3 LOGIN STAGE ========== */
     .login-stage {
       position: relative;
       z-index: 1;
@@ -145,158 +142,56 @@
       padding: 22px 18px;
       perspective: 1400px;
       background:
-        radial-gradient(ellipse 75% 55% at 50% 8%, rgba(56, 189, 248, 0.24), transparent 65%),
-        radial-gradient(circle at 15% 88%, rgba(37, 99, 235, 0.24), transparent 50%),
-        linear-gradient(170deg, #030b1a 0%, #071936 52%, #030914 100%);
+        radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 72%, rgba(37, 99, 235, 0.34), transparent 50%),
+        linear-gradient(155deg, #030916 0%, #071936 52%, #020611 100%);
       overflow: hidden;
     }
 
-    .login-stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(125, 211, 252, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(125, 211, 252, 0.045) 1px, transparent 1px);
-      background-size: 32px 32px;
-      mask-image: radial-gradient(circle at 50% 45%, #000 25%, transparent 82%);
-      pointer-events: none;
-    }
-
-    .chamfer-shell {
+    .v3-glow-ring {
       position: relative;
       width: 100%;
-      max-width: 416px;
+      max-width: 420px;
       padding: 1.5px;
-      clip-path: polygon(
-        24px 0%,
-        100% 0%,
-        100% calc(100% - 24px),
-        calc(100% - 24px) 100%,
-        0% 100%,
-        0% 24px
-      );
-      background: linear-gradient(145deg, rgba(186, 230, 253, 0.92), rgba(14, 165, 233, 0.22) 48%, rgba(56, 189, 248, 0.88));
-      filter: drop-shadow(0 28px 60px rgba(2, 6, 23, 0.82)) drop-shadow(0 0 36px rgba(56, 189, 248, 0.22));
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.85), rgba(14, 165, 233, 0.16) 45%, rgba(56, 189, 248, 0.9));
+      box-shadow: 0 28px 70px rgba(2, 6, 23, 0.85), 0 0 42px rgba(14, 165, 233, 0.26);
       animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.3s ease;
+      transition: transform 0.35s ease, opacity 0.3s ease;
     }
 
     @keyframes cardEnter {
-      0% {
-        opacity: 0;
-        transform: translateY(20px) rotateX(8deg) scale(0.96);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) rotateX(0deg) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(20px) rotateX(8deg) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
     }
 
-    .chamfer-shell.pressing {
-      transform: scale(0.955) translateY(3px) rotateX(-2deg);
-      filter: drop-shadow(0 10px 24px rgba(2, 6, 23, 0.75)) drop-shadow(0 0 34px rgba(56, 189, 248, 0.42));
+    .v3-glow-ring.pressing {
+      transform: scale(0.96) translateY(2px);
     }
 
-    .chamfer-shell.swapping {
-      transform: scale(0.97) rotateY(14deg);
+    .v3-glow-ring.swapping {
+      transform: scale(0.975) rotateY(10deg);
     }
 
-    .chamfer-shell.folding-to-next {
-      animation: shellPinchFold 820ms cubic-bezier(0.32, 0, 0.24, 1) forwards;
+    .v3-glow-ring.folding-to-next {
+      animation: v3ExitFold 720ms cubic-bezier(0.32, 0, 0.24, 1) forwards;
     }
 
-    @keyframes shellPinchFold {
-      0% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-        clip-path: polygon(
-          24px 0%,
-          100% 0%,
-          100% calc(100% - 24px),
-          calc(100% - 24px) 100%,
-          0% 100%,
-          0% 24px
-        );
-      }
-      65% {
-        opacity: 0.96;
-        transform: scale(0.86, 0.78) translateY(8px);
-        clip-path: polygon(50% 20%, 50% 20%, 50% 80%, 50% 80%, 50% 80%, 50% 20%);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(0.72, 0.62) translateY(14px);
-        clip-path: polygon(50% 45%, 50% 45%, 50% 55%, 50% 55%, 50% 55%, 50% 45%);
-      }
+    @keyframes v3ExitFold {
+      0% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.88) translateY(-14px); }
     }
 
-    .glassy-auth-box {
+    .v3-glass-card {
       position: relative;
-      width: 100%;
-      padding: 26px 22px 22px;
-      clip-path: polygon(
-        23px 0%,
-        100% 0%,
-        100% calc(100% - 23px),
-        calc(100% - 23px) 100%,
-        0% 100%,
-        0% 23px
-      );
+      border-radius: 26.5px;
+      padding: 28px 22px 24px;
       background:
-        radial-gradient(circle at 90% -10%, rgba(125, 211, 252, 0.16), transparent 46%),
-        linear-gradient(160deg, rgba(10, 25, 54, 0.94), rgba(4, 11, 25, 0.98));
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.16), transparent 50%),
+        linear-gradient(160deg, rgba(11, 27, 56, 0.9), rgba(4, 11, 24, 0.96));
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
       overflow: hidden;
-    }
-
-    .glassy-auth-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(135deg, rgba(186, 230, 253, 0.42), rgba(14, 165, 233, 0.06));
-      clip-path: polygon(0 0, 100% 0, 0 100%);
-      border-bottom: 1px solid rgba(125, 211, 252, 0.5);
-      pointer-events: none;
-      z-index: 4;
-      transition: transform 0.35s ease;
-    }
-
-    .glassy-auth-box::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(315deg, rgba(186, 230, 253, 0.42), rgba(14, 165, 233, 0.06));
-      clip-path: polygon(100% 0, 100% 100%, 0 100%);
-      border-top: 1px solid rgba(125, 211, 252, 0.5);
-      pointer-events: none;
-      z-index: 4;
-      transition: transform 0.35s ease;
-    }
-
-    .glassy-auth-box.corners-converge::before {
-      animation: topLeftFoldIn 780ms cubic-bezier(0.28, 1.15, 0.5, 1) forwards;
-    }
-
-    .glassy-auth-box.corners-converge::after {
-      animation: bottomRightFoldIn 780ms cubic-bezier(0.28, 1.15, 0.5, 1) forwards;
-    }
-
-    @keyframes topLeftFoldIn {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(calc(50vw - 50%), calc(35vh - 50%)) scale(2.2) rotate(22deg); opacity: 0.9; }
-    }
-
-    @keyframes bottomRightFoldIn {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(calc(-50vw + 50%), calc(-35vh + 50%)) scale(2.2) rotate(22deg); opacity: 0.9; }
     }
 
     .fold-shutter {
@@ -305,20 +200,13 @@
       z-index: 5;
       pointer-events: none;
       opacity: 0;
-      background:
-        linear-gradient(125deg,
-          rgba(56, 189, 248, 0.08) 0%,
-          rgba(125, 211, 252, 0.34) 48%,
-          rgba(14, 165, 233, 0.12) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      clip-path: polygon(24px 0%, 100% 0%, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0% 100%, 0% 24px);
+      background: linear-gradient(125deg, rgba(56, 189, 248, 0.08) 0%, rgba(125, 211, 252, 0.34) 48%, rgba(14, 165, 233, 0.12) 100%);
       transform: translateX(-100%) skewX(-10deg);
     }
 
     .fold-shutter.active {
       opacity: 1;
-      animation: shutterSweep 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: shutterSweep 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes shutterSweep {
@@ -330,16 +218,16 @@
     .auth-content-layer {
       position: relative;
       z-index: 2;
-      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .auth-content-layer.folding-out {
       opacity: 0;
-      transform: scale(0.92) translateY(6px);
+      transform: scale(0.94) translateY(6px);
     }
 
     .auth-content-layer.unfolding-in {
-      animation: unfoldReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: unfoldReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes unfoldReveal {
@@ -347,7 +235,7 @@
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .auth-top-badge {
+    .v3-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -356,116 +244,88 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: #bae6fd;
-      background: rgba(14, 165, 233, 0.15);
-      border: 1px solid rgba(125, 211, 252, 0.32);
-      margin-bottom: 8px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      margin-bottom: 10px;
     }
 
-    .auth-top-badge i {
+    .v3-badge i {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
       display: inline-block;
     }
 
-    .auth-header-row {
+    .v3-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 2;
+      margin-bottom: 20px;
     }
 
-    .glassy-auth-box h1 {
-      margin: 0 0 4px;
-      font-size: 1.42rem;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.25px;
-    }
+    .v3-header h1 { margin: 0; font-size: 1.5rem; font-weight: 800; color: #f8fafc; }
+    .v3-header p { margin: 4px 0 0; font-size: 0.84rem; color: #94a3b8; }
 
-    .glassy-auth-box p {
-      margin: 0;
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .mode-pill-btn {
+    .v3-pill-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.36);
       background: rgba(14, 165, 233, 0.16);
-      color: #bae6fd;
-      border: 1px solid rgba(125, 211, 252, 0.38);
-      padding: 6px 11px;
-      clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
+      color: #e0f2fe;
       font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+      transition: transform 0.14s ease, background 0.2s ease;
     }
 
-    .mode-pill-btn:active {
-      transform: scale(0.9) translateY(1px);
-      background: rgba(56, 189, 248, 0.32);
-      color: #ffffff;
-    }
+    .v3-pill-btn:active { transform: scale(0.93); }
 
-    .field {
-      margin-bottom: 13px;
-      position: relative;
-      z-index: 1;
-    }
+    .v3-field { margin-bottom: 14px; }
+    .v3-field label { display: block; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
 
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #e0f2fe;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
-      font-size: 0.94rem;
-      color: var(--text);
-      background: rgba(4, 12, 28, 0.68);
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.18s ease;
-    }
-
-    .field input::placeholder {
-      color: rgba(148, 163, 184, 0.65);
-    }
-
-    .field input:focus {
-      outline: none;
-      border-color: var(--primary-bright);
-      background: rgba(6, 18, 40, 0.86);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
-    }
-
-    .password-wrap {
+    .v3-input-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .password-wrap input {
-      padding-right: 70px;
+    .v3-input-icon {
+      position: absolute;
+      left: 13px;
+      font-size: 0.92rem;
+      color: #7dd3fc;
+      pointer-events: none;
     }
 
-    .toggle-pass-btn {
+    .v3-input-wrap input {
+      width: 100%;
+      padding: 12px 14px 12px 38px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(3, 10, 24, 0.72);
+      color: #f8fafc;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .v3-input-wrap.has-toggle input { padding-right: 68px; }
+    .v3-input-wrap input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+    }
+
+    .v3-eye-btn {
       position: absolute;
       right: 8px;
       padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(125, 211, 252, 0.32);
-      background: rgba(14, 165, 233, 0.18);
+      border-radius: 9px;
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      background: rgba(14, 165, 233, 0.2);
       color: #e0f2fe;
       font-size: 0.74rem;
       font-weight: 700;
@@ -477,63 +337,52 @@
       color: #fecaca;
       border: 1px solid rgba(248, 113, 113, 0.45);
       padding: 9px 12px;
-      clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
+      border-radius: 12px;
       font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 12px;
       display: none;
-      position: relative;
-      z-index: 1;
     }
 
-    .btn-cyan-glass {
-      position: relative;
-      z-index: 1;
+    .v3-submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
       background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
       color: #ffffff;
-      width: 100%;
-      font-size: 0.95rem;
-      padding: 12px 16px;
-      border: none;
-      clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px);
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.36);
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.15s ease;
+      box-shadow: 0 12px 30px rgba(14, 165, 233, 0.42);
+      transition: transform 0.14s ease, filter 0.15s ease;
     }
 
-    .btn-cyan-glass:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .v3-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .v3-submit-btn:active:not(:disabled) { transform: scale(0.96); filter: brightness(1.08); }
 
-    .btn-cyan-glass:active:not(:disabled) {
-      transform: scale(0.95) translateY(2px);
-      filter: brightness(1.12);
-      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.5);
-    }
-
-    .demo-bar {
-      position: relative;
-      z-index: 1;
+    .v3-demo-box {
       margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 10px 13px;
+      border-radius: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: rgba(2, 8, 22, 0.62);
+      background: rgba(3, 10, 24, 0.62);
       border: 1px solid rgba(125, 211, 252, 0.2);
       font-size: 0.78rem;
       color: #cbd5e1;
     }
 
-    .demo-bar button {
-      padding: 5px 10px;
-      border-radius: 8px;
+    .v3-demo-box strong { color: #ffffff; }
+
+    .v3-demo-box button {
+      padding: 5px 11px;
+      border-radius: 9px;
       border: 1px solid rgba(125, 211, 252, 0.42);
-      background: rgba(56, 189, 248, 0.2);
+      background: rgba(56, 189, 248, 0.22);
       color: #ffffff;
       font-size: 0.74rem;
       font-weight: 700;
@@ -541,23 +390,15 @@
       white-space: nowrap;
     }
 
-    .login-hint {
-      position: relative;
-      z-index: 1;
+    .v3-footer {
       margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(125, 211, 252, 0.16);
-      font-size: 0.76rem;
-      color: var(--muted);
       text-align: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
       line-height: 1.5;
     }
 
-    .login-hint strong { color: #ffffff; }
-
     .system-spec-list {
-      position: relative;
-      z-index: 1;
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -565,9 +406,9 @@
     }
 
     .spec-item {
-      padding: 10px 12px;
-      clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
-      background: rgba(4, 12, 28, 0.58);
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(3, 10, 24, 0.62);
       border: 1px solid rgba(125, 211, 252, 0.2);
       font-size: 0.82rem;
       color: #e0f2fe;
@@ -941,46 +782,50 @@
   <div class="ambient-glow bottom-right"></div>
 
   <div id="login-screen" class="login-stage">
-    <div id="auth-shell" class="chamfer-shell">
-      <div id="auth-card" class="glassy-auth-box">
+    <div id="auth-shell" class="v3-glow-ring">
+      <div id="auth-card" class="v3-glass-card">
         <div id="fold-shutter" class="fold-shutter"></div>
 
-        <div class="auth-header-row">
+        <div class="v3-header">
           <div>
-            <div class="auth-top-badge"><i></i>ClassPulse • 18 คน</div>
-            <h1 id="auth-title">เข้าสู่ระบบ</h1>
-            <p id="auth-subtitle">ระบบเช็กชื่อ &amp; ติดตามงานในห้องเรียน</p>
+            <div class="v3-badge"><i></i>ClassPulse • Glassy v3</div>
+            <h1 id="auth-title">Welcome Back</h1>
+            <p id="auth-subtitle">ระบบเช็กชื่อ &amp; ติดตามงาน (18 คน)</p>
           </div>
-          <button type="button" id="auth-mode-btn" class="mode-pill-btn ripple-host" onclick="toggleAuthMode()">ข้อมูลระบบ ↻</button>
+          <button type="button" id="auth-mode-btn" class="v3-pill-btn ripple-host" onclick="toggleAuthMode()">ข้อมูลระบบ ↻</button>
         </div>
 
         <div id="auth-content-layer" class="auth-content-layer">
           <form id="login-form" onsubmit="handleLogin(event)">
             <div id="login-error" class="login-error">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
 
-            <div class="field">
+            <div class="v3-field">
               <label for="login-user">ชื่อผู้ใช้</label>
-              <input type="text" id="login-user" autocomplete="username" placeholder="admin" maxlength="40" required />
-            </div>
-
-            <div class="field">
-              <label for="login-pass">รหัสผ่าน</label>
-              <div class="password-wrap">
-                <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" maxlength="64" required />
-                <button type="button" id="toggle-pass-btn" class="toggle-pass-btn" onclick="togglePasswordVisibility()">แสดง</button>
+              <div class="v3-input-wrap">
+                <span class="v3-input-icon">@</span>
+                <input type="text" id="login-user" autocomplete="username" placeholder="admin" maxlength="40" required />
               </div>
             </div>
 
-            <button type="submit" id="btn-signin" class="btn-cyan-glass ripple-host" style="margin-top: 8px;">Sign In →</button>
+            <div class="v3-field">
+              <label for="login-pass">รหัสผ่าน</label>
+              <div class="v3-input-wrap has-toggle">
+                <span class="v3-input-icon">••</span>
+                <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" maxlength="64" required />
+                <button type="button" id="toggle-pass-btn" class="v3-eye-btn" onclick="togglePasswordVisibility()">แสดง</button>
+              </div>
+            </div>
 
-            <div class="demo-bar">
+            <button type="submit" id="btn-signin" class="v3-submit-btn ripple-host">Sign In →</button>
+
+            <div class="v3-demo-box">
               <span>เดโมครู: <strong>admin</strong> / <strong>1234</strong></span>
               <button type="button" onclick="fillDemoCredentials()">กรอกเดโม</button>
             </div>
 
-            <div class="login-hint">
-              แฮช SHA-256 + ล็อกกันเดารหัส + หมดอายุเซสชันอัตโนมัติ<br />
-              <span>เก็บข้อมูลบนเบราว์เซอร์เครื่องที่ใช้งาน (localStorage)</span>
+            <div class="v3-footer">
+              SHA-256 + ล็อกกันเดารหัส + หมดอายุเซสชันอัตโนมัติ<br />
+              เก็บข้อมูลบนเบราว์เซอร์เครื่องที่ใช้งาน (localStorage)
             </div>
           </form>
 
@@ -988,18 +833,18 @@
             <div class="system-spec-list">
               <div class="spec-item">
                 <strong>ความปลอดภัยระดับเบราว์เซอร์</strong>
-                เก็บรหัสผ่านแบบ SHA-256 Hash ล็อกชั่วคราวเมื่อกรอกผิดซ้ำ 5 ครั้ง และตัดเซสชันอัตโนมัติเมื่อหมดเวลาหรือซ่อนแอปนาน
+                เก็บรหัสผ่านแบบ SHA-256 Hash ล็อกชั่วคราวเมื่อกรอกผิดซ้ำ 5 ครั้ง และตัดเซสชันอัตโนมัติเมื่อหมดเวลา
               </div>
               <div class="spec-item">
                 <strong>เช็กชื่อ &amp; ใบงานแยกตามรายวิชา</strong>
-                แยกข้อมูลชัดเจนตามรายวิชา มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ และตรวจสอบความถูกต้องของข้อมูลทุกครั้ง
+                แยกข้อมูลชัดเจนตามรายวิชา มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
               </div>
               <div class="spec-item">
                 <strong>แดชบอร์ดสรุปผลรายบุคคล</strong>
-                ดู % เข้าเรียนและงานค้างแยกวิชา กดจิ้มดูรายละเอียดรายคน และก๊อปปี้สรุปส่งกลุ่มได้
+                ดู % เข้าเรียนและงานค้างแยกวิชา กดดูรายละเอียดรายคน และคัดลอกรายงานส่งกลุ่มได้
               </div>
             </div>
-            <button type="button" class="btn-cyan-glass ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
+            <button type="button" class="v3-submit-btn ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
           </div>
         </div>
       </div>
@@ -1158,17 +1003,17 @@
         <button type="button" class="btn btn-outline ripple-host" onclick="closeSecurityModal()">ปิด</button>
       </div>
       <form onsubmit="handleChangePassword(event)">
-        <div class="field">
+        <div class="v3-field">
           <label for="old-pass">รหัสผ่านปัจจุบัน</label>
-          <input type="password" id="old-pass" required />
+          <input type="password" id="old-pass" required style="width:100%;" />
         </div>
-        <div class="field">
+        <div class="v3-field">
           <label for="new-pass">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label>
-          <input type="password" id="new-pass" minlength="4" maxlength="64" required />
+          <input type="password" id="new-pass" minlength="4" maxlength="64" required style="width:100%;" />
         </div>
-        <div class="field">
+        <div class="v3-field">
           <label for="confirm-pass">ยืนยันรหัสผ่านใหม่</label>
-          <input type="password" id="confirm-pass" minlength="4" maxlength="64" required />
+          <input type="password" id="confirm-pass" minlength="4" maxlength="64" required style="width:100%;" />
         </div>
         <button type="submit" class="btn btn-primary ripple-host" style="margin-top:4px;">บันทึกรหัสผ่านใหม่</button>
       </form>
@@ -1404,8 +1249,8 @@
         isSystemInfoMode = !isSystemInfoMode;
         document.getElementById("login-form").classList.toggle("hidden", isSystemInfoMode);
         document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
-        document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "เข้าสู่ระบบ";
-        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "กรอบเหลี่ยมพับมุม & แยกตามรายวิชา" : "ระบบเช็กชื่อ & ติดตามงานในห้องเรียน";
+        document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "Welcome Back";
+        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "สถาปัตยกรรม Glassy v3 & แยกตามรายวิชา" : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
         document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
         content.classList.remove("folding-out", "unfolding-in");
         void content.offsetWidth;
@@ -1470,14 +1315,12 @@
       const loginScreen = document.getElementById("login-screen");
       const appScreen = document.getElementById("app-screen");
       const shell = document.getElementById("auth-shell");
-      const card = document.getElementById("auth-card");
       const content = document.getElementById("auth-content-layer");
 
       if (isLoggedIn) {
         loginScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
         shell.classList.remove("folding-to-next");
-        card.classList.remove("corners-converge");
         content.classList.remove("folding-out");
         if (animateSpringToApp) {
           appScreen.classList.remove("spring-enter");
@@ -1494,7 +1337,6 @@
         appScreen.classList.add("hidden");
         appScreen.classList.remove("spring-enter");
         shell.classList.remove("folding-to-next");
-        card.classList.remove("corners-converge");
         content.classList.remove("folding-out");
         syncLockoutUI();
       }
@@ -1522,12 +1364,10 @@
         pulseHaptic();
 
         const shell = document.getElementById("auth-shell");
-        const card = document.getElementById("auth-card");
         const content = document.getElementById("auth-content-layer");
         const shutter = document.getElementById("fold-shutter");
 
         content.classList.add("folding-out");
-        card.classList.add("corners-converge");
         shell.classList.add("folding-to-next");
         shutter.classList.remove("active");
         void shutter.offsetWidth;
@@ -1537,7 +1377,7 @@
           syncAuthView(true);
           isLoggingInTransition = false;
           showToast("เข้าสู่ระบบสำเร็จ");
-        }, 780);
+        }, 680);
       } else {
         const shell = document.getElementById("auth-shell");
         shell.classList.add("pressing");
@@ -1563,8 +1403,8 @@
       isLoggingInTransition = false;
       document.getElementById("login-form").classList.remove("hidden");
       document.getElementById("system-info-view").classList.add("hidden");
-      document.getElementById("auth-title").textContent = "เข้าสู่ระบบ";
-      document.getElementById("auth-subtitle").textContent = "ระบบเช็กชื่อ & ติดตามงานในห้องเรียน";
+      document.getElementById("auth-title").textContent = "Welcome Back";
+      document.getElementById("auth-subtitle").textContent = "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
       document.getElementById("auth-mode-btn").textContent = "ข้อมูลระบบ ↻";
       pulseHaptic();
       syncAuthView(false);
