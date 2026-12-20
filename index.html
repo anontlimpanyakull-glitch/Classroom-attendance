@@ -44,17 +44,6 @@
     @keyframes floatGlow { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(16px, -18px) scale(1.08); } }
 
     .ripple-host { position: relative; overflow: hidden; }
-    .ripple-wave { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(224, 242, 254, 0.45); pointer-events: none; animation: rippleAnim 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes rippleAnim { to { transform: scale(3.2); opacity: 0; } }
-
-    @keyframes pulsePresent { 0% { background: rgba(16, 185, 129, 0.24); } 100% { background: var(--glass-row); } }
-    @keyframes pulseLate { 0% { background: rgba(245, 158, 11, 0.24); } 100% { background: var(--glass-row); } }
-    @keyframes pulseLeave { 0% { background: rgba(56, 189, 248, 0.25); } 100% { background: var(--glass-row); } }
-    @keyframes pulseAbsent { 0% { background: rgba(239, 68, 68, 0.24); } 100% { background: var(--glass-row); } }
-    .pulse-present { animation: pulsePresent 620ms ease-out; }
-    .pulse-late { animation: pulseLate 620ms ease-out; }
-    .pulse-leave { animation: pulseLeave 620ms ease-out; }
-    .pulse-absent { animation: pulseAbsent 620ms ease-out; }
 
     .glass-card {
       background: var(--glass-card); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
@@ -74,13 +63,8 @@
       background: linear-gradient(135deg, rgba(125, 211, 252, 0.9), rgba(14, 165, 233, 0.18) 45%, rgba(56, 189, 248, 0.92));
       box-shadow: 0 28px 70px rgba(2, 6, 23, 0.85), 0 0 46px rgba(14, 165, 233, 0.28);
       animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.35s ease, opacity 0.3s ease;
     }
     @keyframes cardEnter { 0% { opacity: 0; transform: translateY(20px) rotateX(8deg) scale(0.96); } 100% { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); } }
-    .v3-glow-ring.pressing { transform: scale(0.96) translateY(2px); }
-    .v3-glow-ring.swapping { transform: scale(0.975) rotateY(10deg); }
-    .v3-glow-ring.folding-to-next { animation: v3ExitFold 720ms cubic-bezier(0.32, 0, 0.24, 1) forwards; }
-    @keyframes v3ExitFold { 0% { opacity: 1; transform: scale(1) translateY(0); } 100% { opacity: 0; transform: scale(0.88) translateY(-14px); } }
 
     .v3-glass-card {
       position: relative; border-radius: 26.5px; padding: clamp(22px, 5vw, 30px) clamp(18px, 4.5vw, 24px) 22px;
@@ -88,20 +72,11 @@
       backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); overflow: hidden;
     }
 
-    .fold-shutter { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: linear-gradient(125deg, rgba(56, 189, 248, 0.08) 0%, rgba(125, 211, 252, 0.34) 48%, rgba(14, 165, 233, 0.12) 100%); transform: translateX(-100%) skewX(-10deg); }
-    .fold-shutter.active { opacity: 1; animation: shutterSweep 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes shutterSweep { 0% { opacity: 0.85; transform: translateX(-105%) skewX(-10deg); } 45% { opacity: 1; transform: translateX(0%) skewX(0deg); } 100% { opacity: 0; transform: translateX(105%) skewX(10deg); } }
-
-    .auth-content-layer { position: relative; z-index: 2; transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
-    .auth-content-layer.folding-out { opacity: 0; transform: scale(0.94) translateY(6px); }
-    .auth-content-layer.unfolding-in { animation: unfoldReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    @keyframes unfoldReveal { 0% { opacity: 0; transform: scale(0.96) translateY(-6px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-
+    .auth-content-layer { position: relative; z-index: 2; }
     .v3-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
     .brand-lockup { display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; color: #e0f2fe; background: rgba(14, 165, 233, 0.16); border: 1px solid rgba(125, 211, 252, 0.38); margin-bottom: 12px; }
     .brand-logo-svg { width: 22px; height: 22px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65)); }
-    .brand-pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation: pulseDot 2s ease-in-out infinite; }
-    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.65; } }
+    .brand-pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
 
     .v3-header h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 1.6rem); font-weight: 800; color: #f8fafc; }
     .v3-header p { margin: 4px 0 0; font-size: 0.85rem; color: #94a3b8; }
@@ -110,8 +85,7 @@
     .v3-field { margin-bottom: 14px; }
     .v3-field label { display: block; font-size: 0.82rem; font-weight: 600; color: #e2e8f0; margin-bottom: 7px; }
     .v3-input-wrap { position: relative; display: flex; align-items: center; }
-    .input-icon { position: absolute; left: 13px; width: 18px; height: 18px; color: rgba(125, 211, 252, 0.78); pointer-events: none; display: inline-flex; align-items: center; justify-content: center; }
-    .v3-input-wrap input { width: 100%; padding: 13px 14px 13px 40px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(3, 10, 24, 0.72); color: #f8fafc; font-size: 0.95rem; outline: none; }
+    .v3-input-wrap input { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(3, 10, 24, 0.72); color: #f8fafc; font-size: 0.95rem; outline: none; }
     .v3-input-wrap.has-toggle input { padding-right: 72px; }
     .v3-input-wrap input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22); }
     .v3-eye-btn { position: absolute; right: 10px; padding: 6px 12px; border-radius: 10px; border: 1px solid rgba(125, 211, 252, 0.32); background: rgba(15, 23, 42, 0.85); color: #e0f2fe; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
@@ -160,7 +134,6 @@
 
     .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
     .stat-box { border-radius: 12px; padding: 9px 4px; text-align: center; border: 1px solid transparent; }
-    .stat-box.bump { transform: scale(1.07); }
     .stat-box strong { display: block; font-size: 1.15rem; color: #ffffff; }
     .stat-box span { font-size: 0.74rem; font-weight: 700; }
     .stat-present { background: var(--present-soft); border-color: rgba(52, 211, 153, 0.42); color: #6ee7b7; }
@@ -243,7 +216,6 @@
   <div id="login-screen" class="login-stage">
     <div id="auth-shell" class="v3-glow-ring">
       <div id="auth-card" class="v3-glass-card">
-        <div id="fold-shutter" class="fold-shutter"></div>
         <div class="v3-header">
           <div>
             <div class="brand-lockup">
@@ -281,7 +253,7 @@
           </form>
           <div id="system-info-view" class="hidden">
             <div class="system-spec-list">
-              <div class="spec-item"><strong>โหมดออฟไลน์เต็มรูปแบบ</strong>บันทึกในเครื่อง พร้อมปุ่มโหลดเดโม ม.4/1 และส่งออก CSV เปิดภาษาไทยไม่เพี้ยน</div>
+              <div class="spec-item"><strong>โหมดออฟไลน์เต็มรูปแบบ</strong>บันทึกในเครื่อง พร้อมปุ่มโหลดเดโม ม.4/1 และส่งออก CSV แบบจัดกลุ่มตามวิชา</div>
             </div>
             <button type="button" class="v3-submit-btn ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
           </div>
@@ -435,7 +407,7 @@
 
   <script>
     const AUTH_USER = "admin", DEFAULT_PLAIN_PASS = "1234", PASS_RECORD_KEY = "cls_pass_pbkdf2_v1", AUTH_SESSION_KEY = "cls_auth_session_v1", LOCKOUT_KEY = "cls_auth_lockout_v1";
-    const SESSION_TTL_MS = 3600000, BACKGROUND_LOCK_MS = 600000, MAX_FAILED_ATTEMPTS = 5, LOCKOUT_DURATION_MS = 30000, PBKDF2_ITERATIONS = 100000;
+    const SESSION_TTL_MS = 3600000, MAX_FAILED_ATTEMPTS = 5, LOCKOUT_DURATION_MS = 30000, PBKDF2_ITERATIONS = 100000;
 
     const STUDENTS = [
       "1. นายกฤติเดช เงินแก้ว", "2. นายฐิติภัทร คงทอง", "3. นายมุสลิม บินหามะ", "4. นายวรยุทธ ยาโม",
@@ -495,7 +467,7 @@
     let attendanceData = safeLoadJSON("cls_att_by_subj_18", M4_DEMO_PAYLOAD.attendanceData);
     let lockedSessions = safeLoadJSON("cls_locked_sessions_v1", M4_DEMO_PAYLOAD.lockedSessions);
     let tasksBySubject = safeLoadJSON("cls_tasks_by_subj_18", DEFAULT_TASKS_BY_SUBJ);
-    let currentDayStatus = {}, toastTimer = null, isSystemInfoMode = false, isLoggingInTransition = false, lastSummaryReportText = "", hiddenAtTimestamp = null, lockoutInterval = null;
+    let currentDayStatus = {}, toastTimer = null, isSystemInfoMode = false, lastSummaryReportText = "", lockoutInterval = null;
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
 
     function applyStateBundle(bundle, msg) {
@@ -522,9 +494,10 @@
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.href = url; link.download = filename;
-      document.body.appendChild(link); link.click(); link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      link.href = url; link.download = filename; link.rel = "noopener";
+      document.body.appendChild(link);
+      link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      setTimeout(() => { link.remove(); URL.revokeObjectURL(url); }, 2500);
     }
     function csvCell(v) { return '"' + String(v ?? "").replace(/"/g, '""') + '"'; }
     function statusToThai(s) { return ({ present:"มา", late:"สาย", leave:"ลา", absent:"ขาด" })[s] || s || "-"; }
@@ -556,27 +529,40 @@
 
     function exportAttendanceCSV() {
       const stamp = new Date().toISOString().slice(0, 10);
-      const lines = [["วิชา","วันที่","เลขที่","ชื่อ-สกุล","สถานะ"].map(csvCell).join(",")];
+      const lines = [];
       Object.keys(attendanceData).sort().forEach(k => {
         const [subj, date] = k.includes("::") ? k.split("::") : [k, "-"];
         const rec = attendanceData[k] || {};
-        STUDENTS.forEach((full, i) => lines.push([subj, date, i+1, full.replace(/^\d+\.\s*/,"").trim(), statusToThai(rec[i] ?? rec[String(i)])].map(csvCell).join(",")));
+        lines.push([`วิชา: ${subj}`, `วันที่: ${date}`, ""].map(csvCell).join(","));
+        lines.push(["เลขที่", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(","));
+        STUDENTS.forEach((full, i) => {
+          const cleanName = full.replace(/^\d+\.\s*/, "").trim();
+          const st = statusToThai(rec[i] ?? rec[String(i)]);
+          lines.push([i + 1, cleanName, st].map(csvCell).join(","));
+        });
+        lines.push("");
       });
       downloadLocalFile(`classpulse-attendance-${stamp}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
-      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV เช็กชื่อแล้ว";
+      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV เช็กชื่อ (จัดกลุ่มตามวิชา) แล้ว";
     }
 
     function exportAssignmentsCSV() {
       const stamp = new Date().toISOString().slice(0, 10);
-      const lines = [["วิชา","ชื่องาน","เลขที่","ชื่อ-สกุล","สถานะ"].map(csvCell).join(",")];
+      const lines = [];
       Object.keys(tasksBySubject).forEach(subj => {
         (tasksBySubject[subj] || []).forEach(task => {
           const done = new Set((task.done || []).map(Number));
-          STUDENTS.forEach((full, i) => lines.push([subj, task.title || "", i+1, full.replace(/^\d+\.\s*/,"").trim(), done.has(i) ? "ส่งแล้ว" : "ยังไม่ส่ง"].map(csvCell).join(",")));
+          lines.push([`วิชา: ${subj}`, `ชื่องาน: ${task.title || ""}`, ""].map(csvCell).join(","));
+          lines.push(["เลขที่", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(","));
+          STUDENTS.forEach((full, i) => {
+            const cleanName = full.replace(/^\d+\.\s*/, "").trim();
+            lines.push([i + 1, cleanName, done.has(i) ? "ส่งแล้ว" : "ยังไม่ส่ง"].map(csvCell).join(","));
+          });
+          lines.push("");
         });
       });
       downloadLocalFile(`classpulse-assignments-${stamp}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
-      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV ติดตามงานแล้ว";
+      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV ติดตามงาน (จัดกลุ่มตามวิชา) แล้ว";
     }
 
     function getSessionKey(s,d){return `${s}::${d}`;}
