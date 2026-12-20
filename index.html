@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบเช็กชื่อและติดตามงานในห้องเรียน (18 คน)</title>
+  <title>ClassPulse — ระบบเช็กชื่อและติดตามงานในห้องเรียน (18 คน)</title>
   <style>
     :root {
       --primary: #0ea5e9;
@@ -139,7 +139,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 22px 18px;
+      padding: clamp(16px, 4vw, 36px);
       perspective: 1400px;
       background:
         radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.26), transparent 46%),
@@ -151,11 +151,11 @@
     .v3-glow-ring {
       position: relative;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       padding: 1.5px;
       border-radius: 28px;
-      background: linear-gradient(135deg, rgba(125, 211, 252, 0.85), rgba(14, 165, 233, 0.16) 45%, rgba(56, 189, 248, 0.9));
-      box-shadow: 0 28px 70px rgba(2, 6, 23, 0.85), 0 0 42px rgba(14, 165, 233, 0.26);
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.9), rgba(14, 165, 233, 0.18) 45%, rgba(56, 189, 248, 0.92));
+      box-shadow: 0 28px 70px rgba(2, 6, 23, 0.85), 0 0 46px rgba(14, 165, 233, 0.28);
       animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
       transition: transform 0.35s ease, opacity 0.3s ease;
     }
@@ -180,10 +180,10 @@
     .v3-glass-card {
       position: relative;
       border-radius: 26.5px;
-      padding: 26px 20px 22px;
+      padding: clamp(22px, 5vw, 30px) clamp(18px, 4.5vw, 24px) 22px;
       background:
-        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.16), transparent 50%),
-        linear-gradient(160deg, rgba(11, 27, 56, 0.92), rgba(4, 11, 24, 0.97));
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.18), transparent 50%),
+        linear-gradient(160deg, rgba(11, 27, 56, 0.9), rgba(4, 11, 24, 0.95));
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
       overflow: hidden;
@@ -238,30 +238,43 @@
       margin-bottom: 18px;
     }
 
-    .v3-badge {
+    .brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
+      gap: 9px;
+      padding: 6px 12px 6px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #bae6fd;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #e0f2fe;
       background: rgba(14, 165, 233, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      border: 1px solid rgba(125, 211, 252, 0.38);
       margin-bottom: 12px;
+      letter-spacing: 0.01em;
     }
 
-    .v3-badge i {
-      width: 7px;
-      height: 7px;
+    .brand-logo-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65));
+    }
+
+    .brand-pulse-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #38bdf8;
       box-shadow: 0 0 10px #38bdf8;
-      display: inline-block;
+      animation: pulseDot 2s ease-in-out infinite;
     }
 
-    .v3-header h1 { margin: 0; font-size: 1.55rem; font-weight: 800; color: #f8fafc; }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .v3-header h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 1.6rem); font-weight: 800; color: #f8fafc; }
     .v3-header p { margin: 4px 0 0; font-size: 0.85rem; color: #94a3b8; }
 
     .v3-pill-btn {
@@ -288,9 +301,21 @@
       align-items: center;
     }
 
+    .input-icon {
+      position: absolute;
+      left: 13px;
+      width: 18px;
+      height: 18px;
+      color: rgba(125, 211, 252, 0.78);
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .v3-input-wrap input {
       width: 100%;
-      padding: 13px 14px;
+      padding: 13px 14px 13px 40px;
       border-radius: 14px;
       border: 1px solid rgba(148, 163, 184, 0.28);
       background: rgba(3, 10, 24, 0.72);
@@ -332,18 +357,26 @@
     }
 
     .v3-submit-btn {
+      position: relative;
       width: 100%;
       margin-top: 8px;
       padding: 14px 16px;
-      border: none;
+      border: 1px solid rgba(186, 230, 253, 0.45);
       border-radius: 14px;
-      background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      background: linear-gradient(110deg, #0369a1 0%, #0284c7 35%, #0ea5e9 68%, #38bdf8 100%);
+      background-size: 200% 100%;
       color: #ffffff;
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 12px 30px rgba(14, 165, 233, 0.42);
-      transition: transform 0.14s ease, filter 0.15s ease;
+      transition: transform 0.16s ease, filter 0.15s ease, background-position 0.45s ease, box-shadow 0.25s ease;
+    }
+
+    .v3-submit-btn:hover:not(:disabled) {
+      background-position: 100% 0;
+      box-shadow: 0 16px 34px rgba(56, 189, 248, 0.5);
+      transform: translateY(-1px);
     }
 
     .v3-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -442,13 +475,19 @@
     }
 
     .header-inner {
-      max-width: 760px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     header h1 { margin: 0; font-size: 1.14rem; color: var(--text); }
@@ -470,7 +509,7 @@
 
     .btn-logout:active { transform: scale(0.92) translateY(1px); }
 
-    .container { max-width: 760px; margin: 0 auto; padding: 14px 12px; }
+    .container { max-width: 960px; margin: 0 auto; padding: clamp(12px, 3vw, 20px); }
 
     .tabs {
       position: relative;
@@ -511,7 +550,7 @@
 
     .tab-btn:active { transform: scale(0.94); }
     .tab-btn.active { color: #ffffff; }
-    .card { border-radius: 20px; padding: 14px 12px; margin-bottom: 14px; }
+    .card { border-radius: 20px; padding: clamp(12px, 3vw, 18px); margin-bottom: 14px; }
     .subject-banner { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
 
     .lock-pill {
@@ -608,6 +647,13 @@
     .btn-danger-soft { background: rgba(239, 68, 68, 0.14); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.35); }
 
     #attendance-list, #task-student-list { display: flex; flex-direction: column; gap: 7px; }
+    @media (min-width: 768px) {
+      #attendance-list, #task-student-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
 
     .student-box {
       display: flex;
@@ -688,6 +734,13 @@
     .kpi-tile .kpi-sub { font-size: 0.7rem; color: #7dd3fc; display: block; margin-top: 2px; }
 
     .summary-card-list { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 768px) {
+      .summary-card-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
 
     .summary-student-card {
       padding: 10px 12px;
@@ -788,7 +841,20 @@
 
         <div class="v3-header">
           <div>
-            <div class="v3-badge"><i></i>ClassPulse • Glassy v3</div>
+            <div class="brand-lockup">
+              <svg class="brand-logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cpGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#10b981" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="24" height="24" rx="7" fill="rgba(7,25,54,0.9)" stroke="url(#cpGrad)" stroke-width="1.8" />
+                <path d="M6.5 14.5H10.5L12.5 9.5L15.5 18.5L17.5 14.5H21.5" stroke="url(#cpGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>ClassPulse</span>
+              <span class="brand-pulse-dot"></span>
+            </div>
             <h1 id="auth-title">Welcome Back</h1>
             <p id="auth-subtitle">ระบบเช็กชื่อ &amp; ติดตามงาน (18 คน)</p>
           </div>
@@ -802,6 +868,12 @@
             <div class="v3-field">
               <label for="login-user">ชื่อผู้ใช้</label>
               <div class="v3-input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21a8 8 0 0 0-16 0" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
                 <input type="text" id="login-user" autocomplete="username" maxlength="40" required />
               </div>
             </div>
@@ -809,6 +881,12 @@
             <div class="v3-field">
               <label for="login-pass">รหัสผ่าน</label>
               <div class="v3-input-wrap has-toggle">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
                 <input type="password" id="login-pass" autocomplete="current-password" maxlength="64" required />
                 <button type="button" id="toggle-pass-btn" class="v3-eye-btn" onclick="togglePasswordVisibility()">แสดง</button>
               </div>
@@ -827,7 +905,7 @@
             </div>
 
             <div class="v3-footer">
-              SHA-256 + ล็อกกันเดารหัส + หมดอายุเซสชันอัตโนมัติ<br />
+              PBKDF2-SHA256 + ล็อกกันเดารหัส + หมดอายุเซสชันอัตโนมัติ<br />
               เก็บข้อมูลบนเบราว์เซอร์เครื่องที่ใช้งาน (localStorage)
             </div>
           </form>
@@ -836,11 +914,11 @@
             <div class="system-spec-list">
               <div class="spec-item">
                 <strong>ความปลอดภัยระดับเบราว์เซอร์</strong>
-                เก็บรหัสผ่านแบบ SHA-256 Hash ล็อกชั่วคราวเมื่อกรอกผิดซ้ำ 5 ครั้ง และตัดเซสชันอัตโนมัติเมื่อหมดเวลา
+                แฮชรหัสผ่านด้วย PBKDF2-SHA256 (100,000 iterations) ล็อกชั่วคราวเมื่อกรอกผิดซ้ำ 5 ครั้ง และตัดเซสชันอัตโนมัติเมื่อหมดเวลา
               </div>
               <div class="spec-item">
                 <strong>เช็กชื่อ &amp; ใบงานแยกตามรายวิชา</strong>
-                แยกข้อมูลชัดเจนตามรายวิชา มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
+                เพิ่ม แก้ไข ลบ และย้ายข้อมูลรายวิชาอัตโนมัติ มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
               </div>
               <div class="spec-item">
                 <strong>แดชบอร์ดสรุปผลรายบุคคล</strong>
@@ -857,9 +935,21 @@
   <div id="app-screen" class="hidden">
     <header>
       <div class="header-inner">
-        <div>
-          <h1>ระบบเช็กชื่อ &amp; ติดตามงาน</h1>
-          <p id="active-user-label">สมาชิกห้องเรียน 18 คน</p>
+        <div class="header-brand">
+          <svg class="brand-logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cpHeaderGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="rgba(7,25,54,0.9)" stroke="url(#cpHeaderGrad)" stroke-width="1.8" />
+            <path d="M6.5 14.5H10.5L12.5 9.5L15.5 18.5L17.5 14.5H21.5" stroke="url(#cpHeaderGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <h1>ClassPulse • ระบบเช็กชื่อ &amp; ติดตามงาน</h1>
+            <p id="active-user-label">สมาชิกห้องเรียน 18 คน</p>
+          </div>
         </div>
         <div class="header-actions">
           <button type="button" class="btn-logout ripple-host" onclick="openSecurityModal()">รหัสผ่าน</button>
@@ -1038,13 +1128,14 @@
   <script>
     const AUTH_USER = "admin";
     const DEFAULT_PLAIN_PASS = "1234";
-    const PASS_HASH_KEY = "cls_pass_hash_v1";
+    const PASS_RECORD_KEY = "cls_pass_pbkdf2_v1";
     const AUTH_SESSION_KEY = "cls_auth_session_v1";
     const LOCKOUT_KEY = "cls_auth_lockout_v1";
     const SESSION_TTL_MS = 60 * 60 * 1000;
     const BACKGROUND_LOCK_MS = 10 * 60 * 1000;
     const MAX_FAILED_ATTEMPTS = 5;
     const LOCKOUT_DURATION_MS = 30 * 1000;
+    const PBKDF2_ITERATIONS = 100000;
 
     const STUDENTS = [
       "1. นายกฤติเดช เงินแก้ว", "2. นายฐิติภัทร คงทอง", "3. นายมุสลิม บินหามะ", "4. นายวรยุทธ ยาโม",
@@ -1083,19 +1174,54 @@
       }
     }
 
-    async function sha256Hex(text) {
-      const salt = "cls18_salt_2026::";
-      const enc = new TextEncoder().encode(salt + text);
-      const buf = await crypto.subtle.digest("SHA-256", enc);
+    function bytesToHex(buf) {
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    async function ensureDefaultPasswordHash() {
-      const existing = localStorage.getItem(PASS_HASH_KEY);
-      if (!existing) {
-        const h = await sha256Hex(DEFAULT_PLAIN_PASS);
-        localStorage.setItem(PASS_HASH_KEY, h);
+    function hexToBytes(hex) {
+      const out = new Uint8Array(hex.length / 2);
+      for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+      return out;
+    }
+
+    function constantTimeEqualHex(a, b) {
+      if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+
+    async function derivePasswordHash(password, saltHex, iterations = PBKDF2_ITERATIONS) {
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+      );
+      const bits = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt: hexToBytes(saltHex), iterations, hash: "SHA-256" },
+        keyMaterial,
+        256
+      );
+      return bytesToHex(bits);
+    }
+
+    async function createPasswordRecord(password) {
+      const saltBytes = crypto.getRandomValues(new Uint8Array(16));
+      const saltHex = bytesToHex(saltBytes);
+      const hashHex = await derivePasswordHash(password, saltHex, PBKDF2_ITERATIONS);
+      return { salt: saltHex, hash: hashHex, iter: PBKDF2_ITERATIONS };
+    }
+
+    async function ensureDefaultPasswordRecord() {
+      const existing = safeLoadJSON(PASS_RECORD_KEY, null);
+      if (!existing || !existing.salt || !existing.hash) {
+        const rec = await createPasswordRecord(DEFAULT_PLAIN_PASS);
+        safeSaveJSON(PASS_RECORD_KEY, rec);
+        return rec;
       }
+      return existing;
     }
 
     function togglePasswordVisibility() {
@@ -1382,7 +1508,7 @@
         document.getElementById("login-form").classList.toggle("hidden", isSystemInfoMode);
         document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
         document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "Welcome Back";
-        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "สถาปัตยกรรม Glassy v3 & แยกตามรายวิชา" : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
+        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "ClassPulse • Glassy v3 & แยกตามรายวิชา" : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
         document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
         content.classList.remove("folding-out", "unfolding-in");
         void content.offsetWidth;
@@ -1477,22 +1603,27 @@
     async function handleLogin(e) {
       e.preventDefault();
       if (isLoggingInTransition) return;
-      await ensureDefaultPasswordHash();
+      const rec = await ensureDefaultPasswordRecord();
       const lockState = getLockoutState();
       if (lockState.until > Date.now()) { syncLockoutUI(); return; }
 
-      const u = document.getElementById("login-user").value.trim();
-      const p = document.getElementById("login-pass").value;
+      const userInput = document.getElementById("login-user");
+      const passInput = document.getElementById("login-pass");
+      const u = userInput.value.trim();
+      const p = passInput.value;
       const err = document.getElementById("login-error");
-      const inputHash = await sha256Hex(p);
-      const savedHash = localStorage.getItem(PASS_HASH_KEY);
+      const derivedHex = await derivePasswordHash(p, rec.salt, rec.iter || PBKDF2_ITERATIONS);
+      const isUserOk = constantTimeEqualHex(u, AUTH_USER);
+      const isPassOk = constantTimeEqualHex(derivedHex, rec.hash);
 
-      if (u === AUTH_USER && savedHash && inputHash === savedHash) {
+      if (isUserOk && isPassOk) {
         isLoggingInTransition = true;
         localStorage.removeItem(LOCKOUT_KEY);
         err.style.display = "none";
         safeSaveJSON(AUTH_SESSION_KEY, { user: AUTH_USER, exp: Date.now() + SESSION_TTL_MS });
-        document.getElementById("login-pass").value = "";
+        passInput.value = "";
+        passInput.type = "password";
+        document.getElementById("toggle-pass-btn").textContent = "แสดง";
         pulseHaptic();
 
         const shell = document.getElementById("auth-shell");
@@ -1511,6 +1642,7 @@
           showToast("เข้าสู่ระบบสำเร็จ");
         }, 680);
       } else {
+        passInput.value = "";
         const shell = document.getElementById("auth-shell");
         shell.classList.add("pressing");
         setTimeout(() => shell.classList.remove("pressing"), 180);
@@ -1571,21 +1703,24 @@
 
     async function handleChangePassword(e) {
       e.preventDefault();
-      await ensureDefaultPasswordHash();
+      const rec = await ensureDefaultPasswordRecord();
       const oldP = document.getElementById("old-pass").value;
       const newP = document.getElementById("new-pass").value;
       const confP = document.getElementById("confirm-pass").value;
-      if (await sha256Hex(oldP) !== localStorage.getItem(PASS_HASH_KEY)) return showToast("รหัสผ่านปัจจุบันไม่ถูกต้อง");
+      const oldDerived = await derivePasswordHash(oldP, rec.salt, rec.iter || PBKDF2_ITERATIONS);
+      if (!constantTimeEqualHex(oldDerived, rec.hash)) return showToast("รหัสผ่านปัจจุบันไม่ถูกต้อง");
       if (newP.length < 4) return showToast("รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร");
       if (newP !== confP) return showToast("ยืนยันรหัสผ่านใหม่ไม่ตรงกัน");
-      localStorage.setItem(PASS_HASH_KEY, await sha256Hex(newP));
+      const nextRec = await createPasswordRecord(newP);
+      safeSaveJSON(PASS_RECORD_KEY, nextRec);
       refreshSessionExp();
       document.getElementById("security-modal").classList.add("hidden");
       showToast("เปลี่ยนรหัสผ่านเรียบร้อยแล้ว");
     }
 
     async function resetDefaultPassword() {
-      localStorage.setItem(PASS_HASH_KEY, await sha256Hex(DEFAULT_PLAIN_PASS));
+      const nextRec = await createPasswordRecord(DEFAULT_PLAIN_PASS);
+      safeSaveJSON(PASS_RECORD_KEY, nextRec);
       document.getElementById("security-modal").classList.add("hidden");
       showToast("รีเซ็ตรหัสผ่านเป็น 1234 แล้ว");
     }
@@ -1927,7 +2062,7 @@
       showToast("คัดลอกรายงานสรุปแล้ว");
     }
 
-    ensureDefaultPasswordHash().then(() => { syncAuthView(false); });
+    ensureDefaultPasswordRecord().then(() => { syncAuthView(false); });
   </script>
 </body>
 </html>
