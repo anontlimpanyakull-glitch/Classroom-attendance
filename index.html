@@ -77,10 +77,7 @@
       100% { transform: translate(16px, -18px) scale(1.08); }
     }
 
-    .ripple-host {
-      position: relative;
-      overflow: hidden;
-    }
+    .ripple-host { position: relative; overflow: hidden; }
 
     .ripple-wave {
       position: absolute;
@@ -91,25 +88,20 @@
       animation: rippleAnim 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes rippleAnim {
-      to { transform: scale(3.2); opacity: 0; }
-    }
+    @keyframes rippleAnim { to { transform: scale(3.2); opacity: 0; } }
 
     @keyframes pulsePresent {
       0% { background: rgba(16, 185, 129, 0.24); box-shadow: 0 0 18px rgba(16, 185, 129, 0.26); }
       100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
     }
-
     @keyframes pulseLate {
       0% { background: rgba(245, 158, 11, 0.24); box-shadow: 0 0 18px rgba(245, 158, 11, 0.26); }
       100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
     }
-
     @keyframes pulseLeave {
       0% { background: rgba(56, 189, 248, 0.25); box-shadow: 0 0 18px rgba(56, 189, 248, 0.28); }
       100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
     }
-
     @keyframes pulseAbsent {
       0% { background: rgba(239, 68, 68, 0.24); box-shadow: 0 0 18px rgba(239, 68, 68, 0.26); }
       100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
@@ -167,10 +159,7 @@
 
     .v3-glow-ring.pressing { transform: scale(0.96) translateY(2px); }
     .v3-glow-ring.swapping { transform: scale(0.975) rotateY(10deg); }
-
-    .v3-glow-ring.folding-to-next {
-      animation: v3ExitFold 720ms cubic-bezier(0.32, 0, 0.24, 1) forwards;
-    }
+    .v3-glow-ring.folding-to-next { animation: v3ExitFold 720ms cubic-bezier(0.32, 0, 0.24, 1) forwards; }
 
     @keyframes v3ExitFold {
       0% { opacity: 1; transform: scale(1) translateY(0); }
@@ -198,11 +187,7 @@
       background: linear-gradient(125deg, rgba(56, 189, 248, 0.08) 0%, rgba(125, 211, 252, 0.34) 48%, rgba(14, 165, 233, 0.12) 100%);
       transform: translateX(-100%) skewX(-10deg);
     }
-
-    .fold-shutter.active {
-      opacity: 1;
-      animation: shutterSweep 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .fold-shutter.active { opacity: 1; animation: shutterSweep 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes shutterSweep {
       0% { opacity: 0.85; transform: translateX(-105%) skewX(-10deg); }
@@ -210,33 +195,16 @@
       100% { opacity: 0; transform: translateX(105%) skewX(10deg); }
     }
 
-    .auth-content-layer {
-      position: relative;
-      z-index: 2;
-      transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .auth-content-layer.folding-out {
-      opacity: 0;
-      transform: scale(0.94) translateY(6px);
-    }
-
-    .auth-content-layer.unfolding-in {
-      animation: unfoldReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .auth-content-layer { position: relative; z-index: 2; transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .auth-content-layer.folding-out { opacity: 0; transform: scale(0.94) translateY(6px); }
+    .auth-content-layer.unfolding-in { animation: unfoldReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     @keyframes unfoldReveal {
       0% { opacity: 0; transform: scale(0.96) translateY(-6px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .v3-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .v3-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
 
     .brand-lockup {
       display: inline-flex;
@@ -253,12 +221,7 @@
       letter-spacing: 0.01em;
     }
 
-    .brand-logo-svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65));
-    }
+    .brand-logo-svg { width: 22px; height: 22px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65)); }
 
     .brand-pulse-dot {
       width: 6px;
@@ -289,17 +252,11 @@
       white-space: nowrap;
       transition: transform 0.14s ease, background 0.2s ease;
     }
-
     .v3-pill-btn:active { transform: scale(0.93); }
 
     .v3-field { margin-bottom: 14px; }
     .v3-field label { display: block; font-size: 0.82rem; font-weight: 600; color: #e2e8f0; margin-bottom: 7px; }
-
-    .v3-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .v3-input-wrap { position: relative; display: flex; align-items: center; }
 
     .input-icon {
       position: absolute;
@@ -326,10 +283,7 @@
     }
 
     .v3-input-wrap.has-toggle input { padding-right: 72px; }
-    .v3-input-wrap input:focus {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
-    }
+    .v3-input-wrap input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22); }
 
     .v3-eye-btn {
       position: absolute;
@@ -372,13 +326,7 @@
       box-shadow: 0 12px 30px rgba(14, 165, 233, 0.42);
       transition: transform 0.16s ease, filter 0.15s ease, background-position 0.45s ease, box-shadow 0.25s ease;
     }
-
-    .v3-submit-btn:hover:not(:disabled) {
-      background-position: 100% 0;
-      box-shadow: 0 16px 34px rgba(56, 189, 248, 0.5);
-      transform: translateY(-1px);
-    }
-
+    .v3-submit-btn:hover:not(:disabled) { background-position: 100% 0; box-shadow: 0 16px 34px rgba(56, 189, 248, 0.5); transform: translateY(-1px); }
     .v3-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .v3-submit-btn:active:not(:disabled) { transform: scale(0.96); filter: brightness(1.08); }
 
@@ -395,13 +343,7 @@
       font-size: 0.84rem;
       color: #e2e8f0;
     }
-
-    .v3-action-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-    }
-
+    .v3-action-left { display: inline-flex; align-items: center; gap: 9px; }
     .v3-google-g {
       font-weight: 900;
       font-size: 1rem;
@@ -409,7 +351,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
     .v3-action-btn {
       padding: 7px 13px;
       border-radius: 10px;
@@ -422,21 +363,8 @@
       white-space: nowrap;
     }
 
-    .v3-footer {
-      margin-top: 16px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: #94a3b8;
-      line-height: 1.55;
-    }
-
-    .system-spec-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 16px;
-    }
-
+    .v3-footer { margin-top: 16px; text-align: center; font-size: 0.78rem; color: #94a3b8; line-height: 1.55; }
+    .system-spec-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
     .spec-item {
       padding: 11px 13px;
       border-radius: 14px;
@@ -445,19 +373,11 @@
       font-size: 0.82rem;
       color: #e0f2fe;
     }
-
-    .spec-item strong {
-      display: block;
-      color: #7dd3fc;
-      margin-bottom: 2px;
-    }
+    .spec-item strong { display: block; color: #7dd3fc; margin-bottom: 2px; }
 
     /* ========== APP SHELL ========== */
     #app-screen { position: relative; z-index: 1; }
-
-    #app-screen.spring-enter {
-      animation: appSpringBounce 760ms cubic-bezier(0.28, 1.38, 0.52, 1) both;
-    }
+    #app-screen.spring-enter { animation: appSpringBounce 760ms cubic-bezier(0.28, 1.38, 0.52, 1) both; }
 
     @keyframes appSpringBounce {
       0% { opacity: 0; transform: scale(0.9) translateY(22px); }
@@ -474,37 +394,11 @@
       padding: 16px;
     }
 
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .header-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .header-brand { display: flex; align-items: center; gap: 10px; }
     header h1 { margin: 0; font-size: 1.14rem; color: var(--text); }
     header p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
     .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-
-    .sync-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      margin-right: 5px;
-      background: #94a3b8;
-      vertical-align: middle;
-    }
-    .sync-dot.ready { background: #10b981; box-shadow: 0 0 8px #10b981; }
-    .sync-dot.syncing { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
 
     .btn-logout {
       background: rgba(14, 165, 233, 0.14);
@@ -518,20 +412,11 @@
       white-space: nowrap;
       transition: transform 0.14s ease, background 0.2s ease;
     }
-
     .btn-logout:active { transform: scale(0.92) translateY(1px); }
 
     .container { max-width: 960px; margin: 0 auto; padding: clamp(12px, 3vw, 20px); }
 
-    .tabs {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-radius: 14px;
-      padding: 4px;
-      margin-bottom: 14px;
-    }
-
+    .tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
     .tab-slider {
       position: absolute;
       top: 4px;
@@ -559,7 +444,6 @@
       cursor: pointer;
       transition: color 0.2s ease, transform 0.14s ease;
     }
-
     .tab-btn:active { transform: scale(0.94); }
     .tab-btn.active { color: #ffffff; }
     .card { border-radius: 20px; padding: clamp(12px, 3vw, 18px); margin-bottom: 14px; }
@@ -574,15 +458,9 @@
       color: #6ee7b7;
       border: 1px solid rgba(52, 211, 153, 0.35);
     }
-
-    .lock-pill.locked {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fde68a;
-      border-color: rgba(251, 191, 36, 0.45);
-    }
+    .lock-pill.locked { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(251, 191, 36, 0.45); }
 
     .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-
     .stat-box {
       border-radius: 12px;
       padding: 9px 4px;
@@ -591,7 +469,6 @@
       backdrop-filter: blur(14px);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .stat-box.bump { transform: scale(1.07); }
     .stat-box strong { display: block; font-size: 1.15rem; color: #ffffff; }
     .stat-box span { font-size: 0.74rem; font-weight: 700; }
@@ -606,7 +483,6 @@
 
     input[type="date"],
     input[type="text"],
-    input[type="url"],
     input[type="password"],
     input[type="search"],
     select {
@@ -622,7 +498,6 @@
 
     input[type="date"]:focus,
     input[type="text"]:focus,
-    input[type="url"]:focus,
     input[type="password"]:focus,
     input[type="search"]:focus,
     select:focus {
@@ -642,7 +517,6 @@
       white-space: nowrap;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.15s ease;
     }
-
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn:active:not(:disabled) { transform: scale(0.93) translateY(1px); filter: brightness(1.08); }
 
@@ -656,7 +530,6 @@
       border: 1px solid rgba(186, 230, 253, 0.52);
       box-shadow: 0 10px 26px rgba(14, 165, 233, 0.32);
     }
-
     .btn-outline { background: rgba(14, 165, 233, 0.15); color: #e0f2fe; border: 1px solid rgba(125, 211, 252, 0.35); }
     .btn-danger-soft { background: rgba(239, 68, 68, 0.14); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.35); }
 
@@ -682,7 +555,6 @@
       border: 1px solid rgba(125, 211, 252, 0.2);
       box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-
     .student-name { flex: 1; min-width: 0; font-size: 0.83rem; font-weight: 600; color: var(--text); line-height: 1.3; }
 
     .status-group {
@@ -694,7 +566,6 @@
       background: rgba(4, 12, 28, 0.55);
       border: 1px solid rgba(125, 211, 252, 0.26);
     }
-
     .status-btn {
       flex: 1;
       padding: 6px 0;
@@ -709,7 +580,6 @@
       text-align: center;
       transition: transform 0.14s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
-
     .status-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .status-btn:last-child { border-right: none; }
     .status-btn:active:not(:disabled) { transform: scale(0.88) translateY(1px); }
@@ -719,30 +589,14 @@
     .status-btn.active[data-status="leave"] { background: linear-gradient(135deg, rgba(56, 189, 248, 0.58), rgba(2, 132, 199, 0.78)); }
     .status-btn.active[data-status="absent"] { background: linear-gradient(135deg, rgba(239, 68, 68, 0.58), rgba(185, 28, 28, 0.78)); }
 
-    .task-check {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
+    .task-check { padding: 6px 12px; border-radius: 999px; border: 1px solid transparent; font-size: 0.78rem; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
     .task-check.done { background: rgba(16, 185, 129, 0.24); color: #a7f3d0; border-color: rgba(110, 231, 183, 0.5); }
     .task-check.pending { background: rgba(239, 68, 68, 0.22); color: #fecaca; border-color: rgba(252, 165, 165, 0.45); }
 
     .summary-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (min-width: 540px) { .summary-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
 
-    .kpi-tile {
-      padding: 11px 10px;
-      border-radius: 14px;
-      background: rgba(4, 12, 28, 0.52);
-      border: 1px solid rgba(125, 211, 252, 0.24);
-    }
-
+    .kpi-tile { padding: 11px 10px; border-radius: 14px; background: rgba(4, 12, 28, 0.52); border: 1px solid rgba(125, 211, 252, 0.24); }
     .kpi-tile .kpi-label { font-size: 0.73rem; color: var(--muted); display: block; margin-bottom: 3px; }
     .kpi-tile .kpi-val { font-size: 1.2rem; font-weight: 800; color: #ffffff; }
     .kpi-tile .kpi-sub { font-size: 0.7rem; color: #7dd3fc; display: block; margin-top: 2px; }
@@ -756,14 +610,7 @@
       }
     }
 
-    .summary-student-card {
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--glass-row);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      cursor: pointer;
-    }
-
+    .summary-student-card { padding: 10px 12px; border-radius: 14px; background: var(--glass-row); border: 1px solid rgba(125, 211, 252, 0.22); cursor: pointer; }
     .summary-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
     .summary-name { font-size: 0.85rem; font-weight: 700; color: #ffffff; }
 
@@ -777,7 +624,6 @@
       border: 1px solid rgba(52, 211, 153, 0.42);
       white-space: nowrap;
     }
-
     .rate-pill.warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; border-color: rgba(251, 191, 36, 0.45); }
     .rate-pill.alert { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border-color: rgba(248, 113, 113, 0.48); }
 
@@ -819,6 +665,13 @@
       gap: 8px;
     }
 
+    .backup-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     .hidden { display: none !important; }
 
     .toast {
@@ -840,7 +693,6 @@
       white-space: nowrap;
       transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
@@ -919,8 +771,8 @@
             </div>
 
             <div class="v3-footer">
-              PBKDF2-SHA256 + ล็อกกันเดารหัส + รองรับ Google Sheets Sync<br />
-              เก็บแคชบนเบราว์เซอร์ (localStorage) และซิงก์ขึ้นชีตได้
+              PBKDF2-SHA256 + ล็อกกันเดารหัส + สำรอง/ส่งออกไฟล์ในเครื่อง<br />
+              เก็บข้อมูลบนเบราว์เซอร์ (localStorage) ไม่ต้องเชื่อมต่อชีตภายนอก
             </div>
           </form>
 
@@ -935,8 +787,8 @@
                 เพิ่ม แก้ไข และย้ายข้อมูลรายวิชาอัตโนมัติ มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
               </div>
               <div class="spec-item">
-                <strong>Google Sheets Sync</strong>
-                ซิงก์รายวิชา เช็กชื่อ รอบที่ล็อก และงานผ่าน Apps Script Web App (/exec)
+                <strong>สำรอง &amp; ส่งออกข้อมูลในเครื่อง</strong>
+                รองรับการส่งออก/นำเข้าไฟล์สำรอง (.json) และดาวน์โหลด CSV เช็กชื่อและงานเปิดใน Excel / Numbers ได้ทันที
               </div>
             </div>
             <button type="button" class="v3-submit-btn ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
@@ -962,11 +814,11 @@
           </svg>
           <div>
             <h1>ClassPulse • ระบบเช็กชื่อ &amp; ติดตามงาน</h1>
-            <p id="active-user-label"><span id="sheets-dot" class="sync-dot"></span>สมาชิกห้องเรียน 18 คน</p>
+            <p id="active-user-label">สมาชิกห้องเรียน 18 คน • บันทึกในเครื่อง</p>
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn-logout ripple-host" onclick="openSheetsModal()">ชีต</button>
+          <button type="button" class="btn-logout ripple-host" onclick="openBackupModal()">สำรอง/CSV</button>
           <button type="button" class="btn-logout ripple-host" onclick="openSecurityModal()">รหัสผ่าน</button>
           <button type="button" class="btn-logout ripple-host" onclick="handleLogout()">ออกจากระบบ</button>
         </div>
@@ -1018,7 +870,7 @@
         </div>
 
         <div id="attendance-list"></div>
-        <button type="button" id="btn-save-att" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อ + ซิงก์ Google Sheets</button>
+        <button type="button" id="btn-save-att" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อลงเครื่อง</button>
       </div>
 
       <div id="tab-tasks" class="card glass-card hidden">
@@ -1098,22 +950,29 @@
     </div>
   </div>
 
-  <div id="sheets-modal" class="detail-modal-backdrop hidden" onclick="closeSheetsModal(event)">
+  <!-- โมดัลสำรองข้อมูลและส่งออก CSV -->
+  <div id="backup-modal" class="detail-modal-backdrop hidden" onclick="closeBackupModal(event)">
     <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
       <div class="modal-head">
-        <h3>เชื่อมต่อ Google Sheets</h3>
-        <button type="button" class="btn btn-outline ripple-host" onclick="closeSheetsModal()">ปิด</button>
+        <h3>สำรองข้อมูล &amp; ส่งออก CSV</h3>
+        <button type="button" class="btn btn-outline ripple-host" onclick="closeBackupModal()">ปิด</button>
       </div>
-      <div class="v3-field">
-        <label for="sheets-url-input">Apps Script Web App URL (/exec)</label>
-        <input type="url" id="sheets-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;" />
+      <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">
+        ข้อมูลทั้งหมดเก็บอยู่ในเบราว์เซอร์เครื่องนี้ แนะนำให้กดส่งออกไฟล์สำรอง (.json) เก็บไว้ในแอปไฟล์หรือ iCloud เป็นระยะ
+      </p>
+      <div class="detail-section-title">สำรอง / กู้คืนข้อมูลทั้งหมด</div>
+      <div class="backup-action-grid">
+        <button type="button" class="btn btn-outline ripple-host" onclick="exportBackupJSON()">ส่งออกสำรอง (.json)</button>
+        <button type="button" class="btn btn-outline ripple-host" onclick="document.getElementById('import-json-input').click()">นำเข้าสำรอง (.json)</button>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline ripple-host" style="flex:1;" onclick="saveSheetsUrl()">บันทึก URL</button>
-        <button type="button" class="btn btn-outline ripple-host" style="flex:1;" onclick="pullFromSheets()">ดึงจากชีต</button>
-        <button type="button" class="btn btn-outline ripple-host" style="flex:1;" onclick="pushToSheets(null)">ส่งขึ้นชีต</button>
+      <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
+
+      <div class="detail-section-title" style="margin-top:14px;">ดาวน์โหลดรายงาน Excel / Numbers (.csv)</div>
+      <div class="backup-action-grid">
+        <button type="button" class="btn btn-outline ripple-host" onclick="exportAttendanceCSV()">CSV เช็กชื่อ</button>
+        <button type="button" class="btn btn-outline ripple-host" onclick="exportAssignmentsCSV()">CSV ติดตามงาน</button>
       </div>
-      <p id="sheets-status-text" style="font-size:0.78rem; color:var(--muted); margin-top:12px;">ยังไม่ได้ตั้งค่า URL</p>
+      <p id="backup-status-text" style="font-size:0.78rem; color:#7dd3fc; margin:12px 0 0;"></p>
     </div>
   </div>
 
@@ -1163,7 +1022,6 @@
     const PASS_RECORD_KEY = "cls_pass_pbkdf2_v1";
     const AUTH_SESSION_KEY = "cls_auth_session_v1";
     const LOCKOUT_KEY = "cls_auth_lockout_v1";
-    const SHEETS_URL_KEY = "cls_sheets_webapp_url_v1";
     const SESSION_TTL_MS = 60 * 60 * 1000;
     const BACKGROUND_LOCK_MS = 10 * 60 * 1000;
     const MAX_FAILED_ATTEMPTS = 5;
@@ -1257,104 +1115,160 @@
       return existing;
     }
 
-    function getSheetsUrl() { return (localStorage.getItem(SHEETS_URL_KEY) || "").trim(); }
-
-    function setSyncDot(mode) {
-      const dot = document.getElementById("sheets-dot");
-      if (!dot) return;
-      dot.className = "sync-dot" + (mode ? " " + mode : "");
-    }
-
-    function openSheetsModal() {
+    // ========== สำรอง / นำเข้า JSON & ส่งออก CSV ==========
+    function openBackupModal() {
       pulseHaptic();
-      document.getElementById("sheets-url-input").value = getSheetsUrl();
-      document.getElementById("sheets-status-text").textContent = getSheetsUrl() ? "พร้อมซิงก์กับ Google Sheets" : "ยังไม่ได้ตั้งค่า URL";
-      document.getElementById("sheets-modal").classList.remove("hidden");
+      refreshSessionExp();
+      const totalSessions = Object.keys(attendanceData).length;
+      const totalTasks = getMatchingTasks(null).length;
+      document.getElementById("backup-status-text").textContent =
+        `ข้อมูลปัจจุบัน: ${subjectsData.length} วิชา • ${totalSessions} รอบเช็กชื่อ • ${totalTasks} หัวข้องาน`;
+      document.getElementById("backup-modal").classList.remove("hidden");
     }
 
-    function closeSheetsModal(e) {
+    function closeBackupModal(e) {
       if (e && e.target !== e.currentTarget) return;
-      document.getElementById("sheets-modal").classList.add("hidden");
+      document.getElementById("backup-modal").classList.add("hidden");
     }
 
-    function saveSheetsUrl() {
-      const url = document.getElementById("sheets-url-input").value.trim();
-      if (url && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url)) {
-        return showToast("รูปแบบ Web App URL ไม่ถูกต้อง (ต้องลงท้าย /exec)");
-      }
-      localStorage.setItem(SHEETS_URL_KEY, url);
-      setSyncDot(url ? "ready" : "");
-      document.getElementById("sheets-status-text").textContent = url ? "บันทึก URL แล้ว" : "ล้าง URL แล้ว";
-      showToast("บันทึก URL Google Sheets แล้ว");
+    function downloadLocalFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
-    async function pushToSheets(lastSave) {
-      const url = getSheetsUrl();
-      if (!url) return;
-      setSyncDot("syncing");
-      try {
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            subjectsData,
-            attendanceData,
-            lockedSessions,
-            tasksBySubject,
-            students: STUDENTS,
-            lastSave: lastSave || null
-          })
+    function csvCell(val) {
+      return '"' + String(val ?? "").replace(/"/g, '""') + '"';
+    }
+
+    function statusToThai(status) {
+      return ({ present: "มา", late: "สาย", leave: "ลา", absent: "ขาด" })[status] || status || "-";
+    }
+
+    function exportBackupJSON() {
+      pulseHaptic();
+      const stamp = new Date().toISOString().slice(0, 10);
+      const payload = {
+        subjectsData,
+        attendanceData,
+        lockedSessions,
+        tasksBySubject,
+        students: STUDENTS,
+        exportedAt: new Date().toISOString()
+      };
+      downloadLocalFile(
+        `classpulse-backup-${stamp}.json`,
+        JSON.stringify(payload, null, 2),
+        "application/json;charset=utf-8"
+      );
+      document.getElementById("backup-status-text").textContent = `ส่งออกไฟล์สำรอง classpulse-backup-${stamp}.json แล้ว`;
+      showToast("ดาวน์โหลดไฟล์สำรอง (.json) แล้ว");
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const raw = JSON.parse(String(reader.result || "{}"));
+          const data = (raw && raw.data && typeof raw.data === "object" && !Array.isArray(raw.data)) ? raw.data : raw;
+
+          if (Array.isArray(data.subjectsData) && data.subjectsData.length > 0) {
+            subjectsData = data.subjectsData.map(s => String(s).trim()).filter(Boolean).slice(0, 50);
+            safeSaveJSON("cls_subjects_18", subjectsData);
+          }
+          if (data.attendanceData && typeof data.attendanceData === "object" && !Array.isArray(data.attendanceData)) {
+            attendanceData = data.attendanceData;
+            safeSaveJSON("cls_att_by_subj_18", attendanceData);
+          }
+          if (data.lockedSessions && typeof data.lockedSessions === "object" && !Array.isArray(data.lockedSessions)) {
+            lockedSessions = data.lockedSessions;
+            safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+          }
+          if (data.tasksBySubject && typeof data.tasksBySubject === "object" && !Array.isArray(data.tasksBySubject)) {
+            tasksBySubject = data.tasksBySubject;
+            safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+          }
+
+          renderSubjectSelects();
+          renderAttendance();
+          renderTaskSelect();
+          renderSummary();
+          document.getElementById("backup-status-text").textContent = `นำเข้าข้อมูลจาก ${file.name} เรียบร้อยแล้ว`;
+          showToast("นำเข้าข้อมูลสำรองสำเร็จ");
+        } catch {
+          showToast("ไฟล์สำรองไม่ถูกต้องหรือเสียหาย");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function exportAttendanceCSV() {
+      pulseHaptic();
+      const stamp = new Date().toISOString().slice(0, 10);
+      const lines = [["วิชา", "วันที่", "เลขที่", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(",")];
+
+      Object.keys(attendanceData).sort().forEach(key => {
+        const [subject, date] = key.includes("::") ? key.split("::") : [key, "-"];
+        const records = attendanceData[key] || {};
+        STUDENTS.forEach((fullName, idx) => {
+          const cleanName = fullName.replace(/^\d+\.\s*/, "").trim();
+          const raw = records[idx] !== undefined ? records[idx] : records[String(idx)];
+          lines.push([subject, date, idx + 1, cleanName, statusToThai(raw)].map(csvCell).join(","));
         });
-        setSyncDot("ready");
-        document.getElementById("sheets-status-text").textContent = "ส่งข้อมูลขึ้นชีตล่าสุด: " + new Date().toLocaleTimeString("th-TH");
-        if (!lastSave) showToast("ส่งข้อมูลขึ้น Google Sheets แล้ว");
-      } catch {
-        setSyncDot("");
-        showToast("ซิงก์ Google Sheets ไม่สำเร็จ");
-      }
+      });
+
+      downloadLocalFile(
+        `classpulse-attendance-${stamp}.csv`,
+        "\uFEFF" + lines.join("\n"),
+        "text/csv;charset=utf-8"
+      );
+      document.getElementById("backup-status-text").textContent = `ดาวน์โหลด CSV เช็กชื่อเรียบร้อยแล้ว`;
+      showToast("ดาวน์โหลด CSV เช็กชื่อแล้ว");
     }
 
-    async function pullFromSheets() {
-      const url = getSheetsUrl();
-      if (!url) return showToast("กรุณาใส่ Web App URL ก่อน");
-      setSyncDot("syncing");
-      try {
-        const res = await fetch(url);
-        const json = await res.json();
-        const data = json && json.data ? json.data : null;
-        if (!data) throw new Error("no data");
+    function exportAssignmentsCSV() {
+      pulseHaptic();
+      const stamp = new Date().toISOString().slice(0, 10);
+      const lines = [["วิชา", "ชื่องาน", "เลขที่", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(",")];
 
-        if (Array.isArray(data.subjectsData) && data.subjectsData.length) {
-          subjectsData = data.subjectsData;
-          safeSaveJSON("cls_subjects_18", subjectsData);
-        }
-        if (data.attendanceData && typeof data.attendanceData === "object") {
-          attendanceData = data.attendanceData;
-          safeSaveJSON("cls_att_by_subj_18", attendanceData);
-        }
-        if (data.lockedSessions && typeof data.lockedSessions === "object") {
-          lockedSessions = data.lockedSessions;
-          safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
-        }
-        if (data.tasksBySubject && typeof data.tasksBySubject === "object") {
-          tasksBySubject = data.tasksBySubject;
-          safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
-        }
+      Object.keys(tasksBySubject).forEach(subject => {
+        const tasks = Array.isArray(tasksBySubject[subject]) ? tasksBySubject[subject] : [];
+        tasks.forEach(task => {
+          const doneSet = new Set((task.done || []).map(Number));
+          STUDENTS.forEach((fullName, idx) => {
+            const cleanName = fullName.replace(/^\d+\.\s*/, "").trim();
+            lines.push([
+              subject,
+              task.title || "",
+              idx + 1,
+              cleanName,
+              doneSet.has(idx) ? "ส่งแล้ว" : "ยังไม่ส่ง"
+            ].map(csvCell).join(","));
+          });
+        });
+      });
 
-        setSyncDot("ready");
-        renderSubjectSelects();
-        renderAttendance();
-        renderTaskSelect();
-        renderSummary();
-        document.getElementById("sheets-status-text").textContent = "ดึงข้อมูลจากชีตล่าสุด: " + new Date().toLocaleTimeString("th-TH");
-        showToast("ดึงข้อมูลจาก Google Sheets สำเร็จ");
-      } catch {
-        setSyncDot("ready");
-        showToast("ดึงข้อมูลไม่สำเร็จ (ตรวจสิทธิ์ Web App)");
-      }
+      downloadLocalFile(
+        `classpulse-assignments-${stamp}.csv`,
+        "\uFEFF" + lines.join("\n"),
+        "text/csv;charset=utf-8"
+      );
+      document.getElementById("backup-status-text").textContent = `ดาวน์โหลด CSV ติดตามงานเรียบร้อยแล้ว`;
+      showToast("ดาวน์โหลด CSV ติดตามงานแล้ว");
     }
 
+    // ========== AUTH & CORE APP ==========
     function togglePasswordVisibility() {
       const input = document.getElementById("login-pass");
       const btn = document.getElementById("toggle-pass-btn");
@@ -1397,7 +1311,6 @@
     let lockoutInterval = null;
 
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
-    setSyncDot(getSheetsUrl() ? "ready" : "");
 
     function getSessionKey(subject, date) { return `${subject}::${date}`; }
     function isSessionLocked(subject, date) { return Boolean(lockedSessions[getSessionKey(subject, date)]); }
@@ -1435,7 +1348,6 @@
       }
       safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
       updateLockUI();
-      pushToSheets(null);
     }
 
     function getTasksForSubject(subject) {
@@ -1486,7 +1398,6 @@
       renderSubjectSelects();
       document.getElementById("att-subject").value = name;
       renderAttendance();
-      pushToSheets(null);
       showToast("เพิ่มรายวิชา '" + name + "' แล้ว");
     }
 
@@ -1507,7 +1418,6 @@
       renderSubjectSelects();
       document.getElementById("task-subject").value = name;
       renderTaskSelect();
-      pushToSheets(null);
       showToast("เพิ่มวิชาการบ้าน '" + name + "' แล้ว");
     }
 
@@ -1570,7 +1480,6 @@
       renderAttendance();
       renderTaskSelect();
       renderSummary();
-      pushToSheets(null);
       showToast("เปลี่ยนชื่อวิชาเป็น '" + newName + "' แล้ว");
     }
 
@@ -1608,7 +1517,7 @@
         document.getElementById("login-form").classList.toggle("hidden", isSystemInfoMode);
         document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
         document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "Welcome Back";
-        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "ClassPulse • Glassy v3 & Google Sheets Sync" : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
+        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "ClassPulse • Glassy v3 (Offline Ready)" : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
         document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
         content.classList.remove("folding-out", "unfolding-in");
         void content.offsetWidth;
@@ -1686,8 +1595,7 @@
           appScreen.classList.add("spring-enter");
           setTimeout(() => appScreen.classList.remove("spring-enter"), 780);
         }
-        const dotMode = getSheetsUrl() ? "ready" : "";
-        document.getElementById("active-user-label").innerHTML = `<span id="sheets-dot" class="sync-dot ${dotMode}"></span>ผู้ดูแล: ${AUTH_USER} • ห้องเรียน 18 คน`;
+        document.getElementById("active-user-label").textContent = `ผู้ดูแล: ${AUTH_USER} • ห้องเรียน 18 คน (บันทึกในเครื่อง)`;
         document.getElementById("tab-slider").style.transform = "translateX(0%)";
         renderSubjectSelects();
         renderAttendance();
@@ -1764,7 +1672,7 @@
       localStorage.removeItem(AUTH_SESSION_KEY);
       document.getElementById("student-detail-modal").classList.add("hidden");
       document.getElementById("security-modal").classList.add("hidden");
-      document.getElementById("sheets-modal").classList.add("hidden");
+      document.getElementById("backup-modal").classList.add("hidden");
       isSystemInfoMode = false;
       isLoggingInTransition = false;
       document.getElementById("login-form").classList.remove("hidden");
@@ -1940,7 +1848,6 @@
       delete attendanceData[getSessionKey(subject, date)];
       safeSaveJSON("cls_att_by_subj_18", attendanceData);
       renderAttendance();
-      pushToSheets(null);
       showToast("ล้างข้อมูลวิชา " + subject + " (" + date + ") แล้ว");
     }
 
@@ -1951,11 +1858,9 @@
       if (!date) return showToast("กรุณาเลือกวันที่ก่อนบันทึก");
       pulseHaptic();
       refreshSessionExp();
-      const records = { ...currentDayStatus };
-      attendanceData[getSessionKey(subject, date)] = records;
+      attendanceData[getSessionKey(subject, date)] = { ...currentDayStatus };
       safeSaveJSON("cls_att_by_subj_18", attendanceData);
-      pushToSheets({ subject, date, records });
-      showToast("บันทึกวิชา " + subject + " (" + date + ") แล้ว");
+      showToast("บันทึกวิชา " + subject + " (" + date + ") ลงเครื่องแล้ว");
     }
 
     function renderTaskSelect() {
@@ -1981,7 +1886,6 @@
       renderTaskSelect();
       document.getElementById("task-select").value = list.length - 1;
       renderTaskList();
-      pushToSheets(null);
       showToast("เพิ่มงานในวิชา " + subject + " แล้ว");
     }
 
@@ -2025,7 +1929,6 @@
       if (pos === -1) task.done.push(sIdx); else task.done.splice(pos, 1);
       safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
       renderTaskList();
-      pushToSheets(null);
     }
 
     function computeStudentStats(matchingKeys, matchingTasks) {
