@@ -918,7 +918,7 @@
               </div>
               <div class="spec-item">
                 <strong>เช็กชื่อ &amp; ใบงานแยกตามรายวิชา</strong>
-                เพิ่ม แก้ไข ลบ และย้ายข้อมูลรายวิชาอัตโนมัติ มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
+                เพิ่ม แก้ไข และย้ายข้อมูลรายวิชาอัตโนมัติ มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
               </div>
               <div class="spec-item">
                 <strong>แดชบอร์ดสรุปผลรายบุคคล</strong>
@@ -970,8 +970,7 @@
         <div class="subject-banner">
           <select id="att-subject" onchange="renderAttendance()" style="flex:1; min-width:120px;"></select>
           <button type="button" class="btn btn-outline ripple-host" onclick="renameSubject('att')">แก้ไข</button>
-          <button type="button" class="btn btn-danger-soft ripple-host" onclick="deleteSubject('att')">ลบ</button>
-          <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." maxlength="40" style="width:110px;" />
+          <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." maxlength="40" style="flex:1; min-width:110px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addSubject()">+ วิชา</button>
         </div>
 
@@ -1011,8 +1010,7 @@
         <div class="subject-banner">
           <select id="task-subject" onchange="renderTaskSelect()" style="flex:1; min-width:120px;"></select>
           <button type="button" class="btn btn-outline ripple-host" onclick="renameSubject('task')">แก้ไข</button>
-          <button type="button" class="btn btn-danger-soft ripple-host" onclick="deleteSubject('task')">ลบ</button>
-          <input type="text" id="new-task-subject-input" placeholder="เพิ่มวิชาการบ้าน..." maxlength="40" style="width:110px;" />
+          <input type="text" id="new-task-subject-input" placeholder="เพิ่มวิชาการบ้าน..." maxlength="40" style="flex:1; min-width:110px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addTaskSubject()">+ วิชา</button>
         </div>
         <div class="controls-bar">
@@ -1436,42 +1434,6 @@
       renderTaskSelect();
       renderSummary();
       showToast("เปลี่ยนชื่อวิชาเป็น '" + newName + "' แล้ว");
-    }
-
-    function deleteSubject(source) {
-      const selectEl = document.getElementById(source === "task" ? "task-subject" : "att-subject");
-      const target = selectEl ? selectEl.value : "";
-      if (!target) return;
-
-      if (subjectsData.length <= 1) {
-        return showToast("ต้องมีรายวิชาอย่างน้อย 1 วิชา");
-      }
-
-      const ok = confirm(`ยืนยันลบวิชา "${target}"?\nข้อมูลเช็กชื่อ รอบที่ล็อก และงานของวิชานี้จะถูกลบด้วย`);
-      if (!ok) return;
-
-      pulseHaptic();
-      subjectsData = subjectsData.filter(s => s !== target);
-      safeSaveJSON("cls_subjects_18", subjectsData);
-
-      Object.keys(attendanceData).forEach(k => {
-        if (k.startsWith(target + "::")) delete attendanceData[k];
-      });
-      safeSaveJSON("cls_att_by_subj_18", attendanceData);
-
-      Object.keys(lockedSessions).forEach(k => {
-        if (k.startsWith(target + "::")) delete lockedSessions[k];
-      });
-      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
-
-      delete tasksBySubject[target];
-      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
-
-      renderSubjectSelects();
-      renderAttendance();
-      renderTaskSelect();
-      renderSummary();
-      showToast("ลบวิชา '" + target + "' แล้ว");
     }
 
     document.addEventListener("pointerdown", function (e) {
