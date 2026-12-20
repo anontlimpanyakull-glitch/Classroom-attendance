@@ -492,7 +492,19 @@
 
     header h1 { margin: 0; font-size: 1.14rem; color: var(--text); }
     header p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
-    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    .sync-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      background: #94a3b8;
+      vertical-align: middle;
+    }
+    .sync-dot.ready { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .sync-dot.syncing { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
 
     .btn-logout {
       background: rgba(14, 165, 233, 0.14);
@@ -594,6 +606,7 @@
 
     input[type="date"],
     input[type="text"],
+    input[type="url"],
     input[type="password"],
     input[type="search"],
     select {
@@ -609,6 +622,7 @@
 
     input[type="date"]:focus,
     input[type="text"]:focus,
+    input[type="url"]:focus,
     input[type="password"]:focus,
     input[type="search"]:focus,
     select:focus {
@@ -905,8 +919,8 @@
             </div>
 
             <div class="v3-footer">
-              PBKDF2-SHA256 + ล็อกกันเดารหัส + หมดอายุเซสชันอัตโนมัติ<br />
-              เก็บข้อมูลบนเบราว์เซอร์เครื่องที่ใช้งาน (localStorage)
+              PBKDF2-SHA256 + ล็อกกันเดารหัส + รองรับ Google Sheets Sync<br />
+              เก็บแคชบนเบราว์เซอร์ (localStorage) และซิงก์ขึ้นชีตได้
             </div>
           </form>
 
@@ -921,8 +935,8 @@
                 เพิ่ม แก้ไข และย้ายข้อมูลรายวิชาอัตโนมัติ มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
               </div>
               <div class="spec-item">
-                <strong>แดชบอร์ดสรุปผลรายบุคคล</strong>
-                ดู % เข้าเรียนและงานค้างแยกวิชา กดดูรายละเอียดรายคน และคัดลอกรายงานส่งกลุ่มได้
+                <strong>Google Sheets Sync</strong>
+                ซิงก์รายวิชา เช็กชื่อ รอบที่ล็อก และงานผ่าน Apps Script Web App (/exec)
               </div>
             </div>
             <button type="button" class="v3-submit-btn ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
@@ -948,10 +962,11 @@
           </svg>
           <div>
             <h1>ClassPulse • ระบบเช็กชื่อ &amp; ติดตามงาน</h1>
-            <p id="active-user-label">สมาชิกห้องเรียน 18 คน</p>
+            <p id="active-user-label"><span id="sheets-dot" class="sync-dot"></span>สมาชิกห้องเรียน 18 คน</p>
           </div>
         </div>
         <div class="header-actions">
+          <button type="button" class="btn-logout ripple-host" onclick="openSheetsModal()">ชีต</button>
           <button type="button" class="btn-logout ripple-host" onclick="openSecurityModal()">รหัสผ่าน</button>
           <button type="button" class="btn-logout ripple-host" onclick="handleLogout()">ออกจากระบบ</button>
         </div>
@@ -1003,7 +1018,7 @@
         </div>
 
         <div id="attendance-list"></div>
-        <button type="button" id="btn-save-att" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อแยกตามรายวิชา</button>
+        <button type="button" id="btn-save-att" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อ + ซิงก์ Google Sheets</button>
       </div>
 
       <div id="tab-tasks" class="card glass-card hidden">
@@ -1083,6 +1098,25 @@
     </div>
   </div>
 
+  <div id="sheets-modal" class="detail-modal-backdrop hidden" onclick="closeSheetsModal(event)">
+    <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>เชื่อมต่อ Google Sheets</h3>
+        <button type="button" class="btn btn-outline ripple-host" onclick="closeSheetsModal()">ปิด</button>
+      </div>
+      <div class="v3-field">
+        <label for="sheets-url-input">Apps Script Web App URL (/exec)</label>
+        <input type="url" id="sheets-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;" />
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline ripple-host" style="flex:1;" onclick="saveSheetsUrl()">บันทึก URL</button>
+        <button type="button" class="btn btn-outline ripple-host" style="flex:1;" onclick="pullFromSheets()">ดึงจากชีต</button>
+        <button type="button" class="btn btn-outline ripple-host" style="flex:1;" onclick="pushToSheets(null)">ส่งขึ้นชีต</button>
+      </div>
+      <p id="sheets-status-text" style="font-size:0.78rem; color:var(--muted); margin-top:12px;">ยังไม่ได้ตั้งค่า URL</p>
+    </div>
+  </div>
+
   <div id="student-detail-modal" class="detail-modal-backdrop hidden" onclick="closeStudentModal(event)">
     <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
       <div class="modal-head">
@@ -1129,6 +1163,7 @@
     const PASS_RECORD_KEY = "cls_pass_pbkdf2_v1";
     const AUTH_SESSION_KEY = "cls_auth_session_v1";
     const LOCKOUT_KEY = "cls_auth_lockout_v1";
+    const SHEETS_URL_KEY = "cls_sheets_webapp_url_v1";
     const SESSION_TTL_MS = 60 * 60 * 1000;
     const BACKGROUND_LOCK_MS = 10 * 60 * 1000;
     const MAX_FAILED_ATTEMPTS = 5;
@@ -1222,6 +1257,104 @@
       return existing;
     }
 
+    function getSheetsUrl() { return (localStorage.getItem(SHEETS_URL_KEY) || "").trim(); }
+
+    function setSyncDot(mode) {
+      const dot = document.getElementById("sheets-dot");
+      if (!dot) return;
+      dot.className = "sync-dot" + (mode ? " " + mode : "");
+    }
+
+    function openSheetsModal() {
+      pulseHaptic();
+      document.getElementById("sheets-url-input").value = getSheetsUrl();
+      document.getElementById("sheets-status-text").textContent = getSheetsUrl() ? "พร้อมซิงก์กับ Google Sheets" : "ยังไม่ได้ตั้งค่า URL";
+      document.getElementById("sheets-modal").classList.remove("hidden");
+    }
+
+    function closeSheetsModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("sheets-modal").classList.add("hidden");
+    }
+
+    function saveSheetsUrl() {
+      const url = document.getElementById("sheets-url-input").value.trim();
+      if (url && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url)) {
+        return showToast("รูปแบบ Web App URL ไม่ถูกต้อง (ต้องลงท้าย /exec)");
+      }
+      localStorage.setItem(SHEETS_URL_KEY, url);
+      setSyncDot(url ? "ready" : "");
+      document.getElementById("sheets-status-text").textContent = url ? "บันทึก URL แล้ว" : "ล้าง URL แล้ว";
+      showToast("บันทึก URL Google Sheets แล้ว");
+    }
+
+    async function pushToSheets(lastSave) {
+      const url = getSheetsUrl();
+      if (!url) return;
+      setSyncDot("syncing");
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            subjectsData,
+            attendanceData,
+            lockedSessions,
+            tasksBySubject,
+            students: STUDENTS,
+            lastSave: lastSave || null
+          })
+        });
+        setSyncDot("ready");
+        document.getElementById("sheets-status-text").textContent = "ส่งข้อมูลขึ้นชีตล่าสุด: " + new Date().toLocaleTimeString("th-TH");
+        if (!lastSave) showToast("ส่งข้อมูลขึ้น Google Sheets แล้ว");
+      } catch {
+        setSyncDot("");
+        showToast("ซิงก์ Google Sheets ไม่สำเร็จ");
+      }
+    }
+
+    async function pullFromSheets() {
+      const url = getSheetsUrl();
+      if (!url) return showToast("กรุณาใส่ Web App URL ก่อน");
+      setSyncDot("syncing");
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        const data = json && json.data ? json.data : null;
+        if (!data) throw new Error("no data");
+
+        if (Array.isArray(data.subjectsData) && data.subjectsData.length) {
+          subjectsData = data.subjectsData;
+          safeSaveJSON("cls_subjects_18", subjectsData);
+        }
+        if (data.attendanceData && typeof data.attendanceData === "object") {
+          attendanceData = data.attendanceData;
+          safeSaveJSON("cls_att_by_subj_18", attendanceData);
+        }
+        if (data.lockedSessions && typeof data.lockedSessions === "object") {
+          lockedSessions = data.lockedSessions;
+          safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+        }
+        if (data.tasksBySubject && typeof data.tasksBySubject === "object") {
+          tasksBySubject = data.tasksBySubject;
+          safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+        }
+
+        setSyncDot("ready");
+        renderSubjectSelects();
+        renderAttendance();
+        renderTaskSelect();
+        renderSummary();
+        document.getElementById("sheets-status-text").textContent = "ดึงข้อมูลจากชีตล่าสุด: " + new Date().toLocaleTimeString("th-TH");
+        showToast("ดึงข้อมูลจาก Google Sheets สำเร็จ");
+      } catch {
+        setSyncDot("ready");
+        showToast("ดึงข้อมูลไม่สำเร็จ (ตรวจสิทธิ์ Web App)");
+      }
+    }
+
     function togglePasswordVisibility() {
       const input = document.getElementById("login-pass");
       const btn = document.getElementById("toggle-pass-btn");
@@ -1264,6 +1397,7 @@
     let lockoutInterval = null;
 
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
+    setSyncDot(getSheetsUrl() ? "ready" : "");
 
     function getSessionKey(subject, date) { return `${subject}::${date}`; }
     function isSessionLocked(subject, date) { return Boolean(lockedSessions[getSessionKey(subject, date)]); }
@@ -1301,6 +1435,7 @@
       }
       safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
       updateLockUI();
+      pushToSheets(null);
     }
 
     function getTasksForSubject(subject) {
@@ -1351,6 +1486,7 @@
       renderSubjectSelects();
       document.getElementById("att-subject").value = name;
       renderAttendance();
+      pushToSheets(null);
       showToast("เพิ่มรายวิชา '" + name + "' แล้ว");
     }
 
@@ -1371,6 +1507,7 @@
       renderSubjectSelects();
       document.getElementById("task-subject").value = name;
       renderTaskSelect();
+      pushToSheets(null);
       showToast("เพิ่มวิชาการบ้าน '" + name + "' แล้ว");
     }
 
@@ -1433,6 +1570,7 @@
       renderAttendance();
       renderTaskSelect();
       renderSummary();
+      pushToSheets(null);
       showToast("เปลี่ยนชื่อวิชาเป็น '" + newName + "' แล้ว");
     }
 
@@ -1470,7 +1608,7 @@
         document.getElementById("login-form").classList.toggle("hidden", isSystemInfoMode);
         document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
         document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "Welcome Back";
-        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "ClassPulse • Glassy v3 & แยกตามรายวิชา" : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
+        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "ClassPulse • Glassy v3 & Google Sheets Sync" : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
         document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
         content.classList.remove("folding-out", "unfolding-in");
         void content.offsetWidth;
@@ -1548,7 +1686,8 @@
           appScreen.classList.add("spring-enter");
           setTimeout(() => appScreen.classList.remove("spring-enter"), 780);
         }
-        document.getElementById("active-user-label").textContent = "ผู้ดูแล: " + AUTH_USER + " • ห้องเรียน 18 คน";
+        const dotMode = getSheetsUrl() ? "ready" : "";
+        document.getElementById("active-user-label").innerHTML = `<span id="sheets-dot" class="sync-dot ${dotMode}"></span>ผู้ดูแล: ${AUTH_USER} • ห้องเรียน 18 คน`;
         document.getElementById("tab-slider").style.transform = "translateX(0%)";
         renderSubjectSelects();
         renderAttendance();
@@ -1625,6 +1764,7 @@
       localStorage.removeItem(AUTH_SESSION_KEY);
       document.getElementById("student-detail-modal").classList.add("hidden");
       document.getElementById("security-modal").classList.add("hidden");
+      document.getElementById("sheets-modal").classList.add("hidden");
       isSystemInfoMode = false;
       isLoggingInTransition = false;
       document.getElementById("login-form").classList.remove("hidden");
@@ -1800,6 +1940,7 @@
       delete attendanceData[getSessionKey(subject, date)];
       safeSaveJSON("cls_att_by_subj_18", attendanceData);
       renderAttendance();
+      pushToSheets(null);
       showToast("ล้างข้อมูลวิชา " + subject + " (" + date + ") แล้ว");
     }
 
@@ -1810,8 +1951,10 @@
       if (!date) return showToast("กรุณาเลือกวันที่ก่อนบันทึก");
       pulseHaptic();
       refreshSessionExp();
-      attendanceData[getSessionKey(subject, date)] = { ...currentDayStatus };
+      const records = { ...currentDayStatus };
+      attendanceData[getSessionKey(subject, date)] = records;
       safeSaveJSON("cls_att_by_subj_18", attendanceData);
+      pushToSheets({ subject, date, records });
       showToast("บันทึกวิชา " + subject + " (" + date + ") แล้ว");
     }
 
@@ -1838,6 +1981,7 @@
       renderTaskSelect();
       document.getElementById("task-select").value = list.length - 1;
       renderTaskList();
+      pushToSheets(null);
       showToast("เพิ่มงานในวิชา " + subject + " แล้ว");
     }
 
@@ -1881,6 +2025,7 @@
       if (pos === -1) task.done.push(sIdx); else task.done.splice(pos, 1);
       safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
       renderTaskList();
+      pushToSheets(null);
     }
 
     function computeStudentStats(matchingKeys, matchingTasks) {
