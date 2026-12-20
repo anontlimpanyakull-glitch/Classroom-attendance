@@ -2,44 +2,138 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ClassPulse — ระบบเช็กชื่อ & ติดตามงานในห้องเรียน</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบเช็กชื่อและติดตามงานในห้องเรียน (18 คน)</title>
   <style>
     :root {
-      --bg-deep: #040b18;
-      --bg-mid: #091833;
-      --accent: #38bdf8;
-      --accent-2: #0ea5e9;
+      --primary: #0ea5e9;
+      --primary-bright: #38bdf8;
+      --primary-deep: #0369a1;
+      --bg-void: #030711;
+      --bg-navy: #071329;
+      --glass-card: rgba(9, 20, 42, 0.62);
+      --glass-row: rgba(12, 27, 56, 0.54);
+      --glass-border: rgba(125, 211, 252, 0.34);
+      --glass-shine: rgba(224, 242, 254, 0.45);
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(125, 211, 252, 0.24);
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --bad: #ef4444;
-      --info: #60a5fa;
+      --muted: rgba(186, 230, 253, 0.72);
+      --present: #10b981;
+      --present-soft: rgba(16, 185, 129, 0.16);
+      --late: #f59e0b;
+      --late-soft: rgba(245, 158, 11, 0.16);
+      --leave: #38bdf8;
+      --leave-soft: rgba(56, 189, 248, 0.18);
+      --absent: #ef4444;
+      --absent-soft: rgba(239, 68, 68, 0.16);
     }
 
     * {
       box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(14, 165, 233, 0.28), transparent 42%),
-        radial-gradient(circle at 82% 86%, rgba(56, 189, 248, 0.22), transparent 46%),
-        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #050e20 100%);
+      min-height: 100vh;
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Thai", sans-serif;
+      padding-bottom: 78px;
+      line-height: 1.42;
+      position: relative;
       overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(14, 165, 233, 0.32), transparent 44%),
+        radial-gradient(circle at 84% 28%, rgba(37, 99, 235, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(56, 189, 248, 0.2), transparent 52%),
+        linear-gradient(155deg, #040914 0%, var(--bg-navy) 52%, var(--bg-void) 100%);
     }
 
-    .hidden { display: none !important; }
+    .ambient-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(72px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 7s ease-in-out infinite alternate;
+    }
 
-    /* ========== LOGIN STAGE (UPGRADED) ========== */
+    .ambient-glow.top-left {
+      top: 4%;
+      left: -85px;
+      background: rgba(14, 165, 233, 0.34);
+    }
+
+    .ambient-glow.bottom-right {
+      bottom: 8%;
+      right: -85px;
+      background: rgba(29, 78, 216, 0.34);
+      animation-delay: -3.5s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(16px, -18px) scale(1.08); }
+    }
+
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(224, 242, 254, 0.45);
+      pointer-events: none;
+      animation: rippleAnim 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulsePresent {
+      0% { background: rgba(16, 185, 129, 0.24); box-shadow: 0 0 18px rgba(16, 185, 129, 0.26); }
+      100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
+    }
+
+    @keyframes pulseLate {
+      0% { background: rgba(245, 158, 11, 0.24); box-shadow: 0 0 18px rgba(245, 158, 11, 0.26); }
+      100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
+    }
+
+    @keyframes pulseLeave {
+      0% { background: rgba(56, 189, 248, 0.25); box-shadow: 0 0 18px rgba(56, 189, 248, 0.28); }
+      100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
+    }
+
+    @keyframes pulseAbsent {
+      0% { background: rgba(239, 68, 68, 0.24); box-shadow: 0 0 18px rgba(239, 68, 68, 0.26); }
+      100% { background: var(--glass-row); box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34); }
+    }
+
+    .pulse-present { animation: pulsePresent 620ms ease-out; }
+    .pulse-late { animation: pulseLate 620ms ease-out; }
+    .pulse-leave { animation: pulseLeave 620ms ease-out; }
+    .pulse-absent { animation: pulseAbsent 620ms ease-out; }
+
+    .glass-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 20px 48px rgba(2, 6, 23, 0.55),
+        0 0 28px rgba(14, 165, 233, 0.12),
+        inset 0 1px 0 var(--glass-shine);
+    }
+
     .login-stage {
       position: relative;
       z-index: 1;
@@ -54,48 +148,232 @@
     .chamfer-shell {
       position: relative;
       width: 100%;
-      max-width: 430px;
+      max-width: 404px;
       padding: 2px;
-      clip-path: polygon(28px 0%, 100% 0%, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0% 100%, 0% 28px);
-      background: linear-gradient(135deg, rgba(186, 230, 253, 0.95), rgba(14, 165, 233, 0.24), rgba(56, 189, 248, 0.92));
-      filter: drop-shadow(0 24px 48px rgba(2, 6, 23, 0.72)) drop-shadow(0 0 32px rgba(14, 165, 233, 0.28));
-      animation: cardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.35s ease, opacity 0.3s ease;
+      clip-path: polygon(
+        26px 0%,
+        100% 0%,
+        100% calc(100% - 26px),
+        calc(100% - 26px) 100%,
+        0% 100%,
+        0% 26px
+      );
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.78), rgba(14, 165, 233, 0.26), rgba(56, 189, 248, 0.8));
+      filter: drop-shadow(0 22px 44px rgba(2, 6, 23, 0.68)) drop-shadow(0 0 24px rgba(14, 165, 233, 0.24));
+      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.3s ease;
     }
 
-    .chamfer-shell.exit-app {
-      transform: scale(0.95) translateY(-14px);
-      opacity: 0;
+    @keyframes cardEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) rotateX(8deg) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+
+    .chamfer-shell.pressing {
+      transform: scale(0.955) translateY(3px) rotateX(-2deg);
+      filter: drop-shadow(0 10px 24px rgba(2, 6, 23, 0.75)) drop-shadow(0 0 34px rgba(56, 189, 248, 0.42));
+    }
+
+    .chamfer-shell.swapping {
+      transform: scale(0.97) rotateY(14deg);
+    }
+
+    /* พับมุมเข้าหากันช้าลงแบบนุ่มๆ (820ms) */
+    .chamfer-shell.folding-to-next {
+      animation: shellPinchFold 820ms cubic-bezier(0.32, 0, 0.24, 1) forwards;
+    }
+
+    @keyframes shellPinchFold {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        clip-path: polygon(
+          26px 0%,
+          100% 0%,
+          100% calc(100% - 26px),
+          calc(100% - 26px) 100%,
+          0% 100%,
+          0% 26px
+        );
+      }
+      65% {
+        opacity: 0.96;
+        transform: scale(0.86, 0.78) translateY(8px);
+        clip-path: polygon(
+          50% 20%,
+          50% 20%,
+          50% 80%,
+          50% 80%,
+          50% 80%,
+          50% 20%
+        );
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.72, 0.62) translateY(14px);
+        clip-path: polygon(
+          50% 45%,
+          50% 45%,
+          50% 55%,
+          50% 55%,
+          50% 55%,
+          50% 45%
+        );
+      }
     }
 
     .glassy-auth-box {
       position: relative;
       width: 100%;
       padding: 28px 22px 24px;
-      clip-path: polygon(27px 0%, 100% 0%, 100% calc(100% - 27px), calc(100% - 27px) 100%, 0% 100%, 0% 27px);
+      clip-path: polygon(
+        25px 0%,
+        100% 0%,
+        100% calc(100% - 25px),
+        calc(100% - 25px) 100%,
+        0% 100%,
+        0% 25px
+      );
       background:
-        radial-gradient(circle at 88% 0%, rgba(56, 189, 248, 0.2), transparent 50%),
-        linear-gradient(155deg, rgba(12, 28, 58, 0.94) 0%, rgba(5, 13, 30, 0.97) 100%);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
+        linear-gradient(155deg, rgba(12, 28, 58, 0.88) 0%, rgba(6, 15, 34, 0.94) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       overflow: hidden;
     }
 
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(20px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .glassy-auth-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, rgba(186, 230, 253, 0.45), rgba(14, 165, 233, 0.08));
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.55);
+      pointer-events: none;
+      z-index: 4;
+      transition: transform 0.35s ease;
+    }
+
+    .glassy-auth-box::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(315deg, rgba(186, 230, 253, 0.45), rgba(14, 165, 233, 0.08));
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      border-top: 1px solid rgba(125, 211, 252, 0.55);
+      pointer-events: none;
+      z-index: 4;
+      transition: transform 0.35s ease;
+    }
+
+    .glassy-auth-box.corners-converge::before {
+      animation: topLeftFoldIn 780ms cubic-bezier(0.28, 1.15, 0.5, 1) forwards;
+    }
+
+    .glassy-auth-box.corners-converge::after {
+      animation: bottomRightFoldIn 780ms cubic-bezier(0.28, 1.15, 0.5, 1) forwards;
+    }
+
+    @keyframes topLeftFoldIn {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(calc(50vw - 50%), calc(35vh - 50%)) scale(2.2) rotate(22deg);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes bottomRightFoldIn {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(calc(-50vw + 50%), calc(-35vh + 50%)) scale(2.2) rotate(22deg);
+        opacity: 0.9;
+      }
     }
 
     .fold-shutter {
       position: absolute;
       inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(186, 230, 253, 0.22) 50%, transparent 80%);
-      transform: translateX(-120%);
+      z-index: 5;
       pointer-events: none;
-      transition: transform 0.55s ease;
+      opacity: 0;
+      background:
+        linear-gradient(125deg,
+          rgba(56, 189, 248, 0.08) 0%,
+          rgba(125, 211, 252, 0.34) 48%,
+          rgba(14, 165, 233, 0.12) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      clip-path: polygon(
+        24px 0%,
+        100% 0%,
+        100% calc(100% - 24px),
+        calc(100% - 24px) 100%,
+        0% 100%,
+        0% 24px
+      );
+      transform: translateX(-100%) skewX(-10deg);
     }
 
-    .fold-shutter.active { transform: translateX(120%); }
+    .fold-shutter.active {
+      opacity: 1;
+      animation: shutterSweep 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shutterSweep {
+      0% {
+        opacity: 0.85;
+        transform: translateX(-105%) skewX(-10deg);
+      }
+      45% {
+        opacity: 1;
+        transform: translateX(0%) skewX(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(105%) skewX(10deg);
+      }
+    }
+
+    .auth-content-layer {
+      position: relative;
+      z-index: 2;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .auth-content-layer.folding-out {
+      opacity: 0;
+      transform: scale(0.92) translateY(6px);
+    }
+
+    .auth-content-layer.unfolding-in {
+      animation: unfoldReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes unfoldReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(-6px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
 
     .auth-header-row {
       display: flex;
@@ -103,399 +381,792 @@
       align-items: flex-start;
       gap: 10px;
       margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
     }
 
-    .auth-brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #bae6fd;
-      background: rgba(14, 165, 233, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.34);
-      margin-bottom: 8px;
+    .glassy-auth-box h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      color: var(--text);
+      letter-spacing: -0.25px;
     }
 
-    .auth-brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
-    }
-
-    .auth-header-row h1 {
+    .glassy-auth-box p {
       margin: 0;
-      font-size: 1.45rem;
-      letter-spacing: -0.01em;
-    }
-
-    .auth-header-row p {
-      margin: 4px 0 0;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
     .mode-pill-btn {
-      background: rgba(15, 23, 42, 0.75);
-      color: #e0f2fe;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.76rem;
+      background: rgba(14, 165, 233, 0.16);
+      color: #bae6fd;
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      padding: 6px 11px;
+      clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+    }
+
+    .mode-pill-btn:active {
+      transform: scale(0.9) translateY(1px);
+      background: rgba(56, 189, 248, 0.32);
+      color: #ffffff;
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
+      position: relative;
+      z-index: 1;
     }
 
     .field label {
       display: block;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      margin-bottom: 6px;
+      font-size: 0.82rem;
       font-weight: 600;
-    }
-
-    .field input, select {
-      width: 100%;
-      background: rgba(2, 6, 23, 0.72);
-      color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .field input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-    }
-
-    .password-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .password-wrap input { padding-right: 72px; }
-
-    .toggle-pass-btn {
-      position: absolute;
-      right: 8px;
-      background: rgba(14, 165, 233, 0.2);
+      margin-bottom: 6px;
       color: #e0f2fe;
-      border: 1px solid rgba(125, 211, 252, 0.36);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
-    .btn-cyan-glass {
+    .field input {
       width: 100%;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #041226;
-      border: none;
-      border-radius: 13px;
-      padding: 13px 16px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35);
+      padding: 11px 13px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+      font-size: 0.94rem;
+      color: var(--text);
+      background: rgba(4, 12, 28, 0.62);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, transform 0.18s ease;
     }
 
-    .btn-cyan-glass:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
+    .field input::placeholder {
+      color: rgba(148, 163, 184, 0.65);
     }
 
-    .demo-fill-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(4, 12, 28, 0.58);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .demo-fill-btn {
-      background: rgba(56, 189, 248, 0.2);
-      color: #ffffff;
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+    .field input:focus {
+      outline: none;
+      border-color: var(--primary-bright);
+      background: rgba(6, 18, 40, 0.84);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
     }
 
     .login-error {
-      display: none;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.5);
+      background: rgba(239, 68, 68, 0.18);
       color: #fecaca;
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      padding: 9px 12px;
+      clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
+      font-size: 0.82rem;
+      font-weight: 600;
       margin-bottom: 12px;
+      display: none;
+      position: relative;
+      z-index: 1;
     }
 
-    .login-error.show { display: block; }
+    .btn-cyan-glass {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      color: #ffffff;
+      width: 100%;
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      border: none;
+      clip-path: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.34);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.15s ease;
+    }
+
+    .btn-cyan-glass:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-cyan-glass:active:not(:disabled) {
+      transform: scale(0.95) translateY(2px);
+      filter: brightness(1.12);
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.5);
+    }
 
     .login-hint {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 0.75rem;
+      position: relative;
+      z-index: 1;
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(125, 211, 252, 0.16);
+      font-size: 0.78rem;
       color: var(--muted);
+      text-align: center;
       line-height: 1.5;
     }
 
+    .login-hint strong {
+      color: #ffffff;
+    }
+
     .system-spec-list {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
     }
 
     .spec-item {
-      background: rgba(2, 6, 23, 0.55);
+      padding: 10px 12px;
+      clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+      background: rgba(4, 12, 28, 0.58);
       border: 1px solid rgba(125, 211, 252, 0.2);
-      border-radius: 12px;
-      padding: 12px;
       font-size: 0.82rem;
-      line-height: 1.45;
-      color: #cbd5e1;
+      color: #e0f2fe;
     }
 
     .spec-item strong {
       display: block;
-      color: #e0f2fe;
-      margin-bottom: 4px;
+      color: #7dd3fc;
+      margin-bottom: 2px;
     }
 
-    /* ========== APP SHELL ========== */
-    .app-shell {
-      max-width: 920px;
+    #app-screen {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* เด้งสปริงนุ่มขึ้นและช้าลง (760ms) */
+    #app-screen.spring-enter {
+      animation: appSpringBounce 760ms cubic-bezier(0.28, 1.38, 0.52, 1) both;
+    }
+
+    @keyframes appSpringBounce {
+      0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(22px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.02) translateY(-3px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    header {
+      background: rgba(9, 20, 42, 0.62);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px rgba(2, 6, 23, 0.38);
+      padding: 16px;
+    }
+
+    .header-inner {
+      max-width: 760px;
       margin: 0 auto;
-      padding: 16px 14px 48px;
-    }
-
-    .topbar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      backdrop-filter: blur(18px);
-      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .topbar h2 { margin: 0; font-size: 1.15rem; }
-    .topbar p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
-
-    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .btn-ghost {
-      background: rgba(30, 41, 59, 0.85);
+    header h1 {
+      margin: 0;
+      font-size: 1.14rem;
       color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.32);
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-logout {
+      background: rgba(14, 165, 233, 0.14);
+      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 7px 11px;
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .btn-logout:active {
+      transform: scale(0.92) translateY(1px);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 12px;
     }
 
     .tabs {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      border-radius: 14px;
+      padding: 4px;
       margin-bottom: 14px;
     }
 
+    .tab-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.88) 0%, rgba(56, 189, 248, 0.82) 100%);
+      border: 1px solid rgba(186, 230, 253, 0.52);
+      border-radius: 10px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.34);
+      z-index: 0;
+    }
+
     .tab-btn {
-      background: rgba(15, 23, 42, 0.72);
+      position: relative;
+      z-index: 1;
+      padding: 9px 6px;
+      border: none;
+      background: transparent;
       color: var(--muted);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 12px;
-      padding: 11px 8px;
-      font-size: 0.88rem;
+      border-radius: 10px;
       font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
+      transition: color 0.2s ease, transform 0.14s ease;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.94);
     }
 
     .tab-btn.active {
-      background: rgba(14, 165, 233, 0.22);
-      color: #e0f2fe;
-      border-color: var(--accent);
+      color: #ffffff;
     }
 
-    .panel {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      backdrop-filter: blur(16px);
+    .card {
+      border-radius: 20px;
+      padding: 14px 12px;
+      margin-bottom: 14px;
     }
 
-    .controls-row {
+    .subject-banner {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lock-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .lock-pill.locked {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .mini-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      border-radius: 12px;
+      padding: 9px 4px;
+      text-align: center;
+      border: 1px solid transparent;
+      backdrop-filter: blur(14px);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-box.bump {
+      transform: scale(1.07);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .stat-box span {
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .stat-present { background: var(--present-soft); border-color: rgba(52, 211, 153, 0.42); color: #6ee7b7; }
+    .stat-late { background: var(--late-soft); border-color: rgba(251, 191, 36, 0.42); color: #fde68a; }
+    .stat-leave { background: var(--leave-soft); border-color: rgba(125, 211, 252, 0.45); color: #7dd3fc; }
+    .stat-absent { background: var(--absent-soft); border-color: rgba(248, 113, 113, 0.42); color: #fca5a5; }
+
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    input[type="date"],
+    input[type="text"],
+    input[type="password"],
+    input[type="search"],
+    select {
+      padding: 9px 11px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 11px;
+      font-size: 0.88rem;
+      background: rgba(4, 12, 28, 0.5);
+      color: var(--text);
+      color-scheme: dark;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input[type="date"]:focus,
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="search"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary-bright);
+      background: rgba(6, 18, 40, 0.76);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.83rem;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.93) translateY(1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      color: #ffffff;
+      width: 100%;
+      margin-top: 12px;
+      font-size: 0.94rem;
+      padding: 12px;
+      border: 1px solid rgba(186, 230, 253, 0.52);
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.32);
+    }
+
+    .btn-outline {
+      background: rgba(14, 165, 233, 0.15);
+      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
+    .btn-danger-soft {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    #attendance-list,
+    #task-student-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .student-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      gap: 8px;
+      flex-wrap: nowrap;
+      border-radius: 12px;
+      background: var(--glass-row);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .student-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .status-group {
+      display: inline-flex;
+      width: 164px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      overflow: hidden;
+      background: rgba(4, 12, 28, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+    }
+
+    .status-btn {
+      flex: 1;
+      padding: 6px 0;
+      border: none;
+      border-right: 1px solid rgba(125, 211, 252, 0.15);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: transform 0.14s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .status-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .status-btn:last-child {
+      border-right: none;
+    }
+
+    .status-btn:active:not(:disabled) {
+      transform: scale(0.88) translateY(1px);
+    }
+
+    .status-btn.active {
+      color: #ffffff;
+      transform: scale(1.02);
+    }
+
+    .status-btn.active[data-status="present"] {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.55), rgba(5, 150, 105, 0.78));
+      box-shadow: inset 0 0 10px rgba(167, 243, 208, 0.45), 0 0 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .status-btn.active[data-status="late"] {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.58), rgba(217, 119, 6, 0.78));
+      box-shadow: inset 0 0 10px rgba(253, 230, 138, 0.45), 0 0 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .status-btn.active[data-status="leave"] {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.58), rgba(2, 132, 199, 0.78));
+      box-shadow: inset 0 0 10px rgba(224, 242, 254, 0.45), 0 0 12px rgba(56, 189, 248, 0.32);
+    }
+
+    .status-btn.active[data-status="absent"] {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.58), rgba(185, 28, 28, 0.78));
+      box-shadow: inset 0 0 10px rgba(254, 202, 202, 0.45), 0 0 12px rgba(239, 68, 68, 0.32);
+    }
+
+    .task-check {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .task-check:active {
+      transform: scale(0.89) translateY(1px);
+    }
+
+    .task-check.done {
+      background: rgba(16, 185, 129, 0.24);
+      color: #a7f3d0;
+      border-color: rgba(110, 231, 183, 0.5);
+    }
+
+    .task-check.pending {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border-color: rgba(252, 165, 165, 0.45);
+    }
+
+    .summary-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .summary-kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-tile {
+      padding: 11px 10px;
+      border-radius: 14px;
+      background: rgba(4, 12, 28, 0.52);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .kpi-tile .kpi-label {
+      font-size: 0.73rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .kpi-tile .kpi-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .kpi-tile .kpi-sub {
+      font-size: 0.7rem;
+      color: #7dd3fc;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .summary-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-student-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--glass-row);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .summary-student-card:active {
+      transform: scale(0.975) translateY(1px);
+      border-color: var(--primary-bright);
+    }
+
+    .summary-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .summary-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .rate-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      white-space: nowrap;
+    }
+
+    .rate-pill.warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .rate-pill.alert {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.48);
+    }
+
+    .progress-track {
+      height: 6px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(4, 12, 28, 0.65);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #10b981);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .summary-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      text-align: center;
+      font-size: 0.72rem;
+    }
+
+    .metric-cell {
+      padding: 4px 2px;
+      border-radius: 8px;
+      background: rgba(4, 12, 28, 0.42);
+      border: 1px solid rgba(125, 211, 252, 0.12);
+    }
+
+    .metric-cell span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.66rem;
+    }
+
+    .metric-cell strong {
+      font-size: 0.82rem;
+      color: #ffffff;
+    }
+
+    .detail-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .detail-modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 84vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 20px 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
       margin-bottom: 12px;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #ffffff;
     }
 
-    .kpi-card {
-      background: rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 14px;
-      padding: 12px;
+    .detail-section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin: 12px 0 6px;
     }
 
-    .kpi-card .num { font-size: 1.4rem; font-weight: 800; }
-    .kpi-card .lbl { font-size: 0.78rem; color: var(--muted); }
-
-    .student-row {
+    .detail-list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(2, 6, 23, 0.45);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      margin-bottom: 8px;
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(4, 12, 28, 0.48);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      margin-bottom: 5px;
+      gap: 8px;
     }
 
-    .student-name {
-      min-width: 0;
-      font-size: 0.9rem;
-      font-weight: 600;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .status-group {
-      display: flex;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .st-btn {
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(30, 41, 59, 0.7);
-      color: #cbd5e1;
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .st-btn.active-present { background: rgba(16, 185, 129, 0.26); border-color: var(--ok); color: #a7f3d0; }
-    .st-btn.active-late { background: rgba(245, 158, 11, 0.26); border-color: var(--warn); color: #fde68a; }
-    .st-btn.active-leave { background: rgba(96, 165, 250, 0.26); border-color: var(--info); color: #bfdbfe; }
-    .st-btn.active-absent { background: rgba(239, 68, 68, 0.26); border-color: var(--bad); color: #fecaca; }
-
-    .task-done { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); color: #a7f3d0; }
-    .task-pending { background: rgba(239, 68, 68, 0.2); border-color: var(--bad); color: #fecaca; }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 10px;
-    }
-
-    .summary-card {
-      background: rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 14px;
-      padding: 12px;
-      cursor: pointer;
-    }
-
-    .bar-track {
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2);
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .bar-fill { height: 100%; background: var(--ok); }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: #0b1933;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      max-height: 85vh;
-      overflow-y: auto;
+    .hidden {
+      display: none !important;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 24px;
       left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid var(--accent);
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      z-index: 100;
+      transform: translateX(-50%) translateY(12px);
       opacity: 0;
+      background: rgba(9, 20, 42, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      z-index: 150;
+      white-space: nowrap;
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55), 0 0 20px rgba(56, 189, 248, 0.22);
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .toast.show { opacity: 1; }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
-  <!-- ========== LOGIN SCREEN ========== -->
+  <div class="ambient-glow top-left"></div>
+  <div class="ambient-glow bottom-right"></div>
+
   <div id="login-screen" class="login-stage">
     <div id="auth-shell" class="chamfer-shell">
       <div id="auth-card" class="glassy-auth-box">
@@ -503,17 +1174,13 @@
 
         <div class="auth-header-row">
           <div>
-            <div class="auth-brand-badge">
-              <span class="auth-brand-dot"></span>
-              ClassPulse • 18 Students
-            </div>
             <h1 id="auth-title">เข้าสู่ระบบ</h1>
-            <p id="auth-subtitle">ระบบเช็กชื่อ & ติดตามงานในห้องเรียน</p>
+            <p id="auth-subtitle">ระบบเช็กชื่อ & ติดตามงาน (18 คน)</p>
           </div>
-          <button type="button" id="auth-mode-btn" class="mode-pill-btn" onclick="toggleAuthMode()">ข้อมูลระบบ ↻</button>
+          <button type="button" id="auth-mode-btn" class="mode-pill-btn ripple-host" onclick="toggleAuthMode()">ข้อมูลระบบ ↻</button>
         </div>
 
-        <div id="login-form-wrap">
+        <div id="auth-content-layer" class="auth-content-layer">
           <form id="login-form" onsubmit="handleLogin(event)">
             <div id="login-error" class="login-error">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
 
@@ -524,168 +1191,266 @@
 
             <div class="field">
               <label for="login-pass">รหัสผ่าน</label>
-              <div class="password-wrap">
-                <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" maxlength="64" required />
-                <button type="button" id="toggle-pass-btn" class="toggle-pass-btn" onclick="togglePasswordVisibility()">แสดง</button>
-              </div>
+              <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" maxlength="64" required />
             </div>
 
-            <button type="submit" id="btn-signin" class="btn-cyan-glass" style="margin-top: 8px;">เข้าสู่ระบบ ClassPulse →</button>
-
-            <div class="demo-fill-row">
-              <span>เดโมสำหรับครู: <strong>admin</strong> / <strong>1234</strong></span>
-              <button type="button" class="demo-fill-btn" onclick="fillDemoCredentials()">กรอกเดโม</button>
-            </div>
+            <button type="submit" id="btn-signin" class="btn-cyan-glass ripple-host" style="margin-top: 8px;">Sign In →</button>
 
             <div class="login-hint">
-              แฮช SHA-256 + ล็อกกันเดารหัส + หมดอายุเซสชันอัตโนมัติ<br />
-              <span>เก็บข้อมูลบนเบราว์เซอร์เครื่องที่ใช้งาน (localStorage)</span>
+              บัญชีเริ่มต้น: <strong>admin</strong> / รหัสผ่าน: <strong>1234</strong><br />
+              <span>แฮช SHA-256 + ล็อกกันเดารหัส + หมดอายุเซสชันอัตโนมัติ</span>
             </div>
           </form>
-        </div>
 
-        <div id="system-info-view" class="hidden">
-          <div class="system-spec-list">
-            <div class="spec-item">
-              <strong>ความปลอดภัยระดับเบราว์เซอร์</strong>
-              เก็บรหัสผ่านแบบ SHA-256 Hash ล็อกชั่วคราวเมื่อกรอกผิดซ้ำ 5 ครั้ง และตัดเซสชันอัตโนมัติเมื่อหมดเวลา
+          <div id="system-info-view" class="hidden">
+            <div class="system-spec-list">
+              <div class="spec-item">
+                <strong>ความปลอดภัยระดับเบราว์เซอร์</strong>
+                เก็บรหัสผ่านแบบ SHA-256 Hash ล็อกชั่วคราวเมื่อกรอกผิดซ้ำ 5 ครั้ง และตัดเซสชันอัตโนมัติเมื่อหมดเวลาหรือซ่อนแอปนาน
+              </div>
+              <div class="spec-item">
+                <strong>เช็กชื่อ & ใบงานแยกตามรายวิชา</strong>
+                แยกข้อมูลชัดเจนตามรายวิชา มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ และตรวจสอบความถูกต้องของข้อมูลทุกครั้ง
+              </div>
+              <div class="spec-item">
+                <strong>แดชบอร์ดสรุปผลรายบุคคล</strong>
+                ดู % เข้าเรียนและงานค้างแยกวิชา กดจิ้มดูรายละเอียดรายคน และก๊อปปี้สรุปส่งกลุ่มได้
+              </div>
             </div>
-            <div class="spec-item">
-              <strong>เช็กชื่อ & ใบงานแยกตามรายวิชา</strong>
-              แยกข้อมูลตามรายวิชาและวันที่ มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
-            </div>
-            <div class="spec-item">
-              <strong>แดชบอร์ดสรุปผลรายบุคคล</strong>
-              ดู % เข้าเรียนและงานค้างแยกวิชา กดดูรายละเอียดรายคน และคัดลอกรายงานส่งกลุ่มได้
-            </div>
+            <button type="button" class="btn-cyan-glass ripple-host" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
           </div>
-          <button type="button" class="btn-cyan-glass" onclick="toggleAuthMode()">กลับไปหน้าล็อกอิน</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========== MAIN APP ========== -->
-  <div id="app-screen" class="app-shell hidden">
-    <div class="topbar">
-      <div>
-        <h2>ClassPulse</h2>
-        <p id="session-meta">นักเรียน 18 คน • โหมดเบราว์เซอร์ (localStorage)</p>
+  <div id="app-screen" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div>
+          <h1>ระบบเช็กชื่อ & ติดตามงาน</h1>
+          <p id="active-user-label">สมาชิกห้องเรียน 18 คน</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-logout ripple-host" onclick="openSecurityModal()">รหัสผ่าน</button>
+          <button type="button" class="btn-logout ripple-host" onclick="handleLogout()">ออกจากระบบ</button>
+        </div>
       </div>
-      <div class="top-actions">
-        <button class="btn-ghost" onclick="openPasswordModal()">เปลี่ยนรหัสผ่าน</button>
-        <button class="btn-ghost" onclick="logout()">ออกจากระบบ</button>
+    </header>
+
+    <div class="container">
+      <div class="tabs glass-card">
+        <div id="tab-slider" class="tab-slider"></div>
+        <button type="button" class="tab-btn ripple-host active" onclick="switchTab('attendance', 0, this)">1. เช็กชื่อ</button>
+        <button type="button" class="tab-btn ripple-host" onclick="switchTab('tasks', 1, this)">2. ติดตามงาน</button>
+        <button type="button" class="tab-btn ripple-host" onclick="switchTab('summary', 2, this)">3. สรุปผล</button>
+      </div>
+
+      <div id="tab-attendance" class="card glass-card">
+        <div class="subject-banner">
+          <select id="att-subject" onchange="renderAttendance()" style="flex:1; min-width:150px;"></select>
+          <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." maxlength="40" style="width:140px;" />
+          <button type="button" class="btn btn-outline ripple-host" onclick="addSubject()">+ วิชา</button>
+        </div>
+
+        <div class="mini-stats">
+          <div id="box-present" class="stat-box stat-present"><strong id="cnt-present">0</strong><span>มา</span></div>
+          <div id="box-late" class="stat-box stat-late"><strong id="cnt-late">0</strong><span>สาย</span></div>
+          <div id="box-leave" class="stat-box stat-leave"><strong id="cnt-leave">0</strong><span>ลา</span></div>
+          <div id="box-absent" class="stat-box stat-absent"><strong id="cnt-absent">0</strong><span>ขาด</span></div>
+        </div>
+
+        <div class="controls-bar">
+          <input type="date" id="att-date" onchange="renderAttendance()" />
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span id="session-lock-badge" class="lock-pill">เปิดแก้ไข</span>
+            <button type="button" id="btn-toggle-lock" class="btn btn-outline ripple-host" onclick="toggleSessionLock()">ล็อกรอบ</button>
+            <button type="button" id="btn-mark-all" class="btn btn-outline ripple-host" onclick="markAllPresent()">มาทั้งหมด</button>
+            <button type="button" id="btn-clear-day" class="btn btn-danger-soft ripple-host" onclick="clearCurrentDaySubject()">ล้างรอบนี้</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input type="search" id="att-search" placeholder="ค้นหาเลขที่หรือชื่อ..." oninput="renderAttendance()" style="flex:1; min-width:150px;" />
+          <select id="att-filter" onchange="renderAttendance()">
+            <option value="all">ทุกสถานะ</option>
+            <option value="present">เฉพาะ มา</option>
+            <option value="late">เฉพาะ สาย</option>
+            <option value="leave">เฉพาะ ลา</option>
+            <option value="absent">เฉพาะ ขาด</option>
+          </select>
+        </div>
+
+        <div id="attendance-list"></div>
+        <button type="button" id="btn-save-att" class="btn btn-primary ripple-host" onclick="saveAttendance()">บันทึกการเช็กชื่อแยกตามรายวิชา</button>
+      </div>
+
+      <div id="tab-tasks" class="card glass-card hidden">
+        <div class="subject-banner">
+          <select id="task-subject" onchange="renderTaskSelect()" style="flex:1; min-width:150px;"></select>
+        </div>
+        <div class="controls-bar">
+          <input type="text" id="new-task-input" placeholder="พิมพ์ชื่องานของวิชานี้..." maxlength="80" style="flex:1; min-width:160px;" />
+          <button type="button" class="btn btn-outline ripple-host" onclick="addTask()">+ เพิ่มงาน</button>
+        </div>
+        <div class="search-row">
+          <select id="task-select" onchange="renderTaskList()" style="flex:1; min-width:160px;"></select>
+          <select id="task-filter" onchange="renderTaskList()">
+            <option value="all">ทั้งหมด</option>
+            <option value="pending">ยังไม่ส่ง</option>
+            <option value="done">ส่งแล้ว</option>
+          </select>
+        </div>
+        <div id="task-student-list"></div>
+      </div>
+
+      <div id="tab-summary" class="card glass-card hidden">
+        <div class="controls-bar">
+          <div>
+            <h3 style="margin:0; font-size:1.02rem; color:#ffffff;">สรุปผลการเรียนและงานรายบุคคล</h3>
+            <span id="summary-sessions-badge" style="font-size:0.76rem; color:var(--muted);">บันทึกแล้ว 0 คาบ/รอบ</span>
+          </div>
+          <button type="button" class="btn btn-outline ripple-host" onclick="copySummaryReport()">คัดลอกรายงาน</button>
+        </div>
+
+        <div class="summary-kpi-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label">อัตราเข้าเรียนเฉลี่ย</span>
+            <strong class="kpi-val" id="kpi-rate">100%</strong>
+            <span class="kpi-sub" id="kpi-present-total">มา/สายรวม 0 ครั้ง</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">ขาด / ลาสะสม</span>
+            <strong class="kpi-val" id="kpi-absence-total" style="color:#fca5a5;">0</strong>
+            <span class="kpi-sub">ครั้งตลอดรอบที่บันทึก</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">งานค้างรวมทั้งห้อง</span>
+            <strong class="kpi-val" id="kpi-pending-total" style="color:#fde68a;">0</strong>
+            <span class="kpi-sub" id="kpi-task-count">จาก 0 หัวข้องาน</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">นักเรียนทั้งหมด</span>
+            <strong class="kpi-val" id="kpi-student-total" style="color:#7dd3fc;">18 คน</strong>
+            <span class="kpi-sub">จิ้มการ์ดเพื่อดูรายวิชา</span>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <select id="summary-subject-filter" onchange="renderSummary()" style="flex:1; min-width:155px;"></select>
+          <select id="summary-focus-filter" onchange="renderSummary()">
+            <option value="all">ทุกคน (18 คน)</option>
+            <option value="pending_only">เฉพาะคนค้างงาน</option>
+            <option value="absent_only">เฉพาะคนมีขาด/ลา</option>
+          </select>
+          <select id="summary-sort" onchange="renderSummary()">
+            <option value="index">เรียงตามเลขที่</option>
+            <option value="rate_asc">เรียง % น้อยไปมาก</option>
+            <option value="pending_desc">เรียงค้างงานมากไปน้อย</option>
+          </select>
+        </div>
+
+        <div class="search-row" style="margin-top:-4px;">
+          <input type="search" id="summary-search" placeholder="ค้นหาชื่อในหน้าสรุป..." oninput="renderSummary()" style="width:100%;" />
+        </div>
+
+        <div id="summary-card-list" class="summary-card-list"></div>
       </div>
     </div>
+  </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="att" onclick="switchTab('att')">1. เช็กชื่อ</button>
-      <button class="tab-btn" data-tab="task" onclick="switchTab('task')">2. ติดตามงาน</button>
-      <button class="tab-btn" data-tab="sum" onclick="switchTab('sum')">3. สรุปผล</button>
+  <div id="student-detail-modal" class="detail-modal-backdrop hidden" onclick="closeStudentModal(event)">
+    <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="modal-student-name">รายละเอียดนักเรียน</h3>
+        <button type="button" class="btn btn-outline ripple-host" onclick="closeStudentModal()">ปิด</button>
+      </div>
+      <div id="modal-student-body"></div>
     </div>
-
-    <!-- TAB 1: ATTENDANCE -->
-    <section id="tab-att" class="panel">
-      <div class="controls-row">
-        <select id="att-subject" onchange="renderAttendance()"></select>
-        <input type="date" id="att-date" onchange="renderAttendance()" />
-        <input type="text" id="att-search" placeholder="ค้นหาชื่อนักเรียน..." oninput="renderAttendance()" />
-      </div>
-      <div class="controls-row">
-        <button class="btn-ghost" onclick="addSubjectPrompt()">+ เพิ่มรายวิชา</button>
-        <button class="btn-ghost" onclick="markAllPresent()">มาทั้งหมด</button>
-        <button class="btn-ghost" id="btn-lock" onclick="toggleLockSession()">ล็อกรอบ</button>
-        <button class="btn-ghost" onclick="clearCurrentSession()">ล้างรอบนี้</button>
-      </div>
-      <div class="kpi-grid" id="att-kpis"></div>
-      <div id="att-list"></div>
-    </section>
-
-    <!-- TAB 2: TASKS -->
-    <section id="tab-task" class="panel hidden">
-      <div class="controls-row">
-        <select id="task-subject" onchange="syncTaskSelector()"></select>
-        <select id="task-select" onchange="renderTasks()"></select>
-        <select id="task-filter" onchange="renderTasks()">
-          <option value="all">ทั้งหมด (18 คน)</option>
-          <option value="pending">เฉพาะยังไม่ส่ง</option>
-          <option value="done">เฉพาะส่งแล้ว</option>
-        </select>
-      </div>
-      <div class="controls-row">
-        <button class="btn-ghost" onclick="addTaskPrompt()">+ เพิ่มหัวข้องาน</button>
-      </div>
-      <div id="task-list"></div>
-    </section>
-
-    <!-- TAB 3: SUMMARY -->
-    <section id="tab-sum" class="panel hidden">
-      <div class="controls-row">
-        <select id="sum-subject" onchange="renderSummary()">
-          <option value="__ALL__">ทุกรายวิชา</option>
-        </select>
-        <select id="sum-filter" onchange="renderSummary()">
-          <option value="all">ทั้งหมด</option>
-          <option value="pending">มีงานค้าง</option>
-          <option value="absent">มีขาด/ลา</option>
-        </select>
-        <button class="btn-ghost" onclick="copyReport()">คัดลอกรายงาน</button>
-      </div>
-      <div class="kpi-grid" id="sum-kpis"></div>
-      <div class="summary-grid" id="sum-grid"></div>
-    </section>
   </div>
 
-  <!-- MODAL -->
-  <div id="modal-backdrop" class="modal-backdrop hidden" onclick="closeModal(event)">
-    <div class="modal-box" id="modal-box"></div>
+  <div id="security-modal" class="detail-modal-backdrop hidden" onclick="closeSecurityModal(event)">
+    <div class="detail-modal-card glass-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>ตั้งค่าความปลอดภัยบัญชี</h3>
+        <button type="button" class="btn btn-outline ripple-host" onclick="closeSecurityModal()">ปิด</button>
+      </div>
+      <form onsubmit="handleChangePassword(event)">
+        <div class="field">
+          <label for="old-pass">รหัสผ่านปัจจุบัน</label>
+          <input type="password" id="old-pass" required />
+        </div>
+        <div class="field">
+          <label for="new-pass">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label>
+          <input type="password" id="new-pass" minlength="4" maxlength="64" required />
+        </div>
+        <div class="field">
+          <label for="confirm-pass">ยืนยันรหัสผ่านใหม่</label>
+          <input type="password" id="confirm-pass" minlength="4" maxlength="64" required />
+        </div>
+        <button type="submit" class="btn btn-primary ripple-host" style="margin-top:4px;">บันทึกรหัสผ่านใหม่</button>
+      </form>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(125,211,252,0.16); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:0.76rem; color:var(--muted);">รีเซ็ตรหัสกลับเป็น 1234</span>
+        <button type="button" class="btn btn-danger-soft ripple-host" onclick="resetDefaultPassword()">รีเซ็ตรหัสผ่าน</button>
+      </div>
+    </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast">บันทึกเรียบร้อยแล้ว</div>
 
   <script>
     const AUTH_USER = "admin";
     const DEFAULT_PLAIN_PASS = "1234";
-    const SESSION_TTL_MS = 1000 * 60 * 60 * 4;
-    const LOCKOUT_MAX_FAILS = 5;
-    const LOCKOUT_MS = 30000;
-
-    const KEYS = {
-      passHash: "cls_pass_hash_v1",
-      session: "cls_auth_session_v1",
-      lockout: "cls_auth_lockout_v1",
-      subjects: "cls_subjects_18",
-      att: "cls_att_by_subj_18",
-      locks: "cls_locked_sessions_v1",
-      tasks: "cls_tasks_by_subj_18"
-    };
+    const PASS_HASH_KEY = "cls_pass_hash_v1";
+    const AUTH_SESSION_KEY = "cls_auth_session_v1";
+    const LOCKOUT_KEY = "cls_auth_lockout_v1";
+    const SESSION_TTL_MS = 60 * 60 * 1000;
+    const BACKGROUND_LOCK_MS = 10 * 60 * 1000;
+    const MAX_FAILED_ATTEMPTS = 5;
+    const LOCKOUT_DURATION_MS = 30 * 1000;
 
     const STUDENTS = [
-      "1. นักเรียนคนที่ 1", "2. นักเรียนคนที่ 2", "3. นักเรียนคนที่ 3", "4. นักเรียนคนที่ 4",
-      "5. นายสิรายุดดีน แมเร๊าะ", "6. นักเรียนคนที่ 6", "7. นักเรียนคนที่ 7", "8. นักเรียนคนที่ 8",
-      "9. นักเรียนคนที่ 9", "10. นักเรียนคนที่ 10", "11. นักเรียนคนที่ 11", "12. นักเรียนคนที่ 12",
-      "13. นักเรียนคนที่ 13", "14. นักเรียนคนที่ 14", "15. นักเรียนคนที่ 15", "16. นักเรียนคนที่ 16",
-      "17. นักเรียนคนที่ 17", "18. นักเรียนคนที่ 18"
+      "1. นายกฤติเดช เงินแก้ว",
+      "2. นายฐิติภัทร คงทอง",
+      "3. นายมุสลิม บินหามะ",
+      "4. นายวรยุทธ ยาโม",
+      "5. นายสิรายุดดีน แมเร๊าะ",
+      "6. นางสาวกัญญาณัฐ ชินกร",
+      "7. นางสาวชุติกาญจน์ หนูรัตน์แก้ว",
+      "8. นางสาวนัสริน มะยิ",
+      "9. นางสาวทิพย์เกสร ทองศรีรักษ์",
+      "10. นางสาวนุรซูรีดา บินฮามิ",
+      "11. นางสาวบัณฑิตา ดำนิล",
+      "12. นางสาวปัญญธิดา ประณิธิ",
+      "13. นางสาวพิมพ์นิภา นามวิเศษ",
+      "14. นางสาวภัคจิรา เตียวโล่",
+      "15. นางสาวศรัญยา พงศาปาน",
+      "16. นางสาวอรปรีญา บุญให้",
+      "17. นางสาวอูมัยระห์ หะยีสือนิ",
+      "18. นางสาวพิมพ์นารา แสนป้อ"
     ];
 
-    const DEFAULT_SUBJECTS = ["คณิตศาสตร์", "วิทยาศาสตร์", "ภาษาอังกฤษ", "ภาษาไทย", "สังคมศึกษา"];
+    const DEFAULT_SUBJECTS = [
+      "คณิตศาสตร์",
+      "วิทยาศาสตร์",
+      "ภาษาอังกฤษ",
+      "ภาษาไทย",
+      "สังคมศึกษา"
+    ];
 
-    let subjects = [];
-    let attendanceData = {};
-    let lockedSessions = {};
-    let tasksBySubject = {};
-    let lockoutTimer = null;
+    const DEFAULT_TASKS_BY_SUBJ = {
+      "คณิตศาสตร์": [{ id: 101, title: "แบบฝึกหัดบทที่ 1", done: [] }],
+      "วิทยาศาสตร์": [{ id: 201, title: "ใบงานสรุปเนื้อหาหน่วยที่ 1", done: [] }]
+    };
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function safeLoadJSON(key, fallback) {
@@ -715,435 +1480,852 @@
     }
 
     async function ensureDefaultPasswordHash() {
-      if (!localStorage.getItem(KEYS.passHash)) {
+      const existing = localStorage.getItem(PASS_HASH_KEY);
+      if (!existing) {
         const h = await sha256Hex(DEFAULT_PLAIN_PASS);
-        localStorage.setItem(KEYS.passHash, h);
+        localStorage.setItem(PASS_HASH_KEY, h);
       }
     }
 
-    function togglePasswordVisibility() {
-      const input = document.getElementById("login-pass");
-      const btn = document.getElementById("toggle-pass-btn");
-      const isHidden = input.type === "password";
-      input.type = isHidden ? "text" : "password";
-      btn.textContent = isHidden ? "ซ่อน" : "แสดง";
+    let subjectsData = safeLoadJSON("cls_subjects_18", DEFAULT_SUBJECTS);
+    if (!Array.isArray(subjectsData) || subjectsData.length === 0) {
+      subjectsData = [...DEFAULT_SUBJECTS];
+    }
+    subjectsData = subjectsData.map(s => String(s).trim()).filter(Boolean).slice(0, 50);
+
+    let attendanceData = safeLoadJSON("cls_att_by_subj_18", {});
+    if (typeof attendanceData !== "object" || Array.isArray(attendanceData) || !attendanceData) {
+      attendanceData = {};
     }
 
-    function fillDemoCredentials() {
-      document.getElementById("login-user").value = AUTH_USER;
-      document.getElementById("login-pass").value = DEFAULT_PLAIN_PASS;
-      showToast("กรอกข้อมูลเดโมสำหรับทดลองแล้ว");
+    let lockedSessions = safeLoadJSON("cls_locked_sessions_v1", {});
+    if (typeof lockedSessions !== "object" || Array.isArray(lockedSessions) || !lockedSessions) {
+      lockedSessions = {};
+    }
+
+    let tasksBySubject = safeLoadJSON("cls_tasks_by_subj_18", DEFAULT_TASKS_BY_SUBJ);
+    if (typeof tasksBySubject !== "object" || Array.isArray(tasksBySubject) || !tasksBySubject) {
+      tasksBySubject = { ...DEFAULT_TASKS_BY_SUBJ };
+    }
+
+    let currentDayStatus = {};
+    let toastTimer = null;
+    let isSystemInfoMode = false;
+    let isLoggingInTransition = false;
+    let lastSummaryReportText = "";
+    let hiddenAtTimestamp = null;
+    let lockoutInterval = null;
+
+    document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
+
+    function getSessionKey(subject, date) {
+      return `${subject}::${date}`;
+    }
+
+    function isSessionLocked(subject, date) {
+      return Boolean(lockedSessions[getSessionKey(subject, date)]);
+    }
+
+    function updateLockUI() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      const locked = isSessionLocked(subject, date);
+      const badge = document.getElementById("session-lock-badge");
+      const btn = document.getElementById("btn-toggle-lock");
+      const markAllBtn = document.getElementById("btn-mark-all");
+      const clearBtn = document.getElementById("btn-clear-day");
+      const saveBtn = document.getElementById("btn-save-att");
+
+      badge.textContent = locked ? "ล็อกรอบแล้ว" : "เปิดแก้ไข";
+      badge.classList.toggle("locked", locked);
+      btn.textContent = locked ? "ปลดล็อก" : "ล็อกรอบ";
+      markAllBtn.disabled = locked;
+      clearBtn.disabled = locked;
+      saveBtn.disabled = locked;
+
+      document.querySelectorAll("#attendance-list .status-btn").forEach(b => {
+        b.disabled = locked;
+      });
+    }
+
+    function toggleSessionLock() {
+      pulseHaptic();
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      const key = getSessionKey(subject, date);
+      if (lockedSessions[key]) {
+        delete lockedSessions[key];
+        showToast("ปลดล็อกรอบเช็กชื่อแล้ว");
+      } else {
+        lockedSessions[key] = true;
+        showToast("ล็อกรอบเช็กชื่อกันแก้ไขแล้ว");
+      }
+      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+      updateLockUI();
+    }
+
+    function getTasksForSubject(subject) {
+      if (!Array.isArray(tasksBySubject[subject])) {
+        tasksBySubject[subject] = [];
+      }
+      return tasksBySubject[subject];
+    }
+
+    function getMatchingTasks(targetSubj) {
+      if (targetSubj) {
+        return getTasksForSubject(targetSubj).map(t => ({ ...t, subject: targetSubj }));
+      }
+      const all = [];
+      subjectsData.forEach(subj => {
+        getTasksForSubject(subj).forEach(t => {
+          all.push({ ...t, subject: subj });
+        });
+      });
+      return all;
+    }
+
+    function renderSubjectSelects() {
+      const attSubj = document.getElementById("att-subject");
+      const prevAtt = attSubj.value || subjectsData[0];
+      attSubj.innerHTML = subjectsData.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      attSubj.value = subjectsData.includes(prevAtt) ? prevAtt : subjectsData[0];
+
+      const taskSubj = document.getElementById("task-subject");
+      if (taskSubj) {
+        const prevTaskSubj = taskSubj.value || subjectsData[0];
+        taskSubj.innerHTML = subjectsData.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+        taskSubj.value = subjectsData.includes(prevTaskSubj) ? prevTaskSubj : subjectsData[0];
+      }
+
+      const sumSubj = document.getElementById("summary-subject-filter");
+      if (sumSubj) {
+        const prevSum = sumSubj.value || "ALL";
+        sumSubj.innerHTML =
+          `<option value="ALL">สรุปทุกรายวิชารวมกัน</option>` +
+          subjectsData.map(s => `<option value="SUBJ::${escapeHtml(s)}">เฉพาะวิชา: ${escapeHtml(s)}</option>`).join("");
+        sumSubj.value = prevSum;
+      }
+    }
+
+    function addSubject() {
+      const input = document.getElementById("new-subject-input");
+      const name = input.value.trim();
+      if (!name) return;
+      pulseHaptic();
+      if (!subjectsData.includes(name)) {
+        subjectsData.push(name);
+        safeSaveJSON("cls_subjects_18", subjectsData);
+      }
+      input.value = "";
+      renderSubjectSelects();
+      document.getElementById("att-subject").value = name;
+      renderAttendance();
+      showToast("เพิ่มรายวิชา '" + name + "' แล้ว");
+    }
+
+    document.addEventListener("pointerdown", function (e) {
+      const host = e.target.closest(".ripple-host");
+      if (!host) return;
+      const rect = host.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const wave = document.createElement("span");
+      wave.className = "ripple-wave";
+      wave.style.width = wave.style.height = size + "px";
+      wave.style.left = (e.clientX - rect.left - size / 2) + "px";
+      wave.style.top = (e.clientY - rect.top - size / 2) + "px";
+      host.appendChild(wave);
+      setTimeout(() => wave.remove(), 540);
+    });
+
+    function pulseHaptic() {
+      if (navigator.vibrate) {
+        navigator.vibrate(14);
+      }
     }
 
     function toggleAuthMode() {
+      if (isLoggingInTransition) return;
+      pulseHaptic();
+      const shell = document.getElementById("auth-shell");
       const shutter = document.getElementById("fold-shutter");
+      const content = document.getElementById("auth-content-layer");
+
+      shell.classList.add("pressing", "swapping");
+      shutter.classList.remove("active");
+      void shutter.offsetWidth;
       shutter.classList.add("active");
-      setTimeout(() => shutter.classList.remove("active"), 560);
+      content.classList.add("folding-out");
 
-      const formWrap = document.getElementById("login-form-wrap");
-      const infoView = document.getElementById("system-info-view");
-      const title = document.getElementById("auth-title");
-      const btn = document.getElementById("auth-mode-btn");
+      setTimeout(() => {
+        isSystemInfoMode = !isSystemInfoMode;
+        document.getElementById("login-form").classList.toggle("hidden", isSystemInfoMode);
+        document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
+        document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "เข้าสู่ระบบ";
+        document.getElementById("auth-subtitle").textContent = isSystemInfoMode
+          ? "กรอบเหลี่ยมพับมุม & แยกตามรายวิชา"
+          : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
+        document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
 
-      const toInfo = infoView.classList.contains("hidden");
-      formWrap.classList.toggle("hidden", toInfo);
-      infoView.classList.toggle("hidden", !toInfo);
-      title.textContent = toInfo ? "ข้อมูลระบบ" : "เข้าสู่ระบบ";
-      btn.textContent = toInfo ? "เข้าสู่ระบบ ↻" : "ข้อมูลระบบ ↻";
+        content.classList.remove("folding-out");
+        content.classList.remove("unfolding-in");
+        void content.offsetWidth;
+        content.classList.add("unfolding-in");
+        shell.classList.remove("pressing", "swapping");
+      }, 260);
     }
 
-    function updateLockoutUI() {
-      const lock = safeLoadJSON(KEYS.lockout, { fails: 0, until: 0 });
-      const now = Date.now();
-      const btn = document.getElementById("btn-signin");
-      const err = document.getElementById("login-error");
+    function bumpStatBox(status) {
+      const box = document.getElementById("box-" + status);
+      if (!box) return;
+      box.classList.remove("bump");
+      void box.offsetWidth;
+      box.classList.add("bump");
+      setTimeout(() => box.classList.remove("bump"), 220);
+    }
 
-      if (lock.until > now) {
-        const sec = Math.ceil((lock.until - now) / 1000);
-        btn.disabled = true;
-        err.textContent = `กรอกผิดเกินกำหนด ล็อกชั่วคราวอีก ${sec} วินาที`;
-        err.classList.add("show");
-        clearTimeout(lockoutTimer);
-        lockoutTimer = setTimeout(updateLockoutUI, 500);
+    function hasValidSession() {
+      const sess = safeLoadJSON(AUTH_SESSION_KEY, null);
+      if (!sess || sess.user !== AUTH_USER || typeof sess.exp !== "number") return false;
+      if (Date.now() > sess.exp) {
+        localStorage.removeItem(AUTH_SESSION_KEY);
+        return false;
+      }
+      return true;
+    }
+
+    function refreshSessionExp() {
+      if (!hasValidSession()) return;
+      safeSaveJSON(AUTH_SESSION_KEY, { user: AUTH_USER, exp: Date.now() + SESSION_TTL_MS });
+    }
+
+    function getLockoutState() {
+      const state = safeLoadJSON(LOCKOUT_KEY, { fails: 0, until: 0 });
+      return {
+        fails: Number(state.fails) || 0,
+        until: Number(state.until) || 0
+      };
+    }
+
+    function syncLockoutUI() {
+      const errEl = document.getElementById("login-error");
+      const signBtn = document.getElementById("btn-signin");
+      const state = getLockoutState();
+      const remainingMs = state.until - Date.now();
+
+      if (remainingMs > 0) {
+        const sec = Math.ceil(remainingMs / 1000);
+        signBtn.disabled = true;
+        errEl.style.display = "block";
+        errEl.textContent = `กรอกรหัสผิดเกินกำหนด ระบบล็อกชั่วคราวอีก ${sec} วินาที`;
+        if (!lockoutInterval) {
+          lockoutInterval = setInterval(syncLockoutUI, 500);
+        }
       } else {
-        btn.disabled = false;
+        signBtn.disabled = false;
+        if (lockoutInterval) {
+          clearInterval(lockoutInterval);
+          lockoutInterval = null;
+        }
+        if (errEl.textContent.startsWith("กรอกรหัสผิดเกินกำหนด")) {
+          errEl.style.display = "none";
+          errEl.textContent = "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+        }
+      }
+    }
+
+    function syncAuthView(animateSpringToApp) {
+      const isLoggedIn = hasValidSession();
+      const loginScreen = document.getElementById("login-screen");
+      const appScreen = document.getElementById("app-screen");
+      const shell = document.getElementById("auth-shell");
+      const card = document.getElementById("auth-card");
+      const content = document.getElementById("auth-content-layer");
+
+      if (isLoggedIn) {
+        loginScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        shell.classList.remove("folding-to-next");
+        card.classList.remove("corners-converge");
+        content.classList.remove("folding-out");
+
+        if (animateSpringToApp) {
+          appScreen.classList.remove("spring-enter");
+          void appScreen.offsetWidth;
+          appScreen.classList.add("spring-enter");
+          setTimeout(() => appScreen.classList.remove("spring-enter"), 780);
+        }
+
+        document.getElementById("active-user-label").textContent = "ผู้ดูแล: " + AUTH_USER + " • ห้องเรียน 18 คน";
+        document.getElementById("tab-slider").style.transform = "translateX(0%)";
+        renderSubjectSelects();
+        renderAttendance();
+      } else {
+        loginScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+        appScreen.classList.remove("spring-enter");
+        shell.classList.remove("folding-to-next");
+        card.classList.remove("corners-converge");
+        content.classList.remove("folding-out");
+        syncLockoutUI();
       }
     }
 
     async function handleLogin(e) {
       e.preventDefault();
-      const lock = safeLoadJSON(KEYS.lockout, { fails: 0, until: 0 });
-      if (lock.until > Date.now()) {
-        updateLockoutUI();
+      if (isLoggingInTransition) return;
+
+      await ensureDefaultPasswordHash();
+      const lockState = getLockoutState();
+      if (lockState.until > Date.now()) {
+        syncLockoutUI();
         return;
       }
 
-      const user = document.getElementById("login-user").value.trim();
-      const pass = document.getElementById("login-pass").value;
-      const expectedHash = localStorage.getItem(KEYS.passHash) || await sha256Hex(DEFAULT_PLAIN_PASS);
-      const inputHash = await sha256Hex(pass);
+      const u = document.getElementById("login-user").value.trim();
+      const p = document.getElementById("login-pass").value;
       const err = document.getElementById("login-error");
+      const inputHash = await sha256Hex(p);
+      const savedHash = localStorage.getItem(PASS_HASH_KEY);
 
-      if (user === AUTH_USER && inputHash === expectedHash) {
-        localStorage.removeItem(KEYS.lockout);
-        safeSaveJSON(KEYS.session, { user, exp: Date.now() + SESSION_TTL_MS });
-        err.classList.remove("show");
+      if (u === AUTH_USER && savedHash && inputHash === savedHash) {
+        isLoggingInTransition = true;
+        localStorage.removeItem(LOCKOUT_KEY);
+        err.style.display = "none";
+        safeSaveJSON(AUTH_SESSION_KEY, { user: AUTH_USER, exp: Date.now() + SESSION_TTL_MS });
+        document.getElementById("login-pass").value = "";
+        pulseHaptic();
+
         const shell = document.getElementById("auth-shell");
-        shell.classList.add("exit-app");
+        const card = document.getElementById("auth-card");
+        const content = document.getElementById("auth-content-layer");
+        const shutter = document.getElementById("fold-shutter");
+
+        content.classList.add("folding-out");
+        card.classList.add("corners-converge");
+        shell.classList.add("folding-to-next");
+        shutter.classList.remove("active");
+        void shutter.offsetWidth;
+        shutter.classList.add("active");
+
         setTimeout(() => {
-          shell.classList.remove("exit-app");
-          enterApp();
-        }, 260);
+          syncAuthView(true);
+          isLoggingInTransition = false;
+          showToast("เข้าสู่ระบบสำเร็จ");
+        }, 780);
       } else {
-        const fails = (lock.fails || 0) + 1;
-        if (fails >= LOCKOUT_MAX_FAILS) {
-          safeSaveJSON(KEYS.lockout, { fails: 0, until: Date.now() + LOCKOUT_MS });
-          updateLockoutUI();
+        const shell = document.getElementById("auth-shell");
+        shell.classList.add("pressing");
+        setTimeout(() => shell.classList.remove("pressing"), 180);
+
+        const nextFails = lockState.fails + 1;
+        if (nextFails >= MAX_FAILED_ATTEMPTS) {
+          safeSaveJSON(LOCKOUT_KEY, { fails: 0, until: Date.now() + LOCKOUT_DURATION_MS });
+          syncLockoutUI();
         } else {
-          safeSaveJSON(KEYS.lockout, { fails, until: 0 });
-          err.textContent = `ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (ผิด ${fails}/${LOCKOUT_MAX_FAILS} ครั้ง)`;
-          err.classList.add("show");
+          safeSaveJSON(LOCKOUT_KEY, { fails: nextFails, until: 0 });
+          err.style.display = "block";
+          err.textContent = `ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (ผิดแล้ว ${nextFails}/${MAX_FAILED_ATTEMPTS} ครั้ง)`;
         }
       }
     }
 
-    function hasValidSession() {
-      const s = safeLoadJSON(KEYS.session, null);
-      return !!(s && s.user === AUTH_USER && typeof s.exp === "number" && s.exp > Date.now());
+    function handleLogout(reasonMsg) {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById("student-detail-modal").classList.add("hidden");
+      document.getElementById("security-modal").classList.add("hidden");
+      isSystemInfoMode = false;
+      isLoggingInTransition = false;
+      document.getElementById("login-form").classList.remove("hidden");
+      document.getElementById("system-info-view").classList.add("hidden");
+      document.getElementById("auth-title").textContent = "เข้าสู่ระบบ";
+      document.getElementById("auth-subtitle").textContent = "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
+      document.getElementById("auth-mode-btn").textContent = "ข้อมูลระบบ ↻";
+      pulseHaptic();
+      syncAuthView(false);
+      showToast(typeof reasonMsg === "string" ? reasonMsg : "ออกจากระบบแล้ว");
     }
 
-    function logout() {
-      localStorage.removeItem(KEYS.session);
-      document.getElementById("app-screen").classList.add("hidden");
-      document.getElementById("login-screen").classList.remove("hidden");
-      document.getElementById("login-pass").value = "";
+    document.addEventListener("visibilitychange", function () {
+      if (!hasValidSession()) return;
+      if (document.hidden) {
+        hiddenAtTimestamp = Date.now();
+      } else if (hiddenAtTimestamp && (Date.now() - hiddenAtTimestamp > BACKGROUND_LOCK_MS)) {
+        hiddenAtTimestamp = null;
+        handleLogout("ล็อกอัตโนมัติเนื่องจากพักหน้าจอนาน");
+      } else {
+        hiddenAtTimestamp = null;
+        refreshSessionExp();
+      }
+    });
+
+    function openSecurityModal() {
+      pulseHaptic();
+      refreshSessionExp();
+      document.getElementById("old-pass").value = "";
+      document.getElementById("new-pass").value = "";
+      document.getElementById("confirm-pass").value = "";
+      document.getElementById("security-modal").classList.remove("hidden");
     }
 
-    function initData() {
-      subjects = safeLoadJSON(KEYS.subjects, [...DEFAULT_SUBJECTS]);
-      attendanceData = safeLoadJSON(KEYS.att, {});
-      lockedSessions = safeLoadJSON(KEYS.locks, {});
-      tasksBySubject = safeLoadJSON(KEYS.tasks, {});
-
-      const today = new Date().toISOString().slice(0, 10);
-      const dateInput = document.getElementById("att-date");
-      if (!dateInput.value) dateInput.value = today;
-
-      refreshSubjectDropdowns();
+    function closeSecurityModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("security-modal").classList.add("hidden");
     }
 
-    function refreshSubjectDropdowns() {
-      const attSel = document.getElementById("att-subject");
-      const taskSel = document.getElementById("task-subject");
-      const sumSel = document.getElementById("sum-subject");
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      await ensureDefaultPasswordHash();
+      const oldP = document.getElementById("old-pass").value;
+      const newP = document.getElementById("new-pass").value;
+      const confP = document.getElementById("confirm-pass").value;
 
-      const opts = subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
-      attSel.innerHTML = opts;
-      taskSel.innerHTML = opts;
-      sumSel.innerHTML = `<option value="__ALL__">ทุกรายวิชา</option>` + opts;
-
-      syncTaskSelector();
+      const oldHash = await sha256Hex(oldP);
+      if (oldHash !== localStorage.getItem(PASS_HASH_KEY)) {
+        showToast("รหัสผ่านปัจจุบันไม่ถูกต้อง");
+        return;
+      }
+      if (newP.length < 4) {
+        showToast("รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร");
+        return;
+      }
+      if (newP !== confP) {
+        showToast("ยืนยันรหัสผ่านใหม่ไม่ตรงกัน");
+        return;
+      }
+      const newHash = await sha256Hex(newP);
+      localStorage.setItem(PASS_HASH_KEY, newHash);
+      refreshSessionExp();
+      document.getElementById("security-modal").classList.add("hidden");
+      showToast("เปลี่ยนรหัสผ่านเรียบร้อยแล้ว");
     }
 
-    function addSubjectPrompt() {
-      const name = prompt("ชื่อรายวิชาใหม่:");
-      if (!name) return;
-      const clean = name.trim();
-      if (!clean || subjects.includes(clean)) return showToast("มีรายวิชานี้อยู่แล้วหรือชื่อไม่ถูกต้อง");
-      subjects.push(clean);
-      safeSaveJSON(KEYS.subjects, subjects);
-      refreshSubjectDropdowns();
-      document.getElementById("att-subject").value = clean;
-      renderAttendance();
-      showToast("เพิ่มรายวิชาแล้ว");
+    async function resetDefaultPassword() {
+      const h = await sha256Hex(DEFAULT_PLAIN_PASS);
+      localStorage.setItem(PASS_HASH_KEY, h);
+      document.getElementById("security-modal").classList.add("hidden");
+      showToast("รีเซ็ตรหัสผ่านเป็น 1234 แล้ว");
     }
 
-    function sessionKey() {
-      return `${document.getElementById("att-subject").value}::${document.getElementById("att-date").value}`;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    function setAttendance(idx, status) {
-      const key = sessionKey();
-      if (lockedSessions[key]) return showToast("รอบนี้ถูกล็อกอยู่");
-      if (!attendanceData[key]) attendanceData[key] = {};
-      attendanceData[key][idx] = status;
-      safeSaveJSON(KEYS.att, attendanceData);
-      renderAttendance();
+    function updateAttendanceStats() {
+      let p = 0, l = 0, lv = 0, ab = 0;
+      Object.values(currentDayStatus).forEach(st => {
+        if (st === "present") p++;
+        else if (st === "late") l++;
+        else if (st === "leave") lv++;
+        else if (st === "absent") ab++;
+      });
+      document.getElementById("cnt-present").textContent = p;
+      document.getElementById("cnt-late").textContent = l;
+      document.getElementById("cnt-leave").textContent = lv;
+      document.getElementById("cnt-absent").textContent = ab;
     }
 
-    function markAllPresent() {
-      const key = sessionKey();
-      if (lockedSessions[key]) return showToast("รอบนี้ถูกล็อกอยู่");
-      attendanceData[key] = {};
-      STUDENTS.forEach((_, i) => { attendanceData[key][i] = "present"; });
-      safeSaveJSON(KEYS.att, attendanceData);
-      renderAttendance();
-      showToast("ตั้งค่ามาทั้งหมดแล้ว");
-    }
-
-    function toggleLockSession() {
-      const key = sessionKey();
-      lockedSessions[key] = !lockedSessions[key];
-      safeSaveJSON(KEYS.locks, lockedSessions);
-      renderAttendance();
-      showToast(lockedSessions[key] ? "ล็อกรอบเช็กชื่อแล้ว" : "ปลดล็อกรอบเช็กชื่อแล้ว");
-    }
-
-    function clearCurrentSession() {
-      const key = sessionKey();
-      if (lockedSessions[key]) return showToast("รอบนี้ถูกล็อกอยู่");
-      delete attendanceData[key];
-      safeSaveJSON(KEYS.att, attendanceData);
-      renderAttendance();
-      showToast("ล้างข้อมูลรอบนี้แล้ว");
+    function switchTab(name, index, btn) {
+      if (!hasValidSession()) {
+        syncAuthView(false);
+        return;
+      }
+      refreshSessionExp();
+      pulseHaptic();
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-slider").style.transform = `translateX(${index * 100}%)`;
+      ["attendance", "tasks", "summary"].forEach(id => {
+        document.getElementById("tab-" + id).classList.add("hidden");
+      });
+      const targetTab = document.getElementById("tab-" + name);
+      targetTab.classList.remove("hidden");
+      targetTab.classList.remove("unfolding-in");
+      void targetTab.offsetWidth;
+      targetTab.classList.add("unfolding-in");
+      if (name === "tasks") {
+        renderSubjectSelects();
+        renderTaskSelect();
+      }
+      if (name === "summary") {
+        renderSubjectSelects();
+        renderSummary();
+      }
     }
 
     function renderAttendance() {
-      const key = sessionKey();
-      const locked = !!lockedSessions[key];
-      document.getElementById("btn-lock").textContent = locked ? "ปลดล็อกรอบ" : "ล็อกรอบ";
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      const searchVal = (document.getElementById("att-search").value || "").trim().toLowerCase();
+      const filterVal = document.getElementById("att-filter").value;
+      const saved = attendanceData[getSessionKey(subject, date)] || {};
+      const validStatuses = ["present", "late", "leave", "absent"];
+      currentDayStatus = {};
 
-      const day = attendanceData[key] || {};
-      let p = 0, l = 0, lv = 0, ab = 0;
-      STUDENTS.forEach((_, i) => {
-        if (day[i] === "present") p++;
-        else if (day[i] === "late") l++;
-        else if (day[i] === "leave") lv++;
-        else if (day[i] === "absent") ab++;
+      STUDENTS.forEach((_, idx) => {
+        const st = saved[idx];
+        currentDayStatus[idx] = validStatuses.includes(st) ? st : "present";
       });
 
-      document.getElementById("att-kpis").innerHTML = `
-        <div class="kpi-card"><div class="num">${p}</div><div class="lbl">มา</div></div>
-        <div class="kpi-card"><div class="num">${l}</div><div class="lbl">สาย</div></div>
-        <div class="kpi-card"><div class="num">${lv}</div><div class="lbl">ลา</div></div>
-        <div class="kpi-card"><div class="num">${ab}</div><div class="lbl">ขาด</div></div>
-      `;
+      const container = document.getElementById("attendance-list");
+      container.innerHTML = "";
 
-      const q = document.getElementById("att-search").value.trim().toLowerCase();
-      const rows = STUDENTS.map((name, idx) => ({ name, idx }))
-        .filter(item => !q || item.name.toLowerCase().includes(q));
+      let shownCount = 0;
+      STUDENTS.forEach((name, idx) => {
+        const st = currentDayStatus[idx];
+        const matchSearch = !searchVal || name.toLowerCase().includes(searchVal);
+        const matchFilter = filterVal === "all" || st === filterVal;
+        if (!matchSearch || !matchFilter) return;
 
-      const labels = [
-        ["present", "มา"],
-        ["late", "สาย"],
-        ["leave", "ลา"],
-        ["absent", "ขาด"]
-      ];
-
-      document.getElementById("att-list").innerHTML = rows.map(({ name, idx }) => {
-        const cur = day[idx] || "";
-        return `
-          <div class="student-row">
-            <div class="student-name">${escapeHtml(name)}</div>
-            <div class="status-group">
-              ${labels.map(([st, txt]) => `
-                <button class="st-btn ${cur === st ? `active-${st}` : ""}" ${locked ? "disabled" : ""} onclick="setAttendance(${idx}, '${st}')">${txt}</button>
-              `).join("")}
-            </div>
+        shownCount++;
+        const row = document.createElement("div");
+        row.className = "student-box";
+        row.dataset.studentIndex = idx;
+        row.innerHTML = `
+          <div class="student-name">${escapeHtml(name)}</div>
+          <div class="status-group">
+            ${["present:มา", "late:สาย", "leave:ลา", "absent:ขาด"].map(item => {
+              const [key, label] = item.split(":");
+              return `<button type="button" class="status-btn ripple-host ${st === key ? "active" : ""}" data-status="${key}" onclick="setStatus(${idx}, '${key}', this)">${label}</button>`;
+            }).join("")}
           </div>
         `;
-      }).join("");
+        container.appendChild(row);
+      });
+
+      if (shownCount === 0) {
+        container.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบรายชื่อที่ตรงกับเงื่อนไข</div>";
+      }
+      updateAttendanceStats();
+      updateLockUI();
     }
 
-    function syncTaskSelector() {
-      const subj = document.getElementById("task-subject").value;
-      const list = tasksBySubject[subj] || [];
+    function setStatus(idx, status, btnEl) {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) {
+        showToast("รอบนี้ถูกล็อกอยู่ กดปลดล็อกก่อนแก้ไข");
+        return;
+      }
+      pulseHaptic();
+      currentDayStatus[idx] = status;
+      const row = btnEl ? btnEl.closest(".student-box") : document.querySelector(`.student-box[data-student-index="${idx}"]`);
+      if (row) {
+        row.querySelectorAll(".status-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.status === status);
+        });
+        row.classList.remove("pulse-present", "pulse-late", "pulse-leave", "pulse-absent");
+        void row.offsetWidth;
+        row.classList.add("pulse-" + status);
+      }
+      bumpStatBox(status);
+      updateAttendanceStats();
+    }
+
+    function markAllPresent() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return;
+      pulseHaptic();
+      STUDENTS.forEach((_, idx) => {
+        currentDayStatus[idx] = "present";
+      });
+      renderAttendance();
+      showToast("ตั้งค่าเป็น 'มา' ทั้งหมดแล้ว");
+    }
+
+    function clearCurrentDaySubject() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return;
+      pulseHaptic();
+      delete attendanceData[getSessionKey(subject, date)];
+      safeSaveJSON("cls_att_by_subj_18", attendanceData);
+      renderAttendance();
+      showToast("ล้างข้อมูลวิชา " + subject + " (" + date + ") แล้ว");
+    }
+
+    function saveAttendance() {
+      const subject = document.getElementById("att-subject").value;
+      const date = document.getElementById("att-date").value;
+      if (isSessionLocked(subject, date)) return;
+      if (!date) {
+        showToast("กรุณาเลือกวันที่ก่อนบันทึก");
+        return;
+      }
+      pulseHaptic();
+      refreshSessionExp();
+      attendanceData[getSessionKey(subject, date)] = { ...currentDayStatus };
+      safeSaveJSON("cls_att_by_subj_18", attendanceData);
+      showToast("บันทึกวิชา " + subject + " (" + date + ") แล้ว");
+    }
+
+    function renderTaskSelect() {
+      const subject = document.getElementById("task-subject").value;
+      const list = getTasksForSubject(subject);
       const sel = document.getElementById("task-select");
-      if (!list.length) {
-        sel.innerHTML = `<option value="">ยังไม่มีหัวข้องาน</option>`;
+      if (list.length === 0) {
+        sel.innerHTML = `<option value="">ยังไม่มีงานในวิชา${escapeHtml(subject)}</option>`;
       } else {
         sel.innerHTML = list.map((t, i) => `<option value="${i}">${escapeHtml(t.title)}</option>`).join("");
       }
-      renderTasks();
+      renderTaskList();
     }
 
-    function addTaskPrompt() {
-      const subj = document.getElementById("task-subject").value;
-      const title = prompt(`เพิ่มหัวข้องานใหม่ในวิชา ${subj}:`);
-      if (!title || !title.trim()) return;
-      if (!tasksBySubject[subj]) tasksBySubject[subj] = [];
-      tasksBySubject[subj].push({ title: title.trim(), done: [] });
-      safeSaveJSON(KEYS.tasks, tasksBySubject);
-      syncTaskSelector();
-      document.getElementById("task-select").value = String(tasksBySubject[subj].length - 1);
-      renderTasks();
-      showToast("เพิ่มหัวข้องานแล้ว");
+    function addTask() {
+      const subject = document.getElementById("task-subject").value;
+      const input = document.getElementById("new-task-input");
+      const title = input.value.trim();
+      if (!title || !subject) return;
+      pulseHaptic();
+      const list = getTasksForSubject(subject);
+      list.push({ id: Date.now(), title, done: [] });
+      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      input.value = "";
+      renderTaskSelect();
+      document.getElementById("task-select").value = list.length - 1;
+      renderTaskList();
+      showToast("เพิ่มงานในวิชา " + subject + " แล้ว");
     }
 
-    function toggleTaskDone(idx) {
-      const subj = document.getElementById("task-subject").value;
-      const tIdx = Number(document.getElementById("task-select").value);
-      const task = (tasksBySubject[subj] || [])[tIdx];
-      if (!task) return;
-      task.done = Array.isArray(task.done) ? task.done : [];
-      const pos = task.done.indexOf(idx);
-      if (pos >= 0) task.done.splice(pos, 1);
-      else task.done.push(idx);
-      safeSaveJSON(KEYS.tasks, tasksBySubject);
-      renderTasks();
-    }
-
-    function renderTasks() {
-      const subj = document.getElementById("task-subject").value;
-      const tIdx = Number(document.getElementById("task-select").value);
-      const task = (tasksBySubject[subj] || [])[tIdx];
-      const filter = document.getElementById("task-filter").value;
-
+    function renderTaskList() {
+      const subject = document.getElementById("task-subject").value;
+      const list = getTasksForSubject(subject);
+      const taskIdx = Number(document.getElementById("task-select").value);
+      const taskFilter = document.getElementById("task-filter").value;
+      const task = list[taskIdx];
+      const container = document.getElementById("task-student-list");
       if (!task) {
-        document.getElementById("task-list").innerHTML = `<p style="color:var(--muted)">กด "+ เพิ่มหัวข้องาน" เพื่อเริ่มติดตามงาน</p>`;
+        container.innerHTML = `<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ยังไม่มีหัวข้องานในวิชา ${escapeHtml(subject)}</div>`;
         return;
       }
-
-      const doneSet = new Set(task.done || []);
-      const rows = STUDENTS.map((name, idx) => ({ name, idx, isDone: doneSet.has(idx) }))
-        .filter(r => filter === "all" || (filter === "done" && r.isDone) || (filter === "pending" && !r.isDone));
-
-      document.getElementById("task-list").innerHTML = rows.map(r => `
-        <div class="student-row">
-          <div class="student-name">${escapeHtml(r.name)}</div>
-          <button class="st-btn ${r.isDone ? "task-done" : "task-pending"}" onclick="toggleTaskDone(${r.idx})">
-            ${r.isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}
+      container.innerHTML = "";
+      let shown = 0;
+      const doneArr = Array.isArray(task.done) ? task.done : [];
+      STUDENTS.forEach((name, sIdx) => {
+        const isDone = doneArr.includes(sIdx);
+        if (taskFilter === "done" && !isDone) return;
+        if (taskFilter === "pending" && isDone) return;
+        shown++;
+        const row = document.createElement("div");
+        row.className = "student-box";
+        row.innerHTML = `
+          <div class="student-name">${escapeHtml(name)}</div>
+          <button type="button" class="task-check ripple-host ${isDone ? "done" : "pending"}" data-sidx="${sIdx}">
+            ${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}
           </button>
-        </div>
-      `).join("");
+        `;
+        row.querySelector(".task-check").addEventListener("click", () => toggleTask(subject, taskIdx, sIdx));
+        container.appendChild(row);
+      });
+      if (shown === 0) {
+        container.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่มีรายชื่อในสถานะนี้</div>";
+      }
     }
 
-    function computeStudentStats(subjFilter) {
-      const keys = Object.keys(attendanceData).filter(k => subjFilter === "__ALL__" || k.startsWith(subjFilter + "::"));
-      const tasks = subjFilter === "__ALL__"
-        ? Object.values(tasksBySubject).flat()
-        : (tasksBySubject[subjFilter] || []);
+    function toggleTask(subject, taskIdx, sIdx) {
+      pulseHaptic();
+      const task = getTasksForSubject(subject)[taskIdx];
+      if (!task) return;
+      if (!Array.isArray(task.done)) task.done = [];
+      const pos = task.done.indexOf(sIdx);
+      if (pos === -1) task.done.push(sIdx);
+      else task.done.splice(pos, 1);
+      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      renderTaskList();
+    }
 
+    function computeStudentStats(matchingKeys, matchingTasks) {
       return STUDENTS.map((name, idx) => {
         let p = 0, l = 0, lv = 0, ab = 0;
+        matchingKeys.forEach(key => {
+          const day = attendanceData[key] || {};
+          if (day[idx] === "present") p++;
+          else if (day[idx] === "late") l++;
+          else if (day[idx] === "leave") lv++;
+          else if (day[idx] === "absent") ab++;
+        });
+        const totalSessions = p + l + lv + ab;
+        const rate = totalSessions > 0 ? Math.round(((p + l) / totalSessions) * 100) : 100;
+        const pendingTasks = matchingTasks.filter(t => !(Array.isArray(t.done) && t.done.includes(idx))).length;
+        const absentOrLeave = ab + lv;
+        return { idx, name, p, l, lv, ab, totalSessions, rate, pendingTasks, absentOrLeave };
+      });
+    }
+
+    function renderSummary() {
+      const filterVal = document.getElementById("summary-subject-filter").value;
+      const targetSubj = filterVal && filterVal.startsWith("SUBJ::") ? filterVal.replace("SUBJ::", "") : null;
+      const focusFilter = document.getElementById("summary-focus-filter").value;
+      const sortMode = document.getElementById("summary-sort").value;
+      const searchVal = (document.getElementById("summary-search").value || "").trim().toLowerCase();
+
+      const matchingKeys = Object.keys(attendanceData).filter(k => {
+        if (!targetSubj) return true;
+        return k.startsWith(targetSubj + "::");
+      });
+      const matchingTasks = getMatchingTasks(targetSubj);
+
+      document.getElementById("summary-sessions-badge").textContent =
+        (targetSubj ? `วิชา ${targetSubj} • ` : "ทุกรายวิชา • ") +
+        "บันทึกแล้ว " + matchingKeys.length + " คาบ/รอบ";
+
+      const allStats = computeStudentStats(matchingKeys, matchingTasks);
+
+      const sumP = allStats.reduce((a, b) => a + b.p, 0);
+      const sumL = allStats.reduce((a, b) => a + b.l, 0);
+      const sumLv = allStats.reduce((a, b) => a + b.lv, 0);
+      const sumAb = allStats.reduce((a, b) => a + b.ab, 0);
+      const sumSessions = sumP + sumL + sumLv + sumAb;
+      const avgRate = sumSessions > 0 ? Math.round(((sumP + sumL) / sumSessions) * 100) : 100;
+      const sumPending = allStats.reduce((a, b) => a + b.pendingTasks, 0);
+
+      document.getElementById("kpi-rate").textContent = avgRate + "%";
+      document.getElementById("kpi-present-total").textContent = `มา/สายรวม ${sumP + sumL} ครั้ง`;
+      document.getElementById("kpi-absence-total").textContent = (sumAb + sumLv) + "";
+      document.getElementById("kpi-pending-total").textContent = sumPending + "";
+      document.getElementById("kpi-task-count").textContent = `จาก ${matchingTasks.length} หัวข้องาน`;
+      document.getElementById("kpi-student-total").textContent = STUDENTS.length + " คน";
+
+      let filtered = allStats.filter(s => {
+        if (searchVal && !s.name.toLowerCase().includes(searchVal)) return false;
+        if (focusFilter === "pending_only" && s.pendingTasks === 0) return false;
+        if (focusFilter === "absent_only" && s.absentOrLeave === 0) return false;
+        return true;
+      });
+
+      if (sortMode === "rate_asc") {
+        filtered.sort((a, b) => a.rate - b.rate || b.pendingTasks - a.pendingTasks);
+      } else if (sortMode === "pending_desc") {
+        filtered.sort((a, b) => b.pendingTasks - a.pendingTasks || a.rate - b.rate);
+      } else {
+        filtered.sort((a, b) => a.idx - b.idx);
+      }
+
+      const listEl = document.getElementById("summary-card-list");
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบข้อมูลนักเรียนที่ตรงกับตัวกรอง</div>";
+      } else {
+        filtered.forEach(s => {
+          const pillClass = s.rate >= 85 ? "" : s.rate >= 70 ? "warn" : "alert";
+          const card = document.createElement("div");
+          card.className = "summary-student-card";
+          card.onclick = () => openStudentModal(s.idx);
+          card.innerHTML = `
+            <div class="summary-top-row">
+              <div class="summary-name">${escapeHtml(s.name)}</div>
+              <span class="rate-pill ${pillClass}">เข้าเรียน ${s.rate}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${s.rate}%;"></div>
+            </div>
+            <div class="summary-metrics-row">
+              <div class="metric-cell"><span>มา</span><strong style="color:#6ee7b7;">${s.p}</strong></div>
+              <div class="metric-cell"><span>สาย</span><strong style="color:#fde68a;">${s.l}</strong></div>
+              <div class="metric-cell"><span>ลา</span><strong style="color:#7dd3fc;">${s.lv}</strong></div>
+              <div class="metric-cell"><span>ขาด</span><strong style="color:#fca5a5;">${s.ab}</strong></div>
+              <div class="metric-cell"><span>ค้างงาน</span><strong style="color:${s.pendingTasks > 0 ? '#fca5a5' : '#6ee7b7'};">${s.pendingTasks}</strong></div>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      const headerLabel = targetSubj ? `วิชา ${targetSubj}` : "ทุกรายวิชา";
+      const lines = [
+        `📊 สรุปผลห้องเรียน (18 คน) — ${headerLabel}`,
+        `อัตราเข้าเรียนเฉลี่ย: ${avgRate}% | ขาด/ลารวม: ${sumAb + sumLv} | งานค้างรวม: ${sumPending}`,
+        "----------------------------------------"
+      ];
+      allStats.forEach(s => {
+        lines.push(`${s.name} | เข้าเรียน ${s.rate}% (มา ${s.p} สาย ${s.l} ลา ${s.lv} ขาด ${s.ab}) | ค้างงาน ${s.pendingTasks}`);
+      });
+      lastSummaryReportText = lines.join("\n");
+    }
+
+    function openStudentModal(studentIdx) {
+      pulseHaptic();
+      const name = STUDENTS[studentIdx];
+      document.getElementById("modal-student-name").textContent = name;
+
+      const subjBreakdownHtml = subjectsData.map(subj => {
+        const keys = Object.keys(attendanceData).filter(k => k.startsWith(subj + "::"));
+        let p = 0, l = 0, lv = 0, ab = 0;
         keys.forEach(k => {
-          const st = (attendanceData[k] || {})[idx];
+          const st = (attendanceData[k] || {})[studentIdx];
           if (st === "present") p++;
           else if (st === "late") l++;
           else if (st === "leave") lv++;
           else if (st === "absent") ab++;
         });
-        const total = p + l + lv + ab;
-        const rate = total > 0 ? Math.round(((p + l) / total) * 100) : 100;
-        const pending = tasks.filter(t => !(Array.isArray(t.done) && t.done.includes(idx))).length;
-        return { idx, name, p, l, lv, ab, total, rate, pending, al: ab + lv };
-      });
-    }
-
-    function renderSummary() {
-      const subj = document.getElementById("sum-subject").value;
-      const filter = document.getElementById("sum-filter").value;
-      let stats = computeStudentStats(subj);
-
-      const avgRate = Math.round(stats.reduce((a, b) => a + b.rate, 0) / stats.length);
-      const sumAL = stats.reduce((a, b) => a + b.al, 0);
-      const sumPending = stats.reduce((a, b) => a + b.pending, 0);
-
-      document.getElementById("sum-kpis").innerHTML = `
-        <div class="kpi-card"><div class="num">${avgRate}%</div><div class="lbl">อัตราเข้าเรียนเฉลี่ย</div></div>
-        <div class="kpi-card"><div class="num">${sumAL}</div><div class="lbl">ขาด/ลาสะสม</div></div>
-        <div class="kpi-card"><div class="num">${sumPending}</div><div class="lbl">งานค้างรวม</div></div>
-      `;
-
-      if (filter === "pending") stats = stats.filter(s => s.pending > 0);
-      if (filter === "absent") stats = stats.filter(s => s.al > 0);
-
-      document.getElementById("sum-grid").innerHTML = stats.map(s => `
-        <div class="summary-card" onclick="openStudentModal(${s.idx})">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <strong>${escapeHtml(s.name)}</strong>
-            <span>${s.rate}%</span>
+        const subjTasks = getTasksForSubject(subj);
+        const subjPending = subjTasks.filter(t => !(Array.isArray(t.done) && t.done.includes(studentIdx))).length;
+        return `
+          <div class="detail-list-item">
+            <span><strong>${escapeHtml(subj)}</strong> (${keys.length} คาบ · ค้าง ${subjPending})</span>
+            <span style="color:var(--muted);">มา ${p} · สาย ${l} · ลา ${lv} · ขาด ${ab}</span>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${s.rate}%"></div></div>
-          <div style="font-size:0.78rem;color:var(--muted)">
-            มา ${s.p} • สาย ${s.l} • ลา ${s.lv} • ขาด ${s.ab} • ค้าง ${s.pending}
+        `;
+      }).join("");
+
+      const allTasks = getMatchingTasks(null);
+      const tasksBreakdownHtml = allTasks.map(t => {
+        const isDone = Array.isArray(t.done) && t.done.includes(studentIdx);
+        return `
+          <div class="detail-list-item">
+            <span><strong>[${escapeHtml(t.subject)}]</strong> ${escapeHtml(t.title)}</span>
+            <span style="font-weight:700; color:${isDone ? '#6ee7b7' : '#fca5a5'};">${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}</span>
           </div>
-        </div>
-      `).join("");
-    }
+        `;
+      }).join("");
 
-    function openStudentModal(idx) {
-      const subj = document.getElementById("sum-subject").value;
-      const st = computeStudentStats(subj).find(x => x.idx === idx);
-      if (!st) return;
-      document.getElementById("modal-box").innerHTML = `
-        <h3 style="margin-top:0">${escapeHtml(st.name)}</h3>
-        <p style="color:var(--muted);font-size:0.86rem">อัตราเข้าเรียน: ${st.rate}% (มา ${st.p}, สาย ${st.l}, ลา ${st.lv}, ขาด ${st.ab})</p>
-        <p style="font-size:0.9rem">งานค้างทั้งหมด: <strong>${st.pending}</strong> ชิ้น</p>
-        <button class="btn-cyan-glass" onclick="closeModalDirect()">ปิดหน้าต่าง</button>
+      document.getElementById("modal-student-body").innerHTML = `
+        <div class="detail-section-title">สรุปการเข้าเรียนและงานค้างแยกตามรายวิชา</div>
+        ${subjBreakdownHtml}
+        <div class="detail-section-title">สถานะการส่งงานทั้งหมด (${allTasks.length} งาน)</div>
+        ${tasksBreakdownHtml || "<div style='color:var(--muted); font-size:0.8rem;'>ยังไม่มีหัวข้องาน</div>"}
       `;
-      document.getElementById("modal-backdrop").classList.remove("hidden");
+
+      document.getElementById("student-detail-modal").classList.remove("hidden");
     }
 
-    function openPasswordModal() {
-      document.getElementById("modal-box").innerHTML = `
-        <h3 style="margin-top:0">เปลี่ยนรหัสผ่านผู้ดูแล</h3>
-        <div class="field">
-          <label for="new-pass">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label>
-          <input type="password" id="new-pass" minlength="4" />
-        </div>
-        <button class="btn-cyan-glass" onclick="saveNewPassword()">บันทึกรหัสผ่าน</button>
-        <button class="btn-ghost" style="width:100%;margin-top:8px" onclick="closeModalDirect()">ยกเลิก</button>
-      `;
-      document.getElementById("modal-backdrop").classList.remove("hidden");
+    function closeStudentModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("student-detail-modal").classList.add("hidden");
     }
 
-    async function saveNewPassword() {
-      const val = document.getElementById("new-pass").value;
-      if (!val || val.length < 4) return showToast("กรอกอย่างน้อย 4 ตัวอักษร");
-      const h = await sha256Hex(val);
-      localStorage.setItem(KEYS.passHash, h);
-      closeModalDirect();
-      showToast("อัปเดตรหัสผ่านแล้ว");
-    }
-
-    function closeModal(e) {
-      if (e.target.id === "modal-backdrop") closeModalDirect();
-    }
-
-    function closeModalDirect() {
-      document.getElementById("modal-backdrop").classList.add("hidden");
-    }
-
-    async function copyReport() {
-      const subj = document.getElementById("sum-subject").value;
-      const stats = computeStudentStats(subj);
-      const lines = [
-        `สรุปผล ClassPulse (${subj === "__ALL__" ? "ทุกรายวิชา" : subj})`,
-        ...stats.map(s => `${s.name} — เข้าเรียน ${s.rate}% | ขาด/ลา ${s.al} | งานค้าง ${s.pending}`)
-      ];
-      try {
-        await navigator.clipboard.writeText(lines.join("\n"));
-        showToast("คัดลอกรายงานแล้ว");
-      } catch {
-        showToast("ไม่สามารถคัดลอกอัตโนมัติได้");
+    function copySummaryReport() {
+      pulseHaptic();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummaryReportText)
+          .then(() => showToast("คัดลอกรายงานสรุปแล้ว"))
+          .catch(() => fallbackCopy(lastSummaryReportText));
+      } else {
+        fallbackCopy(lastSummaryReportText);
       }
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      document.getElementById("tab-att").classList.toggle("hidden", tab !== "att");
-      document.getElementById("tab-task").classList.toggle("hidden", tab !== "task");
-      document.getElementById("tab-sum").classList.toggle("hidden", tab !== "sum");
-      if (tab === "att") renderAttendance();
-      if (tab === "task") renderTasks();
-      if (tab === "sum") renderSummary();
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("คัดลอกรายงานสรุปแล้ว");
     }
 
-    function enterApp() {
-      document.getElementById("login-screen").classList.add("hidden");
-      document.getElementById("app-screen").classList.remove("hidden");
-      initData();
-      renderAttendance();
-    }
-
-    (async function boot() {
-      await ensureDefaultPasswordHash();
-      updateLockoutUI();
-      if (hasValidSession()) {
-        enterApp();
-      }
-    })();
+    ensureDefaultPasswordHash().then(() => {
+      syncAuthView(false);
+    });
   </script>
 </body>
 </html>
+
