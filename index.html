@@ -463,6 +463,21 @@
     }
     .class-meta-strip strong { color: #e0f2fe; }
 
+    .roster-warning-banner {
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .lock-pill {
       font-size: 0.74rem;
       font-weight: 700;
@@ -841,6 +856,11 @@
     </header>
 
     <div class="container">
+      <div id="roster-warning-banner" class="roster-warning-banner hidden">
+        <span>กำลังใช้เดโม ม.4/1 (18 คน) เนื่องจากยังไม่พบไฟล์รายชื่อ 16 ห้องในโฟลเดอร์เดียวกับ index.html</span>
+        <button type="button" class="btn btn-outline ripple-host" onclick="openBackupModal()">นำเข้า/เช็กไฟล์</button>
+      </div>
+
       <div class="tabs glass-card">
         <div id="tab-slider" class="tab-slider"></div>
         <button type="button" class="tab-btn ripple-host active" onclick="switchTab('attendance', 0, this)">1. เช็กชื่อ</button>
@@ -981,7 +1001,14 @@
       <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">
         ข้อมูลทั้งหมดเก็บอยู่ในเบราว์เซอร์เครื่องนี้ แยกตามห้องและคีย์กันรหัส 02252 ซ้ำทับกัน (ม.2/1 กับ ม.2/2)
       </p>
-      <div class="detail-section-title">ทดลองเร็ว</div>
+      <div class="detail-section-title">รายชื่อ 16 ห้อง (นำเข้าไฟล์ตรงถ้ายังไม่ได้อัปโหลดคู่กัน)</div>
+      <div class="backup-action-grid">
+        <button type="button" class="btn btn-outline ripple-host" onclick="document.getElementById('import-roster-input').click()">นำเข้ารายชื่อ (.json/.js)</button>
+        <button type="button" class="btn btn-outline ripple-host" onclick="retryLoadRoster()">โหลดไฟล์จากเซิร์ฟเวอร์</button>
+      </div>
+      <input type="file" id="import-roster-input" accept=".json,.js,application/json,text/javascript" style="display:none;" onchange="importRosterFile(event)" />
+
+      <div class="detail-section-title" style="margin-top:14px;">ทดลองเร็ว</div>
       <div class="backup-action-grid">
         <button type="button" class="btn btn-outline ripple-host" onclick="loadM4DemoData()">โหลดเดโม ม.4/1</button>
         <button type="button" class="btn btn-danger-soft ripple-host" onclick="resetWorkspaceData()">ล้างข้อมูลเริ่มใหม่</button>
@@ -1049,6 +1076,7 @@
     const PASS_RECORD_KEY = "cls_pass_pbkdf2_v1";
     const AUTH_SESSION_KEY = "cls_auth_session_v1";
     const LOCKOUT_KEY = "cls_auth_lockout_v1";
+    const ROSTER_CACHE_KEY = "cls_roster_cache_2569_t2_v1";
     const SESSION_TTL_MS = 60 * 60 * 1000;
     const BACKGROUND_LOCK_MS = 10 * 60 * 1000;
     const MAX_FAILED_ATTEMPTS = 5;
@@ -1181,14 +1209,13 @@
     let rosterMap = {};
     let classOrder = [];
     let currentClassId = "ม.4/1";
+    let rosterSource = "fallback";
 
     let subjectsData = safeLoadJSON("cls_subjects_2569", DEFAULT_SUBJECTS);
     if (!Array.isArray(subjectsData) || subjectsData.length === 0) subjectsData = [...DEFAULT_SUBJECTS];
 
-    // โครงสร้าง: attendanceData[classId]["วิชา::YYYY-MM-DD"][studentKey] = "present"
     let attendanceData = safeLoadJSON("cls_att_2569_v1", {});
     let lockedSessions = safeLoadJSON("cls_locks_2569_v1", {});
-    // โครงสร้าง: tasksBySubject[classId][subject] = [{ id, title, done: [studentKey, ...] }]
     let tasksBySubject = safeLoadJSON("cls_tasks_2569_v1", {});
 
     let currentDayStatus = {};
@@ -1201,9 +1228,9 @@
 
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
 
-    function hydrateRosterMap(rawClasses) {
+    function hydrateRosterMap(rawClasses, sourceLabel = "fallback") {
       const nextMap = {};
-      for (const cls of rawClasses) {
+      for (const cls of (rawClasses || [])) {
         const id = normalizeClassId(cls.id || cls.label || cls.sheet);
         if (!id) continue;
         const students = (cls.students || []).map((st, idx) => ({
@@ -1221,6 +1248,12 @@
           students
         };
       }
+      if (Object.keys(nextMap).length <= 1) {
+        const cached = safeLoadJSON(ROSTER_CACHE_KEY, null);
+        if (Array.isArray(cached) && cached.length > 1) {
+          return hydrateRosterMap(cached, "cache");
+        }
+      }
       if (!Object.keys(nextMap).length) {
         nextMap["ม.4/1"] = {
           id: "ม.4/1",
@@ -1229,28 +1262,100 @@
           advisors: "นางสาวนูรชัยลาณีย์ บินสาและ นางสาวจิดรานุช สายเสมา",
           students: FALLBACK_M4_1_STUDENTS.map((st, idx) => ({ ...st, key: buildStudentKey("ม.4/1", st, idx) }))
         };
+        rosterSource = "fallback";
+      } else {
+        rosterSource = sourceLabel;
       }
       rosterMap = nextMap;
       classOrder = Object.keys(rosterMap).sort(compareClassId);
       if (!rosterMap[currentClassId]) currentClassId = classOrder[0];
+      updateRosterWarningUI();
     }
 
-    async function loadRoster() {
+    function updateRosterWarningUI() {
+      const banner = document.getElementById("roster-warning-banner");
+      if (!banner) return;
+      banner.classList.toggle("hidden", classOrder.length > 1);
+    }
+
+    async function loadRoster(forceToast = false) {
       let rawClasses = [];
+      let sourceLabel = "fallback";
+
       try {
         const res = await fetch("./classpulse_classes_2569_t2.json", { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
-          rawClasses = Array.isArray(json.classes) ? json.classes : [];
+          if (Array.isArray(json.classes) && json.classes.length) {
+            rawClasses = json.classes;
+            sourceLabel = "json";
+            safeSaveJSON(ROSTER_CACHE_KEY, rawClasses);
+          }
         }
       } catch {}
 
       if (!rawClasses.length && window.CLASS_ROSTER_2569_T2) {
-        rawClasses = Object.values(window.CLASS_ROSTER_2569_T2);
+        const seedClasses = Object.values(window.CLASS_ROSTER_2569_T2);
+        if (seedClasses.length) {
+          rawClasses = seedClasses;
+          sourceLabel = "seed";
+          safeSaveJSON(ROSTER_CACHE_KEY, rawClasses);
+        }
       }
-      hydrateRosterMap(rawClasses);
+
+      hydrateRosterMap(rawClasses, sourceLabel);
       renderClassSelects();
       renderClassMeta();
+      if (forceToast) {
+        showToast(classOrder.length > 1 ? `โหลดรายชื่อ ${classOrder.length} ห้องสำเร็จ` : "ยังไม่พบไฟล์ 16 ห้อง (ใช้เดโม ม.4/1)");
+      }
+    }
+
+    function retryLoadRoster() {
+      pulseHaptic();
+      loadRoster(true);
+      openBackupModal();
+    }
+
+    function extractClassesFromRosterPayload(rawText) {
+      const trimmed = String(rawText || "").trim();
+      if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed.classes)) return parsed.classes;
+        if (parsed && typeof parsed === "object") return Object.values(parsed);
+      }
+      const match = trimmed.match(/window\.CLASS_ROSTER_2569_T2\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+      if (match) {
+        const parsed = JSON.parse(match[1]);
+        return Object.values(parsed || {});
+      }
+      throw new Error("Unsupported roster format");
+    }
+
+    function importRosterFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const classes = extractClassesFromRosterPayload(String(reader.result || ""));
+          if (!Array.isArray(classes) || !classes.length) throw new Error("Empty roster");
+          safeSaveJSON(ROSTER_CACHE_KEY, classes);
+          hydrateRosterMap(classes, "imported");
+          renderClassSelects();
+          renderClassMeta();
+          renderAttendance();
+          renderTaskSelect();
+          renderSummary();
+          document.getElementById("backup-status-text").textContent = `นำเข้ารายชื่อ ${classOrder.length} ห้องจาก ${file.name} แล้ว`;
+          showToast(`นำเข้ารายชื่อ ${classOrder.length} ห้องสำเร็จ`);
+        } catch {
+          showToast("ไฟล์รายชื่อไม่ถูกต้อง");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file, "utf-8");
     }
 
     function getCurrentClass() {
@@ -1544,6 +1649,7 @@
         }
         document.getElementById("active-user-label").textContent = `ผู้ดูแล: ${AUTH_USER} • 2569 เทอม 2 (ปรับ 3) • ${classOrder.length} ห้อง`;
         document.getElementById("tab-slider").style.transform = "translateX(0%)";
+        updateRosterWarningUI();
         renderClassSelects();
         renderClassMeta();
         renderSubjectSelects();
@@ -1997,7 +2103,7 @@
     function openBackupModal() {
       pulseHaptic(); refreshSessionExp();
       const sessions = Object.values(attendanceData).reduce((acc, m) => acc + Object.keys(m || {}).length, 0);
-      document.getElementById("backup-status-text").textContent = `${classOrder.length} ห้อง • ${subjectsData.length} วิชา • ${sessions} รอบเช็กชื่อ`;
+      document.getElementById("backup-status-text").textContent = `แหล่งรายชื่อ: ${rosterSource} • ${classOrder.length} ห้อง • ${subjectsData.length} วิชา • ${sessions} รอบเช็กชื่อ`;
       document.getElementById("backup-modal").classList.remove("hidden");
     }
 
