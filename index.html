@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClassPulse — ระบบเช็กชื่อและติดตามงานในห้องเรียน (18 คน)</title>
+  <title>ClassPulse — ระบบเช็กชื่อและติดตามงานในห้องเรียน (16 ห้อง • 501 คน)</title>
   <style>
     :root {
       --primary: #0ea5e9;
@@ -123,7 +123,6 @@
         inset 0 1px 0 var(--glass-shine);
     }
 
-    /* ========== GLASSY V3 LOGIN STAGE ========== */
     .login-stage {
       position: relative;
       z-index: 1;
@@ -375,7 +374,6 @@
     }
     .spec-item strong { display: block; color: #7dd3fc; margin-bottom: 2px; }
 
-    /* ========== APP SHELL ========== */
     #app-screen { position: relative; z-index: 1; }
     #app-screen.spring-enter { animation: appSpringBounce 760ms cubic-bezier(0.28, 1.38, 0.52, 1) both; }
 
@@ -448,6 +446,22 @@
     .tab-btn.active { color: #ffffff; }
     .card { border-radius: 20px; padding: clamp(12px, 3vw, 18px); margin-bottom: 14px; }
     .subject-banner { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+
+    .class-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(4, 12, 28, 0.45);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .class-meta-strip strong { color: #e0f2fe; }
 
     .lock-pill {
       font-size: 0.74rem;
@@ -556,6 +570,7 @@
       box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .student-name { flex: 1; min-width: 0; font-size: 0.83rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .student-sub { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 400; }
 
     .status-group {
       display: inline-flex;
@@ -722,7 +737,7 @@
               <span class="brand-pulse-dot"></span>
             </div>
             <h1 id="auth-title">Welcome Back</h1>
-            <p id="auth-subtitle">ระบบเช็กชื่อ &amp; ติดตามงาน (18 คน)</p>
+            <p id="auth-subtitle">ระบบเช็กชื่อ &amp; ติดตามงาน (16 ห้อง • 501 คน)</p>
           </div>
           <button type="button" id="auth-mode-btn" class="v3-pill-btn ripple-host" onclick="toggleAuthMode()">ข้อมูลระบบ ↻</button>
         </div>
@@ -772,7 +787,7 @@
 
             <div class="v3-footer">
               PBKDF2-SHA256 + ล็อกกันเดารหัส + สำรอง/ส่งออกไฟล์ในเครื่อง<br />
-              เก็บข้อมูลบนเบราว์เซอร์ (localStorage) ไม่ต้องเชื่อมต่อชีตภายนอก
+              เก็บข้อมูลบนเบราว์เซอร์ (localStorage) พร้อมรายชื่อ 2569 เทอม 2 (ปรับ 3)
             </div>
           </form>
 
@@ -783,8 +798,8 @@
                 แฮชรหัสผ่านด้วย PBKDF2-SHA256 (100,000 iterations) ล็อกชั่วคราวเมื่อกรอกผิดซ้ำ 5 ครั้ง และตัดเซสชันอัตโนมัติเมื่อหมดเวลา
               </div>
               <div class="spec-item">
-                <strong>เช็กชื่อ &amp; ใบงานแยกตามรายวิชา</strong>
-                เพิ่ม แก้ไข และย้ายข้อมูลรายวิชาอัตโนมัติ มีปุ่มล็อกรอบเช็กชื่อกันแก้ไขเผลอ
+                <strong>แยกห้อง + วิชา + คีย์กันรหัสซ้ำ</strong>
+                รองรับ 16 ห้อง (501 คน) แยกคีย์ตามห้องและรหัสประจำตัว (เช่น ม.2/1#02252 กับ ม.2/2#02252)
               </div>
               <div class="spec-item">
                 <strong>สำรอง &amp; ส่งออกข้อมูลในเครื่อง</strong>
@@ -814,7 +829,7 @@
           </svg>
           <div>
             <h1>ClassPulse • ระบบเช็กชื่อ &amp; ติดตามงาน</h1>
-            <p id="active-user-label">สมาชิกห้องเรียน 18 คน • บันทึกในเครื่อง</p>
+            <p id="active-user-label">2569 เทอม 2 (ปรับ 3) • 16 ห้อง (501 คน)</p>
           </div>
         </div>
         <div class="header-actions">
@@ -835,11 +850,14 @@
 
       <div id="tab-attendance" class="card glass-card">
         <div class="subject-banner">
-          <select id="att-subject" onchange="renderAttendance()" style="flex:1; min-width:120px;"></select>
+          <select id="att-class" onchange="handleClassChange('att', this.value)" style="min-width:120px;"></select>
+          <select id="att-subject" onchange="renderAttendance()" style="flex:1; min-width:130px;"></select>
           <button type="button" class="btn btn-outline ripple-host" onclick="renameSubject('att')">แก้ไข</button>
           <input type="text" id="new-subject-input" placeholder="เพิ่มรายวิชาใหม่..." maxlength="40" style="flex:1; min-width:110px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addSubject()">+ วิชา</button>
         </div>
+
+        <div id="att-class-meta" class="class-meta-strip"></div>
 
         <div class="mini-stats">
           <div id="box-present" class="stat-box stat-present"><strong id="cnt-present">0</strong><span>มา</span></div>
@@ -859,7 +877,7 @@
         </div>
 
         <div class="search-row">
-          <input type="search" id="att-search" placeholder="ค้นหาเลขที่หรือชื่อ..." oninput="renderAttendance()" style="flex:1; min-width:150px;" />
+          <input type="search" id="att-search" placeholder="ค้นหาเลขที่ รหัส หรือชื่อ..." oninput="renderAttendance()" style="flex:1; min-width:150px;" />
           <select id="att-filter" onchange="renderAttendance()">
             <option value="all">ทุกสถานะ</option>
             <option value="present">เฉพาะ มา</option>
@@ -875,11 +893,13 @@
 
       <div id="tab-tasks" class="card glass-card hidden">
         <div class="subject-banner">
-          <select id="task-subject" onchange="renderTaskSelect()" style="flex:1; min-width:120px;"></select>
+          <select id="task-class" onchange="handleClassChange('task', this.value)" style="min-width:120px;"></select>
+          <select id="task-subject" onchange="renderTaskSelect()" style="flex:1; min-width:130px;"></select>
           <button type="button" class="btn btn-outline ripple-host" onclick="renameSubject('task')">แก้ไข</button>
           <input type="text" id="new-task-subject-input" placeholder="เพิ่มวิชาการบ้าน..." maxlength="40" style="flex:1; min-width:110px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addTaskSubject()">+ วิชา</button>
         </div>
+        <div id="task-class-meta" class="class-meta-strip"></div>
         <div class="controls-bar">
           <input type="text" id="new-task-input" placeholder="พิมพ์ชื่องานของวิชานี้..." maxlength="80" style="flex:1; min-width:160px;" />
           <button type="button" class="btn btn-outline ripple-host" onclick="addTask()">+ เพิ่มงาน</button>
@@ -921,16 +941,17 @@
             <span class="kpi-sub" id="kpi-task-count">จาก 0 หัวข้องาน</span>
           </div>
           <div class="kpi-tile">
-            <span class="kpi-label">นักเรียนทั้งหมด</span>
-            <strong class="kpi-val" id="kpi-student-total" style="color:#7dd3fc;">18 คน</strong>
+            <span class="kpi-label">นักเรียนในห้อง</span>
+            <strong class="kpi-val" id="kpi-student-total" style="color:#7dd3fc;">0 คน</strong>
             <span class="kpi-sub">จิ้มการ์ดเพื่อดูรายวิชา</span>
           </div>
         </div>
 
         <div class="search-row">
+          <select id="summary-class" onchange="handleClassChange('summary', this.value)" style="min-width:120px;"></select>
           <select id="summary-subject-filter" onchange="renderSummary()" style="flex:1; min-width:155px;"></select>
           <select id="summary-focus-filter" onchange="renderSummary()">
-            <option value="all">ทุกคน (18 คน)</option>
+            <option value="all">ทุกคนในห้อง</option>
             <option value="pending_only">เฉพาะคนค้างงาน</option>
             <option value="absent_only">เฉพาะคนมีขาด/ลา</option>
           </select>
@@ -958,9 +979,9 @@
         <button type="button" class="btn btn-outline ripple-host" onclick="closeBackupModal()">ปิด</button>
       </div>
       <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">
-        ข้อมูลทั้งหมดเก็บอยู่ในเบราว์เซอร์เครื่องนี้ แนะนำให้กดส่งออกไฟล์สำรอง (.json) เก็บไว้ในแอปไฟล์หรือ iCloud เป็นระยะ
+        ข้อมูลทั้งหมดเก็บอยู่ในเบราว์เซอร์เครื่องนี้ แยกตามห้องและคีย์กันรหัส 02252 ซ้ำทับกัน (ม.2/1 กับ ม.2/2)
       </p>
-      <div class="detail-section-title">ทดลองเร็ว (ไม่ต้องสร้างไฟล์เอง)</div>
+      <div class="detail-section-title">ทดลองเร็ว</div>
       <div class="backup-action-grid">
         <button type="button" class="btn btn-outline ripple-host" onclick="loadM4DemoData()">โหลดเดโม ม.4/1</button>
         <button type="button" class="btn btn-danger-soft ripple-host" onclick="resetWorkspaceData()">ล้างข้อมูลเริ่มใหม่</button>
@@ -972,7 +993,7 @@
       </div>
       <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
 
-      <div class="detail-section-title" style="margin-top:14px;">ดาวน์โหลดรายงาน Excel / Numbers (.csv)</div>
+      <div class="detail-section-title" style="margin-top:14px;">ดาวน์โหลดรายงานห้องปัจจุบัน (.csv)</div>
       <div class="backup-action-grid">
         <button type="button" class="btn btn-outline ripple-host" onclick="exportAttendanceCSV()">CSV เช็กชื่อ</button>
         <button type="button" class="btn btn-outline ripple-host" onclick="exportAssignmentsCSV()">CSV ติดตามงาน</button>
@@ -1021,6 +1042,7 @@
 
   <div id="toast" class="toast">บันทึกเรียบร้อยแล้ว</div>
 
+  <script src="./classpulse_seed.js"></script>
   <script>
     const AUTH_USER = "admin";
     const DEFAULT_PLAIN_PASS = "1234";
@@ -1033,13 +1055,32 @@
     const LOCKOUT_DURATION_MS = 30 * 1000;
     const PBKDF2_ITERATIONS = 100000;
 
-    const STUDENTS = [
-      "1. นายกฤติเดช เงินแก้ว", "2. นายฐิติภัทร คงทอง", "3. นายมุสลิม บินหามะ", "4. นายวรยุทธ ยาโม",
-      "5. นายสิรายุดดีน แมเร๊าะ", "6. นางสาวกัญญาณัฐ ชินกร", "7. นางสาวชุติกาญจน์ หนูรัตน์แก้ว", "8. นางสาวนัสริน มะยิ",
-      "9. นางสาวทิพย์เกสร ทองศรีรักษ์", "10. นางสาวนุรซูรีดา บินฮามิ", "11. นางสาวบัณฑิตา ดำนิล", "12. นางสาวปัญญธิดา ประณิธิ",
-      "13. นางสาวพิมพ์นิภา นามวิเศษ", "14. นางสาวภัคจิรา เตียวโล่", "15. นางสาวศรัญยา พงศาปาน", "16. นางสาวอรปรีญา บุญให้",
-      "17. นางสาวอูมัยระห์ หะยีสือนิ", "18. นางสาวพิมพ์นารา แสนป้อ"
+    const FALLBACK_M4_1_STUDENTS = [
+      { no: 1, studentId: "01728", fullName: "นายกฤติเดช เงินแก้ว", religion: "พุทธ" },
+      { no: 2, studentId: "01732", fullName: "นายฐิติภัทร คงทอง", religion: "พุทธ" },
+      { no: 3, studentId: "02219", fullName: "นายมุสลิม บินหามะ", religion: "อิสลาม" },
+      { no: 4, studentId: "02220", fullName: "นายวรยุทธ ยาโม", religion: "อิสลาม" },
+      { no: 5, studentId: "02222", fullName: "นายสิรายุดดีน แมเร๊าะ", religion: "อิสลาม" },
+      { no: 6, studentId: "01849", fullName: "นางสาวกัญญาณัฐ ชินกร", religion: "พุทธ" },
+      { no: 7, studentId: "01740", fullName: "นางสาวชุติกาญจน์ หนูรัตน์แก้ว", religion: "พุทธ" },
+      { no: 8, studentId: "01852", fullName: "นางสาวณัสริน มะยิ", religion: "พุทธ" },
+      { no: 9, studentId: "01742", fullName: "นางสาวทิพย์เกสร ทองศรีรักษ์", religion: "พุทธ" },
+      { no: 10, studentId: "02225", fullName: "นางสาวนุรซูรีดา บินฮามิ", religion: "อิสลาม" },
+      { no: 11, studentId: "01749", fullName: "นางสาวบัณฑิตา ดำนิล", religion: "พุทธ" },
+      { no: 12, studentId: "01962", fullName: "นางสาวปัญญธิดา ประณิธิ", religion: "พุทธ" },
+      { no: 13, studentId: "01750", fullName: "นางสาวพิมพ์นิภา นามวิเศษ", religion: "พุทธ" },
+      { no: 14, studentId: "01752", fullName: "นางสาวภัคจิรา เตียวโล่", religion: "พุทธ" },
+      { no: 15, studentId: "01754", fullName: "นางสาวศรัณยา พงศาปาน", religion: "พุทธ" },
+      { no: 16, studentId: "01961", fullName: "เด็กหญิงอรปรียา บุญให้", religion: "พุทธ" },
+      { no: 17, studentId: "01851", fullName: "นางสาวอูมัยระห์ หะยีสือนิ", religion: "อิสลาม" },
+      { no: 18, studentId: "02229", fullName: "นางสาวพิมพ์นารา แสนป้อ", religion: "พุทธ" }
     ];
+
+    const DEFAULT_SUBJECTS = ["คณิตศาสตร์", "วิทยาศาสตร์", "ภาษาอังกฤษ", "ภาษาไทย", "สังคมศึกษา"];
+    const DEFAULT_TASKS_BY_SUBJ = {
+      "คณิตศาสตร์": [{ id: 101, title: "แบบฝึกหัดบทที่ 1", done: [] }],
+      "วิทยาศาสตร์": [{ id: 201, title: "ใบงานสรุปเนื้อหาหน่วยที่ 1", done: [] }]
+    };
 
     const M4_DEMO_PAYLOAD = {
       subjectsData: [
@@ -1048,37 +1089,32 @@
         "ส31201-2 อิสลาม", "ว30202 ฟิสิกส์", "ส30232 หน้าที่", "ง31101 การงาน", "ว30263 ดาราศาสตร์",
         "ส30252 ป้องกันการทุจริต", "พ31102 สุขศึกษา"
       ],
-      attendanceData: {
-        "ว30106 วิทย์คำนวณ::2026-12-14": { 0:"present",1:"present",2:"late",3:"present",4:"present",5:"present",6:"present",7:"leave",8:"present",9:"present",10:"present",11:"present",12:"present",13:"present",14:"absent",15:"present",16:"present",17:"present" },
-        "ค30202 คณิตเพิ่ม::2026-12-14": { 0:"present",1:"late",2:"present",3:"absent",4:"present",5:"present",6:"present",7:"leave",8:"present",9:"present",10:"present",11:"present",12:"present",13:"present",14:"absent",15:"present",16:"present",17:"late" },
-        "ว30222 เคมี::2026-12-15": { 0:"present",1:"present",2:"present",3:"absent",4:"present",5:"present",6:"late",7:"present",8:"present",9:"present",10:"present",11:"present",12:"present",13:"present",14:"present",15:"present",16:"leave",17:"present" },
-        "ส31201-2 อิสลาม::2026-12-16": { 0:"present",1:"present",2:"present",3:"present",4:"present",5:"present",6:"present",7:"present",8:"present",9:"present",10:"late",11:"present",12:"absent",13:"present",14:"present",15:"present",16:"present",17:"present" },
-        "ว30263 ดาราศาสตร์::2026-12-18": { 0:"present",1:"present",2:"present",3:"present",4:"present",5:"present",6:"present",7:"present",8:"late",9:"present",10:"present",11:"present",12:"present",13:"present",14:"absent",15:"present",16:"present",17:"present" }
-      },
-      lockedSessions: { "ว30106 วิทย์คำนวณ::2026-12-14": true },
       tasksBySubject: {
-        "ว30106 วิทย์คำนวณ": [
-          { id: 1001, title: "[จำลอง] ผังงานและอัลกอริทึม 1", done: [0,1,4,5,6,8,10,12,15,17] },
-          { id: 1002, title: "[จำลอง] ใบงานเขียนโค้ดเบื้องต้น", done: [0,4,5,9,11,13,16] }
-        ],
-        "ค30202 คณิตเพิ่ม": [
-          { id: 2001, title: "[จำลอง] แบบฝึกหัดภาค 2 ชุดที่ 1", done: [0,2,4,5,7,8,10,11,14,16,17] },
-          { id: 2002, title: "[จำลอง] ควิซทบทวนก่อนสอบ", done: [1,4,6,9,12,15] }
-        ],
-        "ว30222 เคมี": [
-          { id: 3001, title: "[จำลอง] ใบงานสมดุลเคมีเบื้องต้น", done: [0,1,2,4,6,7,8,10,12,13,15,17] }
-        ],
-        "ว30263 ดาราศาสตร์": [
-          { id: 7001, title: "[จำลอง] แผนที่ดาวเบื้องต้น", done: [0,2,4,5,7,9,11,13,15,16] }
-        ]
+        "ม.4/1": {
+          "ว30106 วิทย์คำนวณ": [
+            { id: 1001, title: "[จำลอง] ผังงานและอัลกอริทึม 1", done: ["ม.4/1#01728", "ม.4/1#02222"] },
+            { id: 1002, title: "[จำลอง] ใบงานเขียนโค้ดเบื้องต้น", done: ["ม.4/1#02222"] }
+          ]
+        }
       }
     };
 
-    const DEFAULT_SUBJECTS = ["คณิตศาสตร์", "วิทยาศาสตร์", "ภาษาอังกฤษ", "ภาษาไทย", "สังคมศึกษา"];
-    const DEFAULT_TASKS_BY_SUBJ = {
-      "คณิตศาสตร์": [{ id: 101, title: "แบบฝึกหัดบทที่ 1", done: [] }],
-      "วิทยาศาสตร์": [{ id: 201, title: "ใบงานสรุปเนื้อหาหน่วยที่ 1", done: [] }]
-    };
+    function normalizeClassId(raw) {
+      return String(raw || "")
+        .replace(/^ม\/(\d+)\/(\d+)$/, "ม.$1/$2")
+        .replace(/^ม\.(\d+)\.(\d+)$/, "ม.$1/$2")
+        .trim();
+    }
+
+    function compareClassId(a, b) {
+      const pa = a.replace("ม.", "").split("/").map(Number);
+      const pb = b.replace("ม.", "").split("/").map(Number);
+      return (pa[0] - pb[0]) || (pa[1] - pb[1]);
+    }
+
+    function buildStudentKey(classId, st, idx) {
+      return `${classId}#${st.studentId || st.no || idx + 1}`;
+    }
 
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -1121,24 +1157,13 @@
     }
 
     async function derivePasswordHash(password, saltHex, iterations = PBKDF2_ITERATIONS) {
-      const keyMaterial = await crypto.subtle.importKey(
-        "raw",
-        new TextEncoder().encode(password),
-        "PBKDF2",
-        false,
-        ["deriveBits"]
-      );
-      const bits = await crypto.subtle.deriveBits(
-        { name: "PBKDF2", salt: hexToBytes(saltHex), iterations, hash: "SHA-256" },
-        keyMaterial,
-        256
-      );
+      const keyMaterial = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: hexToBytes(saltHex), iterations, hash: "SHA-256" }, keyMaterial, 256);
       return bytesToHex(bits);
     }
 
     async function createPasswordRecord(password) {
-      const saltBytes = crypto.getRandomValues(new Uint8Array(16));
-      const saltHex = bytesToHex(saltBytes);
+      const saltHex = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
       const hashHex = await derivePasswordHash(password, saltHex, PBKDF2_ITERATIONS);
       return { salt: saltHex, hash: hashHex, iter: PBKDF2_ITERATIONS };
     }
@@ -1153,233 +1178,18 @@
       return existing;
     }
 
-    // ========== สำรอง / นำเข้า JSON & ส่งออก CSV ==========
-    function openBackupModal() {
-      pulseHaptic();
-      refreshSessionExp();
-      const totalSessions = Object.keys(attendanceData).length;
-      const totalTasks = getMatchingTasks(null).length;
-      document.getElementById("backup-status-text").textContent =
-        `ข้อมูลปัจจุบัน: ${subjectsData.length} วิชา • ${totalSessions} รอบเช็กชื่อ • ${totalTasks} หัวข้องาน`;
-      document.getElementById("backup-modal").classList.remove("hidden");
-    }
+    let rosterMap = {};
+    let classOrder = [];
+    let currentClassId = "ม.4/1";
 
-    function closeBackupModal(e) {
-      if (e && e.target !== e.currentTarget) return;
-      document.getElementById("backup-modal").classList.add("hidden");
-    }
-
-    function applyStateBundle(bundle, msg) {
-      subjectsData = [...bundle.subjectsData];
-      attendanceData = JSON.parse(JSON.stringify(bundle.attendanceData || {}));
-      lockedSessions = JSON.parse(JSON.stringify(bundle.lockedSessions || {}));
-      tasksBySubject = JSON.parse(JSON.stringify(bundle.tasksBySubject || {}));
-      safeSaveJSON("cls_subjects_18", subjectsData);
-      safeSaveJSON("cls_att_by_subj_18", attendanceData);
-      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
-      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
-      renderSubjectSelects();
-      renderAttendance();
-      renderTaskSelect();
-      renderSummary();
-      document.getElementById("backup-status-text").textContent = msg;
-      showToast(msg);
-    }
-
-    function loadM4DemoData() {
-      pulseHaptic();
-      applyStateBundle(M4_DEMO_PAYLOAD, "โหลดเดโม ม.4/1 (ส่งงานคละกัน) เรียบร้อยแล้ว");
-    }
-
-    function resetWorkspaceData() {
-      pulseHaptic();
-      applyStateBundle(
-        { subjectsData: DEFAULT_SUBJECTS, attendanceData: {}, lockedSessions: {}, tasksBySubject: {} },
-        "ล้างข้อมูลเริ่มใหม่เรียบร้อยแล้ว"
-      );
-    }
-
-    function downloadLocalFile(filename, content, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    }
-
-    function csvCell(val) {
-      return '"' + String(val ?? "").replace(/"/g, '""') + '"';
-    }
-
-    function statusToThai(status) {
-      return ({ present: "มา", late: "สาย", leave: "ลา", absent: "ขาด" })[status] || status || "-";
-    }
-
-    function exportBackupJSON() {
-      pulseHaptic();
-      const stamp = new Date().toISOString().slice(0, 10);
-      const payload = {
-        subjectsData,
-        attendanceData,
-        lockedSessions,
-        tasksBySubject,
-        students: STUDENTS,
-        exportedAt: new Date().toISOString()
-      };
-      downloadLocalFile(
-        `classpulse-backup-${stamp}.json`,
-        JSON.stringify(payload, null, 2),
-        "application/json;charset=utf-8"
-      );
-      document.getElementById("backup-status-text").textContent = `ส่งออกไฟล์สำรอง classpulse-backup-${stamp}.json แล้ว`;
-      showToast("ดาวน์โหลดไฟล์สำรอง (.json) แล้ว");
-    }
-
-    function importBackupJSON(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const raw = JSON.parse(String(reader.result || "{}"));
-          const data = (raw && raw.data && typeof raw.data === "object" && !Array.isArray(raw.data)) ? raw.data : raw;
-
-          if (Array.isArray(data.subjectsData) && data.subjectsData.length > 0) {
-            subjectsData = data.subjectsData.map(s => String(s).trim()).filter(Boolean).slice(0, 50);
-            safeSaveJSON("cls_subjects_18", subjectsData);
-          }
-          if (data.attendanceData && typeof data.attendanceData === "object" && !Array.isArray(data.attendanceData)) {
-            attendanceData = data.attendanceData;
-            safeSaveJSON("cls_att_by_subj_18", attendanceData);
-          }
-          if (data.lockedSessions && typeof data.lockedSessions === "object" && !Array.isArray(data.lockedSessions)) {
-            lockedSessions = data.lockedSessions;
-            safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
-          }
-          if (data.tasksBySubject && typeof data.tasksBySubject === "object" && !Array.isArray(data.tasksBySubject)) {
-            tasksBySubject = data.tasksBySubject;
-            safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
-          }
-
-          renderSubjectSelects();
-          renderAttendance();
-          renderTaskSelect();
-          renderSummary();
-          document.getElementById("backup-status-text").textContent = `นำเข้าข้อมูลจาก ${file.name} เรียบร้อยแล้ว`;
-          showToast("นำเข้าข้อมูลสำรองสำเร็จ");
-        } catch {
-          showToast("ไฟล์สำรองไม่ถูกต้องหรือเสียหาย");
-        } finally {
-          event.target.value = "";
-        }
-      };
-      reader.readAsText(file, "utf-8");
-    }
-
-    function exportAttendanceCSV() {
-      pulseHaptic();
-      const stamp = new Date().toISOString().slice(0, 10);
-      const lines = [];
-
-      Object.keys(attendanceData).sort().forEach(key => {
-        const [subject, date] = key.includes("::") ? key.split("::") : [key, "-"];
-        const records = attendanceData[key] || {};
-
-        // หัวกลุ่มวิชาอยู่ด้านบน
-        lines.push([`วิชา: ${subject}`, "", "", ""].map(csvCell).join(","));
-        lines.push(["ชื่อ-สกุล", "เลขที่", "วันที่", "สถานะ"].map(csvCell).join(","));
-
-        STUDENTS.forEach((fullName, idx) => {
-          const cleanName = fullName.replace(/^\d+\.\s*/, "").trim();
-          const raw = records[idx] !== undefined ? records[idx] : records[String(idx)];
-          lines.push([cleanName, idx + 1, date, statusToThai(raw)].map(csvCell).join(","));
-        });
-
-        lines.push("");
-      });
-
-      downloadLocalFile(
-        `classpulse-attendance-${stamp}.csv`,
-        "\uFEFF" + lines.join("\n"),
-        "text/csv;charset=utf-8"
-      );
-      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV เช็กชื่อ (วิชาด้านบน / ชื่อ-เลขที่ด้านหน้า) แล้ว";
-      showToast("ดาวน์โหลด CSV เช็กชื่อแล้ว");
-    }
-
-    function exportAssignmentsCSV() {
-      pulseHaptic();
-      const stamp = new Date().toISOString().slice(0, 10);
-      const lines = [];
-
-      Object.keys(tasksBySubject).forEach(subject => {
-        const tasks = Array.isArray(tasksBySubject[subject]) ? tasksBySubject[subject] : [];
-        tasks.forEach(task => {
-          const doneSet = new Set((task.done || []).map(Number));
-
-          lines.push([`วิชา: ${subject}`, `ชื่องาน: ${task.title || ""}`, ""].map(csvCell).join(","));
-          lines.push(["ชื่อ-สกุล", "เลขที่", "สถานะ"].map(csvCell).join(","));
-
-          STUDENTS.forEach((fullName, idx) => {
-            const cleanName = fullName.replace(/^\d+\.\s*/, "").trim();
-            lines.push([
-              cleanName,
-              idx + 1,
-              doneSet.has(idx) ? "ส่งแล้ว" : "ยังไม่ส่ง"
-            ].map(csvCell).join(","));
-          });
-
-          lines.push("");
-        });
-      });
-
-      downloadLocalFile(
-        `classpulse-assignments-${stamp}.csv`,
-        "\uFEFF" + lines.join("\n"),
-        "text/csv;charset=utf-8"
-      );
-      document.getElementById("backup-status-text").textContent = "ดาวน์โหลด CSV ติดตามงาน (วิชาด้านบน / ชื่อ-เลขที่ด้านหน้า) แล้ว";
-      showToast("ดาวน์โหลด CSV ติดตามงานแล้ว");
-    }
-
-    // ========== AUTH & CORE APP ==========
-    function togglePasswordVisibility() {
-      const input = document.getElementById("login-pass");
-      const btn = document.getElementById("toggle-pass-btn");
-      const isHidden = input.type === "password";
-      input.type = isHidden ? "text" : "password";
-      btn.textContent = isHidden ? "ซ่อน" : "แสดง";
-    }
-
-    function fillDemoCredentials() {
-      pulseHaptic();
-      document.getElementById("login-user").value = AUTH_USER;
-      document.getElementById("login-pass").value = DEFAULT_PLAIN_PASS;
-      showToast("กรอกข้อมูลเดโม (admin / 1234) แล้ว");
-    }
-
-    function showResetHelp() {
-      fillDemoCredentials();
-      showToast("รหัสผ่านเริ่มต้นคือ 1234 (เปลี่ยนได้ในเมนูรหัสผ่านหลังเข้าสู่ระบบ)");
-    }
-
-    let subjectsData = safeLoadJSON("cls_subjects_18", DEFAULT_SUBJECTS);
+    let subjectsData = safeLoadJSON("cls_subjects_2569", DEFAULT_SUBJECTS);
     if (!Array.isArray(subjectsData) || subjectsData.length === 0) subjectsData = [...DEFAULT_SUBJECTS];
-    subjectsData = subjectsData.map(s => String(s).trim()).filter(Boolean).slice(0, 50);
 
-    let attendanceData = safeLoadJSON("cls_att_by_subj_18", {});
-    if (typeof attendanceData !== "object" || Array.isArray(attendanceData) || !attendanceData) attendanceData = {};
-
-    let lockedSessions = safeLoadJSON("cls_locked_sessions_v1", {});
-    if (typeof lockedSessions !== "object" || Array.isArray(lockedSessions) || !lockedSessions) lockedSessions = {};
-
-    let tasksBySubject = safeLoadJSON("cls_tasks_by_subj_18", DEFAULT_TASKS_BY_SUBJ);
-    if (typeof tasksBySubject !== "object" || Array.isArray(tasksBySubject) || !tasksBySubject) tasksBySubject = { ...DEFAULT_TASKS_BY_SUBJ };
+    // โครงสร้าง: attendanceData[classId]["วิชา::YYYY-MM-DD"][studentKey] = "present"
+    let attendanceData = safeLoadJSON("cls_att_2569_v1", {});
+    let lockedSessions = safeLoadJSON("cls_locks_2569_v1", {});
+    // โครงสร้าง: tasksBySubject[classId][subject] = [{ id, title, done: [studentKey, ...] }]
+    let tasksBySubject = safeLoadJSON("cls_tasks_2569_v1", {});
 
     let currentDayStatus = {};
     let toastTimer = null;
@@ -1391,8 +1201,129 @@
 
     document.getElementById("att-date").value = new Date().toISOString().split("T")[0];
 
+    function hydrateRosterMap(rawClasses) {
+      const nextMap = {};
+      for (const cls of rawClasses) {
+        const id = normalizeClassId(cls.id || cls.label || cls.sheet);
+        if (!id) continue;
+        const students = (cls.students || []).map((st, idx) => ({
+          no: st.no ?? idx + 1,
+          studentId: String(st.studentId ?? ""),
+          fullName: String(st.fullName ?? ""),
+          religion: String(st.religion ?? ""),
+          key: buildStudentKey(id, st, idx)
+        }));
+        nextMap[id] = {
+          id,
+          label: id,
+          track: cls.track || "",
+          advisors: cls.advisors || "",
+          students
+        };
+      }
+      if (!Object.keys(nextMap).length) {
+        nextMap["ม.4/1"] = {
+          id: "ม.4/1",
+          label: "ม.4/1",
+          track: "ม.4/1 แผนการเรียนวิทย์ - คณิต",
+          advisors: "นางสาวนูรชัยลาณีย์ บินสาและ นางสาวจิดรานุช สายเสมา",
+          students: FALLBACK_M4_1_STUDENTS.map((st, idx) => ({ ...st, key: buildStudentKey("ม.4/1", st, idx) }))
+        };
+      }
+      rosterMap = nextMap;
+      classOrder = Object.keys(rosterMap).sort(compareClassId);
+      if (!rosterMap[currentClassId]) currentClassId = classOrder[0];
+    }
+
+    async function loadRoster() {
+      let rawClasses = [];
+      try {
+        const res = await fetch("./classpulse_classes_2569_t2.json", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          rawClasses = Array.isArray(json.classes) ? json.classes : [];
+        }
+      } catch {}
+
+      if (!rawClasses.length && window.CLASS_ROSTER_2569_T2) {
+        rawClasses = Object.values(window.CLASS_ROSTER_2569_T2);
+      }
+      hydrateRosterMap(rawClasses);
+      renderClassSelects();
+      renderClassMeta();
+    }
+
+    function getCurrentClass() {
+      return rosterMap[currentClassId] || Object.values(rosterMap)[0];
+    }
+
+    function renderClassSelects() {
+      const optionsHtml = classOrder.map(id => {
+        const count = rosterMap[id].students.length;
+        return `<option value="${escapeHtml(id)}">${escapeHtml(id)} (${count} คน)</option>`;
+      }).join("");
+
+      ["att-class", "task-class", "summary-class"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          sel.innerHTML = optionsHtml;
+          sel.value = currentClassId;
+        }
+      });
+    }
+
+    function handleClassChange(source, classId) {
+      if (!rosterMap[classId]) return;
+      currentClassId = classId;
+      renderClassSelects();
+      renderClassMeta();
+      if (source === "att") renderAttendance();
+      else if (source === "task") renderTaskSelect();
+      else renderSummary();
+    }
+
+    function renderClassMeta() {
+      const cls = getCurrentClass();
+      if (!cls) return;
+      const html = `
+        <div><strong>ห้อง ${escapeHtml(cls.id)}</strong>${cls.track ? ` · ${escapeHtml(cls.track)}` : ""} · <strong>${cls.students.length} คน</strong></div>
+        <div>${cls.advisors ? `ครูที่ปรึกษา: ${escapeHtml(cls.advisors)}` : ""}</div>
+      `;
+      ["att-class-meta", "task-class-meta"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      });
+    }
+
+    function getClassAttendanceMap(classId = currentClassId) {
+      if (!attendanceData[classId] || typeof attendanceData[classId] !== "object") attendanceData[classId] = {};
+      return attendanceData[classId];
+    }
+
+    function getClassLocksMap(classId = currentClassId) {
+      if (!lockedSessions[classId] || typeof lockedSessions[classId] !== "object") lockedSessions[classId] = {};
+      return lockedSessions[classId];
+    }
+
+    function getTasksForSubject(subject, classId = currentClassId) {
+      if (!tasksBySubject[classId] || typeof tasksBySubject[classId] !== "object") tasksBySubject[classId] = {};
+      if (!Array.isArray(tasksBySubject[classId][subject])) {
+        tasksBySubject[classId][subject] = DEFAULT_TASKS_BY_SUBJ[subject]
+          ? JSON.parse(JSON.stringify(DEFAULT_TASKS_BY_SUBJ[subject]))
+          : [];
+      }
+      return tasksBySubject[classId][subject];
+    }
+
+    function getMatchingTasks(targetSubj, classId = currentClassId) {
+      if (targetSubj) return getTasksForSubject(targetSubj, classId).map(t => ({ ...t, subject: targetSubj }));
+      const all = [];
+      subjectsData.forEach(subj => getTasksForSubject(subj, classId).forEach(t => all.push({ ...t, subject: subj })));
+      return all;
+    }
+
     function getSessionKey(subject, date) { return `${subject}::${date}`; }
-    function isSessionLocked(subject, date) { return Boolean(lockedSessions[getSessionKey(subject, date)]); }
+    function isSessionLocked(subject, date, classId = currentClassId) { return Boolean(getClassLocksMap(classId)[getSessionKey(subject, date)]); }
 
     function updateLockUI() {
       const subject = document.getElementById("att-subject").value;
@@ -1400,16 +1331,12 @@
       const locked = isSessionLocked(subject, date);
       const badge = document.getElementById("session-lock-badge");
       const btn = document.getElementById("btn-toggle-lock");
-      const markAllBtn = document.getElementById("btn-mark-all");
-      const clearBtn = document.getElementById("btn-clear-day");
-      const saveBtn = document.getElementById("btn-save-att");
-
       badge.textContent = locked ? "ล็อกรอบแล้ว" : "เปิดแก้ไข";
       badge.classList.toggle("locked", locked);
       btn.textContent = locked ? "ปลดล็อก" : "ล็อกรอบ";
-      markAllBtn.disabled = locked;
-      clearBtn.disabled = locked;
-      saveBtn.disabled = locked;
+      document.getElementById("btn-mark-all").disabled = locked;
+      document.getElementById("btn-clear-day").disabled = locked;
+      document.getElementById("btn-save-att").disabled = locked;
       document.querySelectorAll("#attendance-list .status-btn").forEach(b => { b.disabled = locked; });
     }
 
@@ -1417,28 +1344,12 @@
       pulseHaptic();
       const subject = document.getElementById("att-subject").value;
       const date = document.getElementById("att-date").value;
+      const locks = getClassLocksMap();
       const key = getSessionKey(subject, date);
-      if (lockedSessions[key]) {
-        delete lockedSessions[key];
-        showToast("ปลดล็อกรอบเช็กชื่อแล้ว");
-      } else {
-        lockedSessions[key] = true;
-        showToast("ล็อกรอบเช็กชื่อกันแก้ไขแล้ว");
-      }
-      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
+      if (locks[key]) { delete locks[key]; showToast("ปลดล็อกรอบเช็กชื่อแล้ว"); }
+      else { locks[key] = true; showToast("ล็อกรอบเช็กชื่อกันแก้ไขแล้ว"); }
+      safeSaveJSON("cls_locks_2569_v1", lockedSessions);
       updateLockUI();
-    }
-
-    function getTasksForSubject(subject) {
-      if (!Array.isArray(tasksBySubject[subject])) tasksBySubject[subject] = [];
-      return tasksBySubject[subject];
-    }
-
-    function getMatchingTasks(targetSubj) {
-      if (targetSubj) return getTasksForSubject(targetSubj).map(t => ({ ...t, subject: targetSubj }));
-      const all = [];
-      subjectsData.forEach(subj => getTasksForSubject(subj).forEach(t => all.push({ ...t, subject: subj })));
-      return all;
     }
 
     function renderSubjectSelects() {
@@ -1449,9 +1360,9 @@
 
       const taskSubj = document.getElementById("task-subject");
       if (taskSubj) {
-        const prevTaskSubj = taskSubj.value || subjectsData[0];
+        const prevTask = taskSubj.value || subjectsData[0];
         taskSubj.innerHTML = subjectsData.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
-        taskSubj.value = subjectsData.includes(prevTaskSubj) ? prevTaskSubj : subjectsData[0];
+        taskSubj.value = subjectsData.includes(prevTask) ? prevTask : subjectsData[0];
       }
 
       const sumSubj = document.getElementById("summary-subject-filter");
@@ -1471,7 +1382,7 @@
       pulseHaptic();
       if (!subjectsData.includes(name)) {
         subjectsData.push(name);
-        safeSaveJSON("cls_subjects_18", subjectsData);
+        safeSaveJSON("cls_subjects_2569", subjectsData);
       }
       input.value = "";
       renderSubjectSelects();
@@ -1487,12 +1398,10 @@
       pulseHaptic();
       if (!subjectsData.includes(name)) {
         subjectsData.push(name);
-        safeSaveJSON("cls_subjects_18", subjectsData);
+        safeSaveJSON("cls_subjects_2569", subjectsData);
       }
-      if (!Array.isArray(tasksBySubject[name])) {
-        tasksBySubject[name] = [];
-        safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
-      }
+      getTasksForSubject(name);
+      safeSaveJSON("cls_tasks_2569_v1", tasksBySubject);
       input.value = "";
       renderSubjectSelects();
       document.getElementById("task-subject").value = name;
@@ -1500,62 +1409,38 @@
       showToast("เพิ่มวิชาการบ้าน '" + name + "' แล้ว");
     }
 
-    function migrateSubjectRecords(oldName, newName) {
-      const nextAtt = {};
-      Object.entries(attendanceData).forEach(([key, val]) => {
-        if (key.startsWith(oldName + "::")) {
-          nextAtt[newName + "::" + key.slice(oldName.length + 2)] = val;
-        } else {
-          nextAtt[key] = val;
-        }
-      });
-      attendanceData = nextAtt;
-      safeSaveJSON("cls_att_by_subj_18", attendanceData);
-
-      const nextLocks = {};
-      Object.entries(lockedSessions).forEach(([key, val]) => {
-        if (key.startsWith(oldName + "::")) {
-          nextLocks[newName + "::" + key.slice(oldName.length + 2)] = val;
-        } else {
-          nextLocks[key] = val;
-        }
-      });
-      lockedSessions = nextLocks;
-      safeSaveJSON("cls_locked_sessions_v1", lockedSessions);
-
-      if (Object.prototype.hasOwnProperty.call(tasksBySubject, oldName)) {
-        const oldTasks = tasksBySubject[oldName];
-        delete tasksBySubject[oldName];
-        tasksBySubject[newName] = Array.isArray(tasksBySubject[newName])
-          ? [...tasksBySubject[newName], ...oldTasks]
-          : oldTasks;
-        safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
-      }
-    }
-
     function renameSubject(source) {
       const selectEl = document.getElementById(source === "task" ? "task-subject" : "att-subject");
       const oldName = selectEl ? selectEl.value : "";
       if (!oldName) return;
-
       const input = prompt("แก้ไขชื่อรายวิชา:", oldName);
       if (input === null) return;
       const newName = input.trim().slice(0, 40);
       if (!newName || newName === oldName) return;
-
-      if (subjectsData.includes(newName)) {
-        return showToast("มีรายวิชา '" + newName + "' อยู่แล้ว");
-      }
+      if (subjectsData.includes(newName)) return showToast("มีรายวิชา '" + newName + "' อยู่แล้ว");
 
       pulseHaptic();
       subjectsData = subjectsData.map(s => (s === oldName ? newName : s));
-      safeSaveJSON("cls_subjects_18", subjectsData);
-      migrateSubjectRecords(oldName, newName);
+      safeSaveJSON("cls_subjects_2569", subjectsData);
+
+      Object.keys(attendanceData).forEach(clsId => {
+        const next = {};
+        Object.entries(attendanceData[clsId] || {}).forEach(([k, v]) => {
+          next[k.startsWith(oldName + "::") ? newName + "::" + k.slice(oldName.length + 2) : k] = v;
+        });
+        attendanceData[clsId] = next;
+      });
+      safeSaveJSON("cls_att_2569_v1", attendanceData);
+
+      Object.keys(tasksBySubject).forEach(clsId => {
+        if (tasksBySubject[clsId] && Object.prototype.hasOwnProperty.call(tasksBySubject[clsId], oldName)) {
+          tasksBySubject[clsId][newName] = tasksBySubject[clsId][oldName];
+          delete tasksBySubject[clsId][oldName];
+        }
+      });
+      safeSaveJSON("cls_tasks_2569_v1", tasksBySubject);
 
       renderSubjectSelects();
-      document.getElementById("att-subject").value = source === "att" ? newName : document.getElementById("att-subject").value;
-      document.getElementById("task-subject").value = source === "task" ? newName : document.getElementById("task-subject").value;
-
       renderAttendance();
       renderTaskSelect();
       renderSummary();
@@ -1584,23 +1469,17 @@
       const shell = document.getElementById("auth-shell");
       const shutter = document.getElementById("fold-shutter");
       const content = document.getElementById("auth-content-layer");
-
       shell.classList.add("pressing", "swapping");
-      shutter.classList.remove("active");
-      void shutter.offsetWidth;
-      shutter.classList.add("active");
+      shutter.classList.remove("active"); void shutter.offsetWidth; shutter.classList.add("active");
       content.classList.add("folding-out");
-
       setTimeout(() => {
         isSystemInfoMode = !isSystemInfoMode;
         document.getElementById("login-form").classList.toggle("hidden", isSystemInfoMode);
         document.getElementById("system-info-view").classList.toggle("hidden", !isSystemInfoMode);
         document.getElementById("auth-title").textContent = isSystemInfoMode ? "ข้อมูลระบบ" : "Welcome Back";
-        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "ClassPulse • Glassy v3 (Offline Ready)" : "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
+        document.getElementById("auth-subtitle").textContent = isSystemInfoMode ? "ClassPulse • Glassy v3 (16 ห้อง)" : "ระบบเช็กชื่อ & ติดตามงาน (16 ห้อง • 501 คน)";
         document.getElementById("auth-mode-btn").textContent = isSystemInfoMode ? "ล็อกอิน ↻" : "ข้อมูลระบบ ↻";
-        content.classList.remove("folding-out", "unfolding-in");
-        void content.offsetWidth;
-        content.classList.add("unfolding-in");
+        content.classList.remove("folding-out", "unfolding-in"); void content.offsetWidth; content.classList.add("unfolding-in");
         shell.classList.remove("pressing", "swapping");
       }, 260);
     }
@@ -1608,19 +1487,14 @@
     function bumpStatBox(status) {
       const box = document.getElementById("box-" + status);
       if (!box) return;
-      box.classList.remove("bump");
-      void box.offsetWidth;
-      box.classList.add("bump");
+      box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump");
       setTimeout(() => box.classList.remove("bump"), 220);
     }
 
     function hasValidSession() {
       const sess = safeLoadJSON(AUTH_SESSION_KEY, null);
       if (!sess || sess.user !== AUTH_USER || typeof sess.exp !== "number") return false;
-      if (Date.now() > sess.exp) {
-        localStorage.removeItem(AUTH_SESSION_KEY);
-        return false;
-      }
+      if (Date.now() > sess.exp) { localStorage.removeItem(AUTH_SESSION_KEY); return false; }
       return true;
     }
 
@@ -1637,14 +1511,11 @@
     function syncLockoutUI() {
       const errEl = document.getElementById("login-error");
       const signBtn = document.getElementById("btn-signin");
-      const state = getLockoutState();
-      const remainingMs = state.until - Date.now();
-
+      const remainingMs = getLockoutState().until - Date.now();
       if (remainingMs > 0) {
-        const sec = Math.ceil(remainingMs / 1000);
         signBtn.disabled = true;
         errEl.style.display = "block";
-        errEl.textContent = `กรอกรหัสผิดเกินกำหนด ระบบล็อกชั่วคราวอีก ${sec} วินาที`;
+        errEl.textContent = `กรอกรหัสผิดเกินกำหนด ระบบล็อกชั่วคราวอีก ${Math.ceil(remainingMs / 1000)} วินาที`;
         if (!lockoutInterval) lockoutInterval = setInterval(syncLockoutUI, 500);
       } else {
         signBtn.disabled = false;
@@ -1662,28 +1533,24 @@
       const appScreen = document.getElementById("app-screen");
       const shell = document.getElementById("auth-shell");
       const content = document.getElementById("auth-content-layer");
-
       if (isLoggedIn) {
         loginScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
         shell.classList.remove("folding-to-next");
         content.classList.remove("folding-out");
         if (animateSpringToApp) {
-          appScreen.classList.remove("spring-enter");
-          void appScreen.offsetWidth;
-          appScreen.classList.add("spring-enter");
+          appScreen.classList.remove("spring-enter"); void appScreen.offsetWidth; appScreen.classList.add("spring-enter");
           setTimeout(() => appScreen.classList.remove("spring-enter"), 780);
         }
-        document.getElementById("active-user-label").textContent = `ผู้ดูแล: ${AUTH_USER} • ห้องเรียน 18 คน (บันทึกในเครื่อง)`;
+        document.getElementById("active-user-label").textContent = `ผู้ดูแล: ${AUTH_USER} • 2569 เทอม 2 (ปรับ 3) • ${classOrder.length} ห้อง`;
         document.getElementById("tab-slider").style.transform = "translateX(0%)";
+        renderClassSelects();
+        renderClassMeta();
         renderSubjectSelects();
         renderAttendance();
       } else {
         loginScreen.classList.remove("hidden");
         appScreen.classList.add("hidden");
-        appScreen.classList.remove("spring-enter");
-        shell.classList.remove("folding-to-next");
-        content.classList.remove("folding-out");
         syncLockoutUI();
       }
     }
@@ -1692,19 +1559,13 @@
       e.preventDefault();
       if (isLoggingInTransition) return;
       const rec = await ensureDefaultPasswordRecord();
-      const lockState = getLockoutState();
-      if (lockState.until > Date.now()) { syncLockoutUI(); return; }
-
-      const userInput = document.getElementById("login-user");
+      if (getLockoutState().until > Date.now()) { syncLockoutUI(); return; }
+      const u = document.getElementById("login-user").value.trim();
       const passInput = document.getElementById("login-pass");
-      const u = userInput.value.trim();
       const p = passInput.value;
       const err = document.getElementById("login-error");
       const derivedHex = await derivePasswordHash(p, rec.salt, rec.iter || PBKDF2_ITERATIONS);
-      const isUserOk = constantTimeEqualHex(u, AUTH_USER);
-      const isPassOk = constantTimeEqualHex(derivedHex, rec.hash);
-
-      if (isUserOk && isPassOk) {
+      if (constantTimeEqualHex(u, AUTH_USER) && constantTimeEqualHex(derivedHex, rec.hash)) {
         isLoggingInTransition = true;
         localStorage.removeItem(LOCKOUT_KEY);
         err.style.display = "none";
@@ -1713,28 +1574,16 @@
         passInput.type = "password";
         document.getElementById("toggle-pass-btn").textContent = "แสดง";
         pulseHaptic();
-
         const shell = document.getElementById("auth-shell");
         const content = document.getElementById("auth-content-layer");
         const shutter = document.getElementById("fold-shutter");
-
         content.classList.add("folding-out");
         shell.classList.add("folding-to-next");
-        shutter.classList.remove("active");
-        void shutter.offsetWidth;
-        shutter.classList.add("active");
-
-        setTimeout(() => {
-          syncAuthView(true);
-          isLoggingInTransition = false;
-          showToast("เข้าสู่ระบบสำเร็จ");
-        }, 680);
+        shutter.classList.remove("active"); void shutter.offsetWidth; shutter.classList.add("active");
+        setTimeout(() => { syncAuthView(true); isLoggingInTransition = false; showToast("เข้าสู่ระบบสำเร็จ"); }, 680);
       } else {
         passInput.value = "";
-        const shell = document.getElementById("auth-shell");
-        shell.classList.add("pressing");
-        setTimeout(() => shell.classList.remove("pressing"), 180);
-
+        const lockState = getLockoutState();
         const nextFails = lockState.fails + 1;
         if (nextFails >= MAX_FAILED_ATTEMPTS) {
           safeSaveJSON(LOCKOUT_KEY, { fails: 0, until: Date.now() + LOCKOUT_DURATION_MS });
@@ -1749,17 +1598,8 @@
 
     function handleLogout(reasonMsg) {
       localStorage.removeItem(AUTH_SESSION_KEY);
-      document.getElementById("student-detail-modal").classList.add("hidden");
-      document.getElementById("security-modal").classList.add("hidden");
-      document.getElementById("backup-modal").classList.add("hidden");
-      isSystemInfoMode = false;
-      isLoggingInTransition = false;
-      document.getElementById("login-form").classList.remove("hidden");
-      document.getElementById("system-info-view").classList.add("hidden");
-      document.getElementById("auth-title").textContent = "Welcome Back";
-      document.getElementById("auth-subtitle").textContent = "ระบบเช็กชื่อ & ติดตามงาน (18 คน)";
-      document.getElementById("auth-mode-btn").textContent = "ข้อมูลระบบ ↻";
-      pulseHaptic();
+      ["student-detail-modal", "security-modal", "backup-modal"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      isSystemInfoMode = false; isLoggingInTransition = false;
       syncAuthView(false);
       showToast(typeof reasonMsg === "string" ? reasonMsg : "ออกจากระบบแล้ว");
     }
@@ -1768,20 +1608,33 @@
       if (!hasValidSession()) return;
       if (document.hidden) hiddenAtTimestamp = Date.now();
       else if (hiddenAtTimestamp && (Date.now() - hiddenAtTimestamp > BACKGROUND_LOCK_MS)) {
-        hiddenAtTimestamp = null;
-        handleLogout("ล็อกอัตโนมัติเนื่องจากพักหน้าจอนาน");
-      } else {
-        hiddenAtTimestamp = null;
-        refreshSessionExp();
-      }
+        hiddenAtTimestamp = null; handleLogout("ล็อกอัตโนมัติเนื่องจากพักหน้าจอนาน");
+      } else { hiddenAtTimestamp = null; refreshSessionExp(); }
     });
 
-    function openSecurityModal() {
+    function togglePasswordVisibility() {
+      const input = document.getElementById("login-pass");
+      const btn = document.getElementById("toggle-pass-btn");
+      const hidden = input.type === "password";
+      input.type = hidden ? "text" : "password";
+      btn.textContent = hidden ? "ซ่อน" : "แสดง";
+    }
+
+    function fillDemoCredentials() {
       pulseHaptic();
-      refreshSessionExp();
-      document.getElementById("old-pass").value = "";
-      document.getElementById("new-pass").value = "";
-      document.getElementById("confirm-pass").value = "";
+      document.getElementById("login-user").value = AUTH_USER;
+      document.getElementById("login-pass").value = DEFAULT_PLAIN_PASS;
+      showToast("กรอกข้อมูลเดโม (admin / 1234) แล้ว");
+    }
+
+    function showResetHelp() {
+      fillDemoCredentials();
+      showToast("รหัสผ่านเริ่มต้นคือ 1234");
+    }
+
+    function openSecurityModal() {
+      pulseHaptic(); refreshSessionExp();
+      ["old-pass", "new-pass", "confirm-pass"].forEach(id => { document.getElementById(id).value = ""; });
       document.getElementById("security-modal").classList.remove("hidden");
     }
 
@@ -1796,28 +1649,22 @@
       const oldP = document.getElementById("old-pass").value;
       const newP = document.getElementById("new-pass").value;
       const confP = document.getElementById("confirm-pass").value;
-      const oldDerived = await derivePasswordHash(oldP, rec.salt, rec.iter || PBKDF2_ITERATIONS);
-      if (!constantTimeEqualHex(oldDerived, rec.hash)) return showToast("รหัสผ่านปัจจุบันไม่ถูกต้อง");
-      if (newP.length < 4) return showToast("รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร");
+      if (!constantTimeEqualHex(await derivePasswordHash(oldP, rec.salt, rec.iter || PBKDF2_ITERATIONS), rec.hash)) return showToast("รหัสผ่านปัจจุบันไม่ถูกต้อง");
       if (newP !== confP) return showToast("ยืนยันรหัสผ่านใหม่ไม่ตรงกัน");
-      const nextRec = await createPasswordRecord(newP);
-      safeSaveJSON(PASS_RECORD_KEY, nextRec);
-      refreshSessionExp();
+      safeSaveJSON(PASS_RECORD_KEY, await createPasswordRecord(newP));
       document.getElementById("security-modal").classList.add("hidden");
       showToast("เปลี่ยนรหัสผ่านเรียบร้อยแล้ว");
     }
 
     async function resetDefaultPassword() {
-      const nextRec = await createPasswordRecord(DEFAULT_PLAIN_PASS);
-      safeSaveJSON(PASS_RECORD_KEY, nextRec);
+      safeSaveJSON(PASS_RECORD_KEY, await createPasswordRecord(DEFAULT_PLAIN_PASS));
       document.getElementById("security-modal").classList.add("hidden");
       showToast("รีเซ็ตรหัสผ่านเป็น 1234 แล้ว");
     }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
+      t.textContent = msg; t.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
     }
@@ -1835,74 +1682,78 @@
 
     function switchTab(name, index, btn) {
       if (!hasValidSession()) { syncAuthView(false); return; }
-      refreshSessionExp();
-      pulseHaptic();
+      refreshSessionExp(); pulseHaptic();
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-slider").style.transform = `translateX(${index * 100}%)`;
       ["attendance", "tasks", "summary"].forEach(id => document.getElementById("tab-" + id).classList.add("hidden"));
       const targetTab = document.getElementById("tab-" + name);
-      targetTab.classList.remove("hidden", "unfolding-in");
-      void targetTab.offsetWidth;
-      targetTab.classList.add("unfolding-in");
-      if (name === "tasks") { renderSubjectSelects(); renderTaskSelect(); }
-      if (name === "summary") { renderSubjectSelects(); renderSummary(); }
+      targetTab.classList.remove("hidden", "unfolding-in"); void targetTab.offsetWidth; targetTab.classList.add("unfolding-in");
+      renderClassSelects(); renderClassMeta(); renderSubjectSelects();
+      if (name === "attendance") renderAttendance();
+      if (name === "tasks") renderTaskSelect();
+      if (name === "summary") renderSummary();
     }
 
     function renderAttendance() {
+      const cls = getCurrentClass();
       const subject = document.getElementById("att-subject").value;
       const date = document.getElementById("att-date").value;
       const searchVal = (document.getElementById("att-search").value || "").trim().toLowerCase();
       const filterVal = document.getElementById("att-filter").value;
-      const saved = attendanceData[getSessionKey(subject, date)] || {};
+      const saved = getClassAttendanceMap()[getSessionKey(subject, date)] || {};
       const validStatuses = ["present", "late", "leave", "absent"];
       currentDayStatus = {};
 
-      STUDENTS.forEach((_, idx) => {
-        const st = saved[idx];
-        currentDayStatus[idx] = validStatuses.includes(st) ? st : "present";
+      cls.students.forEach(st => {
+        const raw = saved[st.key];
+        currentDayStatus[st.key] = validStatuses.includes(raw) ? raw : "present";
       });
 
       const container = document.getElementById("attendance-list");
       container.innerHTML = "";
       let shownCount = 0;
 
-      STUDENTS.forEach((name, idx) => {
-        const st = currentDayStatus[idx];
-        if (searchVal && !name.toLowerCase().includes(searchVal)) return;
-        if (filterVal !== "all" && st !== filterVal) return;
+      cls.students.forEach(st => {
+        const status = currentDayStatus[st.key];
+        const hay = `${st.no} ${st.studentId} ${st.fullName}`.toLowerCase();
+        if (searchVal && !hay.includes(searchVal)) return;
+        if (filterVal !== "all" && status !== filterVal) return;
         shownCount++;
+
         const row = document.createElement("div");
         row.className = "student-box";
-        row.dataset.studentIndex = idx;
+        row.dataset.studentKey = st.key;
         row.innerHTML = `
-          <div class="student-name">${escapeHtml(name)}</div>
+          <div class="student-name">
+            ${st.no}. ${escapeHtml(st.fullName)}
+            <span class="student-sub">รหัส ${escapeHtml(st.studentId || "-")} · ${escapeHtml(st.religion || "-")}</span>
+          </div>
           <div class="status-group">
             ${["present:มา", "late:สาย", "leave:ลา", "absent:ขาด"].map(item => {
-              const [key, label] = item.split(":");
-              return `<button type="button" class="status-btn ripple-host ${st === key ? "active" : ""}" data-status="${key}" onclick="setStatus(${idx}, '${key}', this)">${label}</button>`;
+              const [code, label] = item.split(":");
+              return `<button type="button" class="status-btn ripple-host ${status === code ? "active" : ""}" data-status="${code}" onclick="setStatus('${escapeHtml(st.key)}', '${code}', this)">${label}</button>`;
             }).join("")}
           </div>
         `;
         container.appendChild(row);
       });
 
-      if (shownCount === 0) container.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบรายชื่อที่ตรงกับเงื่อนไข</div>";
+      if (!shownCount) container.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบรายชื่อที่ตรงกับเงื่อนไข</div>";
       updateAttendanceStats();
       updateLockUI();
     }
 
-    function setStatus(idx, status, btnEl) {
+    function setStatus(studentKey, status, btnEl) {
       const subject = document.getElementById("att-subject").value;
       const date = document.getElementById("att-date").value;
       if (isSessionLocked(subject, date)) return showToast("รอบนี้ถูกล็อกอยู่ กดปลดล็อกก่อนแก้ไข");
       pulseHaptic();
-      currentDayStatus[idx] = status;
-      const row = btnEl ? btnEl.closest(".student-box") : document.querySelector(`.student-box[data-student-index="${idx}"]`);
+      currentDayStatus[studentKey] = status;
+      const row = btnEl ? btnEl.closest(".student-box") : null;
       if (row) {
         row.querySelectorAll(".status-btn").forEach(b => b.classList.toggle("active", b.dataset.status === status));
-        row.classList.remove("pulse-present", "pulse-late", "pulse-leave", "pulse-absent");
-        void row.offsetWidth;
+        row.classList.remove("pulse-present", "pulse-late", "pulse-leave", "pulse-absent"); void row.offsetWidth;
         row.classList.add("pulse-" + status);
       }
       bumpStatBox(status);
@@ -1914,7 +1765,7 @@
       const date = document.getElementById("att-date").value;
       if (isSessionLocked(subject, date)) return;
       pulseHaptic();
-      STUDENTS.forEach((_, idx) => { currentDayStatus[idx] = "present"; });
+      getCurrentClass().students.forEach(st => { currentDayStatus[st.key] = "present"; });
       renderAttendance();
       showToast("ตั้งค่าเป็น 'มา' ทั้งหมดแล้ว");
     }
@@ -1924,10 +1775,10 @@
       const date = document.getElementById("att-date").value;
       if (isSessionLocked(subject, date)) return;
       pulseHaptic();
-      delete attendanceData[getSessionKey(subject, date)];
-      safeSaveJSON("cls_att_by_subj_18", attendanceData);
+      delete getClassAttendanceMap()[getSessionKey(subject, date)];
+      safeSaveJSON("cls_att_2569_v1", attendanceData);
       renderAttendance();
-      showToast("ล้างข้อมูลวิชา " + subject + " (" + date + ") แล้ว");
+      showToast(`ล้างข้อมูล ${currentClassId} • ${subject} (${date}) แล้ว`);
     }
 
     function saveAttendance() {
@@ -1935,11 +1786,10 @@
       const date = document.getElementById("att-date").value;
       if (isSessionLocked(subject, date)) return;
       if (!date) return showToast("กรุณาเลือกวันที่ก่อนบันทึก");
-      pulseHaptic();
-      refreshSessionExp();
-      attendanceData[getSessionKey(subject, date)] = { ...currentDayStatus };
-      safeSaveJSON("cls_att_by_subj_18", attendanceData);
-      showToast("บันทึกวิชา " + subject + " (" + date + ") ลงเครื่องแล้ว");
+      pulseHaptic(); refreshSessionExp();
+      getClassAttendanceMap()[getSessionKey(subject, date)] = { ...currentDayStatus };
+      safeSaveJSON("cls_att_2569_v1", attendanceData);
+      showToast(`บันทึก ${currentClassId} • ${subject} (${date}) แล้ว`);
     }
 
     function renderTaskSelect() {
@@ -1960,7 +1810,7 @@
       pulseHaptic();
       const list = getTasksForSubject(subject);
       list.push({ id: Date.now(), title, done: [] });
-      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      safeSaveJSON("cls_tasks_2569_v1", tasksBySubject);
       input.value = "";
       renderTaskSelect();
       document.getElementById("task-select").value = list.length - 1;
@@ -1969,6 +1819,7 @@
     }
 
     function renderTaskList() {
+      const cls = getCurrentClass();
       const subject = document.getElementById("task-subject").value;
       const list = getTasksForSubject(subject);
       const taskIdx = Number(document.getElementById("task-select").value);
@@ -1982,147 +1833,145 @@
       container.innerHTML = "";
       let shown = 0;
       const doneArr = Array.isArray(task.done) ? task.done : [];
-      STUDENTS.forEach((name, sIdx) => {
-        const isDone = doneArr.includes(sIdx);
+      cls.students.forEach(st => {
+        const isDone = doneArr.includes(st.key);
         if (taskFilter === "done" && !isDone) return;
         if (taskFilter === "pending" && isDone) return;
         shown++;
         const row = document.createElement("div");
         row.className = "student-box";
         row.innerHTML = `
-          <div class="student-name">${escapeHtml(name)}</div>
+          <div class="student-name">${st.no}. ${escapeHtml(st.fullName)} <span class="student-sub">รหัส ${escapeHtml(st.studentId || "-")}</span></div>
           <button type="button" class="task-check ripple-host ${isDone ? "done" : "pending"}">${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}</button>
         `;
-        row.querySelector(".task-check").addEventListener("click", () => toggleTask(subject, taskIdx, sIdx));
+        row.querySelector(".task-check").addEventListener("click", () => toggleTask(subject, taskIdx, st.key));
         container.appendChild(row);
       });
-      if (shown === 0) container.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่มีรายชื่อในสถานะนี้</div>";
+      if (!shown) container.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่มีรายชื่อในสถานะนี้</div>";
     }
 
-    function toggleTask(subject, taskIdx, sIdx) {
+    function toggleTask(subject, taskIdx, studentKey) {
       pulseHaptic();
       const task = getTasksForSubject(subject)[taskIdx];
       if (!task) return;
       if (!Array.isArray(task.done)) task.done = [];
-      const pos = task.done.indexOf(sIdx);
-      if (pos === -1) task.done.push(sIdx); else task.done.splice(pos, 1);
-      safeSaveJSON("cls_tasks_by_subj_18", tasksBySubject);
+      const pos = task.done.indexOf(studentKey);
+      if (pos === -1) task.done.push(studentKey); else task.done.splice(pos, 1);
+      safeSaveJSON("cls_tasks_2569_v1", tasksBySubject);
       renderTaskList();
     }
 
-    function computeStudentStats(matchingKeys, matchingTasks) {
-      return STUDENTS.map((name, idx) => {
-        let p = 0, l = 0, lv = 0, ab = 0;
-        matchingKeys.forEach(key => {
-          const st = (attendanceData[key] || {})[idx];
-          if (st === "present") p++; else if (st === "late") l++; else if (st === "leave") lv++; else if (st === "absent") ab++;
-        });
-        const totalSessions = p + l + lv + ab;
-        const rate = totalSessions > 0 ? Math.round(((p + l) / totalSessions) * 100) : 100;
-        const pendingTasks = matchingTasks.filter(t => !(Array.isArray(t.done) && t.done.includes(idx))).length;
-        return { idx, name, p, l, lv, ab, totalSessions, rate, pendingTasks, absentOrLeave: ab + lv };
-      });
-    }
-
     function renderSummary() {
+      const cls = getCurrentClass();
+      const attMap = getClassAttendanceMap(cls.id);
       const filterVal = document.getElementById("summary-subject-filter").value;
       const targetSubj = filterVal && filterVal.startsWith("SUBJ::") ? filterVal.replace("SUBJ::", "") : null;
       const focusFilter = document.getElementById("summary-focus-filter").value;
       const sortMode = document.getElementById("summary-sort").value;
       const searchVal = (document.getElementById("summary-search").value || "").trim().toLowerCase();
 
-      const matchingKeys = Object.keys(attendanceData).filter(k => !targetSubj || k.startsWith(targetSubj + "::"));
-      const matchingTasks = getMatchingTasks(targetSubj);
-      document.getElementById("summary-sessions-badge").textContent = (targetSubj ? `วิชา ${targetSubj} • ` : "ทุกรายวิชา • ") + "บันทึกแล้ว " + matchingKeys.length + " คาบ/รอบ";
+      const matchingKeys = Object.keys(attMap).filter(k => !targetSubj || k.startsWith(targetSubj + "::"));
+      const matchingTasks = getMatchingTasks(targetSubj, cls.id);
+      document.getElementById("summary-sessions-badge").textContent = `${cls.id} • ${targetSubj ? "วิชา " + targetSubj : "ทุกรายวิชา"} • บันทึกแล้ว ${matchingKeys.length} คาบ/รอบ`;
 
-      const allStats = computeStudentStats(matchingKeys, matchingTasks);
-      const sumP = allStats.reduce((a, b) => a + b.p, 0);
-      const sumL = allStats.reduce((a, b) => a + b.l, 0);
-      const sumLv = allStats.reduce((a, b) => a + b.lv, 0);
-      const sumAb = allStats.reduce((a, b) => a + b.ab, 0);
-      const sumSessions = sumP + sumL + sumLv + sumAb;
-      const avgRate = sumSessions > 0 ? Math.round(((sumP + sumL) / sumSessions) * 100) : 100;
-      const sumPending = allStats.reduce((a, b) => a + b.pendingTasks, 0);
+      const stats = cls.students.map(st => {
+        let p = 0, l = 0, lv = 0, ab = 0;
+        matchingKeys.forEach(k => {
+          const s = (attMap[k] || {})[st.key];
+          if (s === "present") p++; else if (s === "late") l++; else if (s === "leave") lv++; else if (s === "absent") ab++;
+        });
+        const total = p + l + lv + ab;
+        const rate = total > 0 ? Math.round(((p + l) / total) * 100) : 100;
+        const pendingTasks = matchingTasks.filter(t => !(Array.isArray(t.done) && t.done.includes(st.key))).length;
+        return { st, p, l, lv, ab, rate, pendingTasks, absentOrLeave: ab + lv };
+      });
+
+      const sumP = stats.reduce((a, b) => a + b.p, 0);
+      const sumL = stats.reduce((a, b) => a + b.l, 0);
+      const sumLv = stats.reduce((a, b) => a + b.lv, 0);
+      const sumAb = stats.reduce((a, b) => a + b.ab, 0);
+      const sumTotal = sumP + sumL + sumLv + sumAb;
+      const avgRate = sumTotal > 0 ? Math.round(((sumP + sumL) / sumTotal) * 100) : 100;
+      const sumPending = stats.reduce((a, b) => a + b.pendingTasks, 0);
 
       document.getElementById("kpi-rate").textContent = avgRate + "%";
       document.getElementById("kpi-present-total").textContent = `มา/สายรวม ${sumP + sumL} ครั้ง`;
-      document.getElementById("kpi-absence-total").textContent = (sumAb + sumLv) + "";
-      document.getElementById("kpi-pending-total").textContent = sumPending + "";
+      document.getElementById("kpi-absence-total").textContent = String(sumAb + sumLv);
+      document.getElementById("kpi-pending-total").textContent = String(sumPending);
       document.getElementById("kpi-task-count").textContent = `จาก ${matchingTasks.length} หัวข้องาน`;
-      document.getElementById("kpi-student-total").textContent = STUDENTS.length + " คน";
+      document.getElementById("kpi-student-total").textContent = `${cls.students.length} คน`;
 
-      let filtered = allStats.filter(s => {
-        if (searchVal && !s.name.toLowerCase().includes(searchVal)) return false;
-        if (focusFilter === "pending_only" && s.pendingTasks === 0) return false;
-        if (focusFilter === "absent_only" && s.absentOrLeave === 0) return false;
+      let filtered = stats.filter(x => {
+        if (searchVal && !`${x.st.no} ${x.st.studentId} ${x.st.fullName}`.toLowerCase().includes(searchVal)) return false;
+        if (focusFilter === "pending_only" && x.pendingTasks === 0) return false;
+        if (focusFilter === "absent_only" && x.absentOrLeave === 0) return false;
         return true;
       });
 
       if (sortMode === "rate_asc") filtered.sort((a, b) => a.rate - b.rate || b.pendingTasks - a.pendingTasks);
       else if (sortMode === "pending_desc") filtered.sort((a, b) => b.pendingTasks - a.pendingTasks || a.rate - b.rate);
-      else filtered.sort((a, b) => a.idx - b.idx);
+      else filtered.sort((a, b) => a.st.no - b.st.no);
 
       const listEl = document.getElementById("summary-card-list");
-      listEl.innerHTML = "";
-      if (filtered.length === 0) {
-        listEl.innerHTML = "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบข้อมูลนักเรียนที่ตรงกับตัวกรอง</div>";
-      } else {
-        filtered.forEach(s => {
-          const pillClass = s.rate >= 85 ? "" : s.rate >= 70 ? "warn" : "alert";
-          const card = document.createElement("div");
-          card.className = "summary-student-card";
-          card.onclick = () => openStudentModal(s.idx);
-          card.innerHTML = `
-            <div class="summary-top-row">
-              <div class="summary-name">${escapeHtml(s.name)}</div>
-              <span class="rate-pill ${pillClass}">เข้าเรียน ${s.rate}%</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" style="width: ${s.rate}%;"></div></div>
-            <div class="summary-metrics-row">
-              <div class="metric-cell"><span>มา</span><strong style="color:#6ee7b7;">${s.p}</strong></div>
-              <div class="metric-cell"><span>สาย</span><strong style="color:#fde68a;">${s.l}</strong></div>
-              <div class="metric-cell"><span>ลา</span><strong style="color:#7dd3fc;">${s.lv}</strong></div>
-              <div class="metric-cell"><span>ขาด</span><strong style="color:#fca5a5;">${s.ab}</strong></div>
-              <div class="metric-cell"><span>ค้างงาน</span><strong style="color:${s.pendingTasks > 0 ? '#fca5a5' : '#6ee7b7'};">${s.pendingTasks}</strong></div>
-            </div>
-          `;
-          listEl.appendChild(card);
-        });
-      }
+      listEl.innerHTML = filtered.length ? "" : "<div style='text-align:center; padding:18px; color:var(--muted); font-size:0.85rem;'>ไม่พบข้อมูลนักเรียนที่ตรงกับตัวกรอง</div>";
 
-      const headerLabel = targetSubj ? `วิชา ${targetSubj}` : "ทุกรายวิชา";
-      const lines = [
-        `📊 สรุปผลห้องเรียน (18 คน) — ${headerLabel}`,
+      filtered.forEach(x => {
+        const pillClass = x.rate >= 85 ? "" : x.rate >= 70 ? "warn" : "alert";
+        const card = document.createElement("div");
+        card.className = "summary-student-card";
+        card.onclick = () => openStudentModal(x.st.key);
+        card.innerHTML = `
+          <div class="summary-top-row">
+            <div class="summary-name">${x.st.no}. ${escapeHtml(x.st.fullName)}</div>
+            <span class="rate-pill ${pillClass}">เข้าเรียน ${x.rate}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${x.rate}%;"></div></div>
+          <div class="summary-metrics-row">
+            <div class="metric-cell"><span>มา</span><strong style="color:#6ee7b7;">${x.p}</strong></div>
+            <div class="metric-cell"><span>สาย</span><strong style="color:#fde68a;">${x.l}</strong></div>
+            <div class="metric-cell"><span>ลา</span><strong style="color:#7dd3fc;">${x.lv}</strong></div>
+            <div class="metric-cell"><span>ขาด</span><strong style="color:#fca5a5;">${x.ab}</strong></div>
+            <div class="metric-cell"><span>ค้างงาน</span><strong style="color:${x.pendingTasks > 0 ? '#fca5a5' : '#6ee7b7'};">${x.pendingTasks}</strong></div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      lastSummaryReportText = [
+        `📊 สรุปผล ${cls.id} (${cls.students.length} คน) — ${targetSubj ? "วิชา " + targetSubj : "ทุกรายวิชา"}`,
         `อัตราเข้าเรียนเฉลี่ย: ${avgRate}% | ขาด/ลารวม: ${sumAb + sumLv} | งานค้างรวม: ${sumPending}`,
-        "----------------------------------------",
-        ...allStats.map(s => `${s.name} | เข้าเรียน ${s.rate}% (มา ${s.p} สาย ${s.l} ลา ${s.lv} ขาด ${s.ab}) | ค้างงาน ${s.pendingTasks}`)
-      ];
-      lastSummaryReportText = lines.join("\n");
+        ...stats.map(x => `${x.st.no}. ${x.st.fullName} | ${x.rate}% (มา ${x.p} สาย ${x.l} ลา ${x.lv} ขาด ${x.ab}) | ค้างงาน ${x.pendingTasks}`)
+      ].join("\n");
     }
 
-    function openStudentModal(studentIdx) {
+    function openStudentModal(studentKey) {
       pulseHaptic();
-      document.getElementById("modal-student-name").textContent = STUDENTS[studentIdx];
-      const subjBreakdownHtml = subjectsData.map(subj => {
-        const keys = Object.keys(attendanceData).filter(k => k.startsWith(subj + "::"));
+      const cls = getCurrentClass();
+      const st = cls.students.find(s => s.key === studentKey);
+      if (!st) return;
+      const attMap = getClassAttendanceMap(cls.id);
+      document.getElementById("modal-student-name").textContent = `${cls.id} • ${st.no}. ${st.fullName}`;
+
+      const subjHtml = subjectsData.map(subj => {
+        const keys = Object.keys(attMap).filter(k => k.startsWith(subj + "::"));
         let p = 0, l = 0, lv = 0, ab = 0;
         keys.forEach(k => {
-          const st = (attendanceData[k] || {})[studentIdx];
-          if (st === "present") p++; else if (st === "late") l++; else if (st === "leave") lv++; else if (st === "absent") ab++;
+          const s = (attMap[k] || {})[st.key];
+          if (s === "present") p++; else if (s === "late") l++; else if (s === "leave") lv++; else if (s === "absent") ab++;
         });
-        const subjPending = getTasksForSubject(subj).filter(t => !(Array.isArray(t.done) && t.done.includes(studentIdx))).length;
-        return `<div class="detail-list-item"><span><strong>${escapeHtml(subj)}</strong> (${keys.length} คาบ · ค้าง ${subjPending})</span><span style="color:var(--muted);">มา ${p} · สาย ${l} · ลา ${lv} · ขาด ${ab}</span></div>`;
+        const pending = getTasksForSubject(subj, cls.id).filter(t => !(Array.isArray(t.done) && t.done.includes(st.key))).length;
+        return `<div class="detail-list-item"><span><strong>${escapeHtml(subj)}</strong> (${keys.length} คาบ · ค้าง ${pending})</span><span style="color:var(--muted);">มา ${p} · สาย ${l} · ลา ${lv} · ขาด ${ab}</span></div>`;
       }).join("");
 
-      const allTasks = getMatchingTasks(null);
-      const tasksBreakdownHtml = allTasks.map(t => {
-        const isDone = Array.isArray(t.done) && t.done.includes(studentIdx);
+      const tasksHtml = getMatchingTasks(null, cls.id).map(t => {
+        const isDone = Array.isArray(t.done) && t.done.includes(st.key);
         return `<div class="detail-list-item"><span><strong>[${escapeHtml(t.subject)}]</strong> ${escapeHtml(t.title)}</span><span style="font-weight:700; color:${isDone ? '#6ee7b7' : '#fca5a5'};">${isDone ? "ส่งแล้ว" : "ยังไม่ส่ง"}</span></div>`;
       }).join("");
 
       document.getElementById("modal-student-body").innerHTML = `
-        <div class="detail-section-title">สรุปการเข้าเรียนและงานค้างแยกตามรายวิชา</div>${subjBreakdownHtml}
-        <div class="detail-section-title">สถานะการส่งงานทั้งหมด (${allTasks.length} งาน)</div>${tasksBreakdownHtml || "<div style='color:var(--muted); font-size:0.8rem;'>ยังไม่มีหัวข้องาน</div>"}
+        <div class="detail-section-title">คีย์อ้างอิง: ${escapeHtml(st.key)}</div>
+        <div class="detail-section-title">สรุปการเข้าเรียนและงานค้างแยกตามรายวิชา</div>${subjHtml}
+        <div class="detail-section-title">สถานะการส่งงานทั้งหมด</div>${tasksHtml || "<div style='color:var(--muted); font-size:0.8rem;'>ยังไม่มีหัวข้องาน</div>"}
       `;
       document.getElementById("student-detail-modal").classList.remove("hidden");
     }
@@ -2141,17 +1990,120 @@
 
     function fallbackCopy(text) {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
+      ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
       showToast("คัดลอกรายงานสรุปแล้ว");
     }
 
-    ensureDefaultPasswordRecord().then(() => { syncAuthView(false); });
+    function openBackupModal() {
+      pulseHaptic(); refreshSessionExp();
+      const sessions = Object.values(attendanceData).reduce((acc, m) => acc + Object.keys(m || {}).length, 0);
+      document.getElementById("backup-status-text").textContent = `${classOrder.length} ห้อง • ${subjectsData.length} วิชา • ${sessions} รอบเช็กชื่อ`;
+      document.getElementById("backup-modal").classList.remove("hidden");
+    }
+
+    function closeBackupModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("backup-modal").classList.add("hidden");
+    }
+
+    function loadM4DemoData() {
+      pulseHaptic();
+      currentClassId = "ม.4/1";
+      subjectsData = [...M4_DEMO_PAYLOAD.subjectsData];
+      tasksBySubject["ม.4/1"] = JSON.parse(JSON.stringify(M4_DEMO_PAYLOAD.tasksBySubject["ม.4/1"]));
+      safeSaveJSON("cls_subjects_2569", subjectsData);
+      safeSaveJSON("cls_tasks_2569_v1", tasksBySubject);
+      renderClassSelects(); renderClassMeta(); renderSubjectSelects(); renderAttendance(); renderTaskSelect(); renderSummary();
+      showToast("โหลดเดโม ม.4/1 แล้ว");
+    }
+
+    function resetWorkspaceData() {
+      pulseHaptic();
+      attendanceData = {}; lockedSessions = {}; tasksBySubject = {};
+      safeSaveJSON("cls_att_2569_v1", attendanceData);
+      safeSaveJSON("cls_locks_2569_v1", lockedSessions);
+      safeSaveJSON("cls_tasks_2569_v1", tasksBySubject);
+      renderAttendance(); renderTaskSelect(); renderSummary();
+      showToast("ล้างข้อมูลเช็กชื่อและงานเรียบร้อยแล้ว");
+    }
+
+    function downloadLocalFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function csvCell(v) { return '"' + String(v ?? "").replace(/"/g, '""') + '"'; }
+
+    function exportBackupJSON() {
+      pulseHaptic();
+      const stamp = new Date().toISOString().slice(0, 10);
+      downloadLocalFile(`classpulse-2569-${stamp}.json`, JSON.stringify({ subjectsData, attendanceData, lockedSessions, tasksBySubject }, null, 2), "application/json;charset=utf-8");
+      showToast("ส่งออกไฟล์สำรอง (.json) แล้ว");
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || "{}"));
+          if (Array.isArray(data.subjectsData) && data.subjectsData.length) subjectsData = data.subjectsData;
+          if (data.attendanceData && typeof data.attendanceData === "object") attendanceData = data.attendanceData;
+          if (data.lockedSessions && typeof data.lockedSessions === "object") lockedSessions = data.lockedSessions;
+          if (data.tasksBySubject && typeof data.tasksBySubject === "object") tasksBySubject = data.tasksBySubject;
+          safeSaveJSON("cls_subjects_2569", subjectsData);
+          safeSaveJSON("cls_att_2569_v1", attendanceData);
+          safeSaveJSON("cls_locks_2569_v1", lockedSessions);
+          safeSaveJSON("cls_tasks_2569_v1", tasksBySubject);
+          renderSubjectSelects(); renderAttendance(); renderTaskSelect(); renderSummary();
+          showToast("นำเข้าข้อมูลสำรองสำเร็จ");
+        } catch { showToast("ไฟล์สำรองไม่ถูกต้อง"); }
+        event.target.value = "";
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function exportAttendanceCSV() {
+      const cls = getCurrentClass();
+      const attMap = getClassAttendanceMap(cls.id);
+      const statusMap = { present: "มา", late: "สาย", leave: "ลา", absent: "ขาด" };
+      const lines = [];
+      Object.keys(attMap).sort().forEach(k => {
+        const [subj, date] = k.split("::");
+        lines.push([`ห้อง: ${cls.id}`, `วิชา: ${subj}`, `วันที่: ${date}`].map(csvCell).join(","));
+        lines.push(["เลขที่", "รหัสประจำตัว", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(","));
+        cls.students.forEach(st => {
+          lines.push([st.no, st.studentId, st.fullName, statusMap[attMap[k][st.key]] || "-"].map(csvCell).join(","));
+        });
+        lines.push("");
+      });
+      downloadLocalFile(`attendance_${cls.id.replace("/", "-")}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
+      showToast("ดาวน์โหลด CSV เช็กชื่อแล้ว");
+    }
+
+    function exportAssignmentsCSV() {
+      const cls = getCurrentClass();
+      const lines = [];
+      Object.entries(tasksBySubject[cls.id] || {}).forEach(([subj, list]) => {
+        (list || []).forEach(task => {
+          const doneSet = new Set(task.done || []);
+          lines.push([`ห้อง: ${cls.id}`, `วิชา: ${subj}`, `งาน: ${task.title}`].map(csvCell).join(","));
+          lines.push(["เลขที่", "รหัสประจำตัว", "ชื่อ-สกุล", "สถานะ"].map(csvCell).join(","));
+          cls.students.forEach(st => {
+            lines.push([st.no, st.studentId, st.fullName, doneSet.has(st.key) ? "ส่งแล้ว" : "ยังไม่ส่ง"].map(csvCell).join(","));
+          });
+          lines.push("");
+        });
+      });
+      downloadLocalFile(`assignments_${cls.id.replace("/", "-")}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
+      showToast("ดาวน์โหลด CSV ติดตามงานแล้ว");
+    }
+
+    Promise.all([ensureDefaultPasswordRecord(), loadRoster()]).then(() => syncAuthView(false));
   </script>
 </body>
 </html>
